@@ -84,7 +84,7 @@
         {
             round: 'RD 01 • 2022–2026', title: 'IIT Kharagpur — B.Tech Grid Entry',
             tag: 'ACADEMIC CHASSIS',
-            desc: 'Enrolled at IIT Kharagpur in Metallurgical & Materials Engineering while building strong foundations in Python, Java, SQL, algorithms, and systems thinking.',
+            desc: 'Graduated from IIT Kharagpur in Metallurgical & Materials Engineering while building strong foundations in Python, Java, SQL, algorithms, and systems thinking.',
             tags: ['IIT Kharagpur', 'B.Tech', 'Python', 'Java', 'SQL']
         },
         {
@@ -535,7 +535,7 @@
             return 'Chassis specs confirmed: <strong>MERN Stack</strong> (MongoDB, Express, React, Node.js), <strong>Python &amp; AI/ML</strong> (Supervised ML, Deep Learning, Streamlit), <strong>Java &amp; SQL</strong>, plus <strong>CyberSecurity / Ethical Hacking</strong> and <strong>AWS Robotics</strong> credentials.';
         }
         if (/(iit|kgp|kharagpur|college|study|education|degree|about)/.test(t)) {
-            return 'Driver profile: Uday Sutradhar is a 4th-Year B.Tech undergraduate at <strong>IIT Kharagpur</strong> in Metallurgical &amp; Materials Engineering, combining core engineering rigor with full-stack &amp; AI software development.';
+            return 'Driver profile: Uday Sutradhar is a B.Tech Graduate from <strong>IIT Kharagpur</strong> in Metallurgical &amp; Materials Engineering, combining core engineering rigor with full-stack &amp; AI software development.';
         }
         if (/(service|book|hire|contact|email|freelance|analytics|web dev)/.test(t)) {
             return 'Box, box! Uday offers <strong>Web Development</strong>, <strong>Python Projects</strong>, and <strong>Google Analytics</strong> services. Head to <a href="page.html">Service Booking</a> or drop a direct transmission in the Contact section.';
