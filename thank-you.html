@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-livery="rbr">
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="theme-color" content="#08090d">
+    <meta name="theme-color" content="#060b19">
     <title>Transmission Received | Uday Sutradhar</title>
     <link rel="icon" type="image/png" href="images/favicon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,54 +12,9 @@
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Orbitron:wght@500;700;800;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
-    <style>
-        .checkered-bar {
-            height: 12px;
-            width: 100%;
-            background-image:
-                linear-gradient(45deg, #f3f6fb 25%, transparent 25%),
-                linear-gradient(-45deg, #f3f6fb 25%, transparent 25%),
-                linear-gradient(45deg, transparent 75%, #f3f6fb 75%),
-                linear-gradient(-45deg, transparent 75%, #f3f6fb 75%);
-            background-size: 12px 12px;
-            background-position: 0 0, 0 6px, 6px -6px, -6px 0;
-            background-color: #111520;
-            border-radius: 6px;
-            margin-bottom: 1.75rem;
-            opacity: 0.9;
-        }
-        .thank-you-card {
-            text-align: center;
-            max-width: 680px;
-        }
-        .confirm-beacon {
-            width: clamp(72px, 14vw, 96px);
-            height: clamp(72px, 14vw, 96px);
-            margin: 0 auto 1.25rem;
-            border-radius: 50%;
-            display: grid;
-            place-items: center;
-            background: rgba(0, 230, 118, 0.12);
-            border: 2px solid var(--f1-green);
-            box-shadow: 0 0 32px rgba(0, 230, 118, 0.35);
-            color: var(--f1-green);
-            font-size: clamp(2.4rem, 5vw, 3.3rem);
-            animation: floatCar 3.6s ease-in-out infinite;
-        }
-        .thank-you-card p {
-            color: var(--text-muted);
-            font-size: clamp(1rem, 0.95rem + 0.35vw, 1.18rem);
-            max-width: 46ch;
-            margin: 0.85rem auto 1.75rem;
-        }
-        .receipt-strip {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 0.65rem;
-            margin-bottom: 1.85rem;
-        }
-    </style>
+    <script>
+        (function(){var l=localStorage.getItem('uday_f1_livery');if(l)document.documentElement.setAttribute('data-livery',l);})();
+    </script>
 </head>
 <body>
     <div class="track-bg" aria-hidden="true"></div>
@@ -74,6 +29,7 @@
             <nav class="navbar" id="navbar" aria-label="Primary Navigation">
                 <a href="index.html#home"><span class="nav-sec">S1</span> Home</a>
                 <a href="index.html#about"><span class="nav-sec">S2</span> About</a>
+                <a href="index.html#season"><span class="nav-sec">GP</span> Season</a>
                 <a href="index.html#expertise"><span class="nav-sec">S3</span> Expertise</a>
                 <a href="index.html#services"><span class="nav-sec">S4</span> Services</a>
                 <a href="index.html#portfolio"><span class="nav-sec">S5</span> Projects</a>
@@ -81,23 +37,41 @@
             </nav>
 
             <div class="hud-controls">
+                <button type="button" id="livery-btn" class="hud-chip" title="Switch F1 Team Livery (RBR / FER / MER / MCL)">
+                    <span class="livery-dot"></span><span id="livery-label">RBR</span>
+                </button>
+                <button type="button" id="drs-btn" class="hud-chip" aria-pressed="false" title="Toggle DRS Overdrive">AERO</button>
+                <button type="button" id="cmd-btn" class="hud-chip hide-xs" title="Command Palette (Cmd+K)">⌘K</button>
+                <button type="button" id="audio-btn" class="hud-chip" aria-pressed="false" title="Toggle Telemetry SFX">
+                    <i class="bx bx-volume-mute" id="audio-icon"></i>
+                </button>
                 <button type="button" id="menu-icon" class="menu-toggle" aria-label="Toggle Menu" aria-expanded="false" aria-controls="navbar">
                     <i class="bx bx-menu"></i>
                 </button>
             </div>
         </div>
+
         <div class="telemetry-strip">
             <div class="container telemetry-inner">
                 <div class="telemetry-stat"><span class="t-label">FLAG</span><span class="t-val green">CHECKERED</span></div>
-                <div class="telemetry-stat"><span class="t-label">RADIO</span><span class="t-val cyan">COPY THAT</span></div>
+                <div class="telemetry-stat"><span class="t-label">RADIO</span><span class="t-val gold">COPY THAT</span></div>
                 <div class="telemetry-stat hide-sm"><span class="t-label">STATUS</span><span class="t-val">DELIVERED</span></div>
+            </div>
+        </div>
+
+        <div class="race-control-bar" aria-label="Live GitHub Race Control Feed">
+            <div class="rc-badge"><span class="live-dot"></span><span>RACE CONTROL</span></div>
+            <div class="rc-marquee">
+                <div class="rc-track" id="rc-track">
+                    <span class="rc-item"><span class="rc-tag">SYNCING</span> Fetching live telemetry from GitHub <strong>@UdaySutradhar</strong>...</span>
+                </div>
             </div>
         </div>
     </header>
 
     <main class="subpage-shell">
         <div class="container">
-            <section class="subpage-card thank-you-card">
+            <section class="subpage-card rbr-stripe thank-you-card">
                 <div class="checkered-bar" aria-hidden="true"></div>
                 <div class="confirm-beacon">
                     <i class="bx bxs-badge-check"></i>
@@ -119,7 +93,7 @@
                     </div>
                 </div>
 
-                <div class="cta-group" style="justify-content:center;">
+                <div class="cta-group cta-center">
                     <a href="index.html" class="btn btn-primary btn-lg">
                         <i class="bx bx-flag"></i> Back to Grid
                     </a>
@@ -142,18 +116,6 @@
         </div>
     </footer>
 
-    <script>
-        (() => {
-            const menuBtn = document.getElementById('menu-icon');
-            const menuIconI = menuBtn.querySelector('i');
-            const navbar = document.getElementById('navbar');
-
-            menuBtn.addEventListener('click', () => {
-                const open = navbar.classList.toggle('open');
-                menuBtn.setAttribute('aria-expanded', String(open));
-                menuIconI.className = open ? 'bx bx-x' : 'bx bx-menu';
-            });
-        })();
-    </script>
+    <script src="app.js" defer></script>
 </body>
 </html>
