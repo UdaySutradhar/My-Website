@@ -658,7 +658,7 @@
     // =========================================================
     // 10. TYPEWRITER, HERO POD TABS & START REACTION GAME
     // =========================================================
-    const roles = ['a Full Stack Developer', 'an AI/ML Enthusiast', 'a CyberSecurity Enthusiast', 'an Ethical Hacking Enthusiast', 'an IITian'];
+    const roles = ['a Full Stack Developer', 'an AI/ML Engineer', 'a CyberSecurity Enthusiast', 'a Data Analyst', 'an IITian'];
     const typedEl = document.getElementById('typed-role');
     let rIdx = 0, cIdx = 0, del = false;
     function tickTypewriter() {
