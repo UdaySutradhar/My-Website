@@ -2,54 +2,158 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Uday Sutradhar : Portfolio</title>
-    <link rel="icon" type="image/png" href="/images/favicon.png">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#08090d">
+    <title>Transmission Received | Uday Sutradhar</title>
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Orbitron:wght@500;700;800;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
-    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
     <style>
-        .thank-you-section {
+        .checkered-bar {
+            height: 12px;
+            width: 100%;
+            background-image:
+                linear-gradient(45deg, #f3f6fb 25%, transparent 25%),
+                linear-gradient(-45deg, #f3f6fb 25%, transparent 25%),
+                linear-gradient(45deg, transparent 75%, #f3f6fb 75%),
+                linear-gradient(-45deg, transparent 75%, #f3f6fb 75%);
+            background-size: 12px 12px;
+            background-position: 0 0, 0 6px, 6px -6px, -6px 0;
+            background-color: #111520;
+            border-radius: 6px;
+            margin-bottom: 1.75rem;
+            opacity: 0.9;
+        }
+        .thank-you-card {
+            text-align: center;
+            max-width: 680px;
+        }
+        .confirm-beacon {
+            width: clamp(72px, 14vw, 96px);
+            height: clamp(72px, 14vw, 96px);
+            margin: 0 auto 1.25rem;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: rgba(0, 230, 118, 0.12);
+            border: 2px solid var(--f1-green);
+            box-shadow: 0 0 32px rgba(0, 230, 118, 0.35);
+            color: var(--f1-green);
+            font-size: clamp(2.4rem, 5vw, 3.3rem);
+            animation: floatCar 3.6s ease-in-out infinite;
+        }
+        .thank-you-card p {
+            color: var(--text-muted);
+            font-size: clamp(1rem, 0.95rem + 0.35vw, 1.18rem);
+            max-width: 46ch;
+            margin: 0.85rem auto 1.75rem;
+        }
+        .receipt-strip {
             display: flex;
             justify-content: center;
-            align-items: center;
-            text-align: center;
-        }
-
-        .thank-you-content i {
-            font-size: 8rem;
-            color: var(--main-color);
-            margin-bottom: 2rem;
-            display: block;
-            animation: floatImage 4s ease-in-out infinite;
-        }
-
-        .thank-you-content h1 {
-            font-size: 5.6rem;
-            font-weight: 700;
-            line-height: 1.3;
-        }
-
-        .thank-you-content p {
-            font-size: 1.8rem;
-            margin: 2rem 0 3rem;
-            color: var(--text-color);
-        }
-
-        .thank-you-content .btn {
-            margin-top: 1rem;
+            flex-wrap: wrap;
+            gap: 0.65rem;
+            margin-bottom: 1.85rem;
         }
     </style>
 </head>
 <body>
+    <div class="track-bg" aria-hidden="true"></div>
 
-    <section class="thank-you-section">
-        <div class="thank-you-content">
-            <i class='bx bxs-badge-check'></i>
-            <h1>Message <span>Sent!</span></h1>
-            <p>Thank you for reaching out. <br> I've received your message and will get back to you shortly.</p>
-            <a href="index.html" class="btn">Back to Home</a>
+    <header class="header">
+        <div class="header-main container">
+            <a href="index.html" class="logo" aria-label="Uday Sutradhar Home">
+                <span class="logo-badge">01</span>
+                <span class="logo-text">UDAY<span class="accent">.F1</span></span>
+            </a>
+
+            <nav class="navbar" id="navbar" aria-label="Primary Navigation">
+                <a href="index.html#home"><span class="nav-sec">S1</span> Home</a>
+                <a href="index.html#about"><span class="nav-sec">S2</span> About</a>
+                <a href="index.html#expertise"><span class="nav-sec">S3</span> Expertise</a>
+                <a href="index.html#services"><span class="nav-sec">S4</span> Services</a>
+                <a href="index.html#portfolio"><span class="nav-sec">S5</span> Projects</a>
+                <a href="index.html#contact"><span class="nav-sec">S6</span> Contact</a>
+            </nav>
+
+            <div class="hud-controls">
+                <button type="button" id="menu-icon" class="menu-toggle" aria-label="Toggle Menu" aria-expanded="false" aria-controls="navbar">
+                    <i class="bx bx-menu"></i>
+                </button>
+            </div>
         </div>
-    </section>
+        <div class="telemetry-strip">
+            <div class="container telemetry-inner">
+                <div class="telemetry-stat"><span class="t-label">FLAG</span><span class="t-val green">CHECKERED</span></div>
+                <div class="telemetry-stat"><span class="t-label">RADIO</span><span class="t-val cyan">COPY THAT</span></div>
+                <div class="telemetry-stat hide-sm"><span class="t-label">STATUS</span><span class="t-val">DELIVERED</span></div>
+            </div>
+        </div>
+    </header>
 
+    <main class="subpage-shell">
+        <div class="container">
+            <section class="subpage-card thank-you-card">
+                <div class="checkered-bar" aria-hidden="true"></div>
+                <div class="confirm-beacon">
+                    <i class="bx bxs-badge-check"></i>
+                </div>
+                <span class="sector-tag">PIT WALL // RADIO CONFIRMED</span>
+                <h1 class="heading">MESSAGE <span class="accent">SENT!</span></h1>
+                <p>
+                    Copy that! Thank you for reaching out — I've received your transmission on the pit wall and will get back to you shortly.
+                </p>
+
+                <div class="receipt-strip">
+                    <div class="metric-chip">
+                        <span class="m-label">SIGNAL</span>
+                        <span class="m-val green">RECEIVED</span>
+                    </div>
+                    <div class="metric-chip">
+                        <span class="m-label">DESTINATION</span>
+                        <span class="m-val">UDAY SUTRADHAR</span>
+                    </div>
+                </div>
+
+                <div class="cta-group" style="justify-content:center;">
+                    <a href="index.html" class="btn btn-primary btn-lg">
+                        <i class="bx bx-flag"></i> Back to Grid
+                    </a>
+                    <a href="page.html" class="btn btn-outline">
+                        <i class="bx bx-wrench"></i> Book a Service
+                    </a>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-inner">
+            <div class="footer-text">
+                <p>COPYRIGHT &copy; 2026 <span class="accent">UDAY SUTRADHAR</span> // ALL RIGHTS RESERVED</p>
+            </div>
+            <div class="footer-iconTop">
+                <a href="index.html" aria-label="Back to Home"><i class="bx bx-home-alt"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        (() => {
+            const menuBtn = document.getElementById('menu-icon');
+            const menuIconI = menuBtn.querySelector('i');
+            const navbar = document.getElementById('navbar');
+
+            menuBtn.addEventListener('click', () => {
+                const open = navbar.classList.toggle('open');
+                menuBtn.setAttribute('aria-expanded', String(open));
+                menuIconI.className = open ? 'bx bx-x' : 'bx bx-menu';
+            });
+        })();
+    </script>
 </body>
 </html>
