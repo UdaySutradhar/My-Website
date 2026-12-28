@@ -3,109 +3,211 @@
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Uday Sutradhar : Portfolio</title>
-    <link rel="icon" type="image/png" href="/images/favicon.png">
-    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
-    <script src="https://kit.fontawesome.com/51edde9890.js" crossorigin="anonymous"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#08090d">
+    <title>Book Service | Uday Sutradhar</title>
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Orbitron:wght@500;700;800;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <style>
+        .quick-service-picks {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+            margin-top: 0.45rem;
+        }
+        .quick-pick {
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            padding: 0.25rem 0.6rem;
+            border-radius: 5px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-strong);
+            color: var(--text-muted);
+            transition: all var(--transition);
+        }
+        .quick-pick:hover,
+        .quick-pick.active {
+            border-color: var(--f1-cyan);
+            color: var(--f1-cyan);
+            background: rgba(0, 240, 255, 0.1);
+        }
+    </style>
 </head>
 <body>
-    <div id="preloader"></div>
+    <div class="track-bg" aria-hidden="true"></div>
+
     <header class="header">
-        <a href="#" class="logo">Portfolio.</a>
-        <i class="bx bx-menu" id="menu-icon"></i>
-        <nav class="navbar">
-            <a href="index.html">Home</a>
-            <a href="index.html">About</a>
-            <a href="index.html">Expertise</a>
-            <a href="index.html">Services</a>
-            <a href="index.html">Projects</a>
-            <a href="index.html">Contact</a>
-        </nav>
+        <div class="header-main container">
+            <a href="index.html" class="logo" aria-label="Uday Sutradhar Home">
+                <span class="logo-badge">01</span>
+                <span class="logo-text">UDAY<span class="accent">.F1</span></span>
+            </a>
+
+            <nav class="navbar" id="navbar" aria-label="Primary Navigation">
+                <a href="index.html#home"><span class="nav-sec">S1</span> Home</a>
+                <a href="index.html#about"><span class="nav-sec">S2</span> About</a>
+                <a href="index.html#expertise"><span class="nav-sec">S3</span> Expertise</a>
+                <a href="index.html#services" class="active"><span class="nav-sec">S4</span> Services</a>
+                <a href="index.html#portfolio"><span class="nav-sec">S5</span> Projects</a>
+                <a href="index.html#contact"><span class="nav-sec">S6</span> Contact</a>
+            </nav>
+
+            <div class="hud-controls">
+                <button type="button" id="drs-btn" class="hud-chip" aria-pressed="false" title="Toggle DRS Mode">DRS</button>
+                <button type="button" id="menu-icon" class="menu-toggle" aria-label="Toggle Menu" aria-expanded="false" aria-controls="navbar">
+                    <i class="bx bx-menu"></i>
+                </button>
+            </div>
+        </div>
+        <div class="telemetry-strip">
+            <div class="container telemetry-inner">
+                <div class="telemetry-stat"><span class="t-label">CHANNEL</span><span class="t-val accent">PIT STOP BOOKING</span></div>
+                <div class="telemetry-stat hide-sm"><span class="t-label">RESPONSE</span><span class="t-val cyan">DIRECT TO UDAY</span></div>
+                <div class="telemetry-stat"><span class="t-label">GRID</span><span class="t-val green">ONLINE</span></div>
+            </div>
+        </div>
     </header>
-    <section class="contact" id="contact">
-        <h2 class="heading">Contact me for <span>Services!!!</span></h2>
-        <form action="https://api.web3forms.com/submit" method="POST">
-            <div class="input-box">
-                <input type="hidden" name="access_key" value="b9a9f9dd-a844-46c6-a15c-8d2879e9a191">
-                <input type="text" name="fullname" placeholder="Full Name" required>
-                <input type="email" name="email" placeholder="Email Id" required>
+
+    <main class="subpage-shell">
+        <div class="container">
+            <div class="section-head">
+                <span class="sector-tag">PIT LANE // SERVICE REQUEST CONSOLE</span>
+                <h1 class="heading">CONTACT ME FOR <span class="accent">SERVICES!</span></h1>
             </div>
-            <div class="input-box">
-                <input type="number" name="phone" placeholder="Mobile Number" required>
-                <input type="text" name="service" placeholder="Service Name" required>
-                <textarea name="message" id="" cols="30" rows="10" placeholder="Tell me more about your required service" required></textarea>
+
+            <div class="radio-console">
+                <div class="radio-header">
+                    <div class="radio-id">
+                        <span class="live-dot"></span>
+                        <span>CH-02 // SERVICE BOOKING DISPATCH</span>
+                    </div>
+                    <div class="radio-wave" id="radio-wave" aria-hidden="true">
+                        <span></span><span></span><span></span><span></span><span></span>
+                        <span></span><span></span><span></span><span></span><span></span>
+                    </div>
+                </div>
+
+                <form action="https://api.web3forms.com/submit" method="POST" id="service-form" class="f1-form">
+                    <input type="hidden" name="access_key" value="b9a9f9dd-a844-46c6-a15c-8d2879e9a191">
+                    <input type="hidden" name="redirect" value="https://udaysutradhar.in/thank-you.html">
+
+                    <div class="input-grid">
+                        <div class="field">
+                            <label for="fullname">FULL NAME</label>
+                            <input type="text" id="fullname" name="fullname" placeholder="Enter your full name" required>
+                        </div>
+                        <div class="field">
+                            <label for="email">EMAIL ID</label>
+                            <input type="email" id="email" name="email" placeholder="you@domain.com" required>
+                        </div>
+                        <div class="field">
+                            <label for="phone">MOBILE NUMBER</label>
+                            <input type="tel" id="phone" name="phone" placeholder="+91 XXXXX XXXXX" required>
+                        </div>
+                        <div class="field">
+                            <label for="service">SERVICE NAME</label>
+                            <input type="text" id="service" name="service" placeholder="Web Development / Python / Analytics" required>
+                            <div class="quick-service-picks" aria-label="Quick select service">
+                                <button type="button" class="quick-pick" data-val="Web Development">Web Dev</button>
+                                <button type="button" class="quick-pick" data-val="Python Projects">Python</button>
+                                <button type="button" class="quick-pick" data-val="Google Analytics">Analytics</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label for="message">PROJECT BRIEF &amp; REQUIREMENTS</label>
+                        <textarea name="message" id="message" rows="6" placeholder="Tell me more about your required service, goals, and timeline..." required></textarea>
+                    </div>
+
+                    <div class="captcha-wrap">
+                        <div class="h-captcha" data-captcha="true" data-theme="dark"></div>
+                    </div>
+
+                    <div class="form-submit-row">
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            <i class="bx bx-check-shield"></i> Book Service
+                        </button>
+                        <a href="index.html#services" class="btn btn-outline">
+                            <i class="bx bx-arrow-back"></i> Back to Portfolio
+                        </a>
+                    </div>
+                </form>
+                <script src="https://web3forms.com/client/script.js" async defer></script>
             </div>
-            <input type="hidden" name="redirect" value="https://web3forms.com/success">
-            <div class="h-captcha" data-captcha="true"></div>
-            <input type="submit" value="Book Service" class="btn">
-        </form>
-        <script src="https://web3forms.com/client/script.js" async defer></script>
-    </section>
+        </div>
+    </main>
+
     <footer class="footer">
-        <div class="footer-text">
-            <p>Copyright &copy; 2026 by Uday Sutradhar | All Rights Reserved</p>
+        <div class="container footer-inner">
+            <div class="footer-text">
+                <p>COPYRIGHT &copy; 2026 <span class="accent">UDAY SUTRADHAR</span> // ALL RIGHTS RESERVED</p>
+            </div>
+            <div class="footer-iconTop">
+                <a href="index.html" aria-label="Back to Home"><i class="bx bx-home-alt"></i></a>
+            </div>
         </div>
     </footer>
-    <script src="https://unpkg.com/scrollreveal"></script>
-    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+
     <script>
-        var loader = document.getElementById("preloader");
+        (() => {
+            const menuBtn = document.getElementById('menu-icon');
+            const menuIconI = menuBtn.querySelector('i');
+            const navbar = document.getElementById('navbar');
+            const drsBtn = document.getElementById('drs-btn');
 
-        window.addEventListener("load", function(){
-        loader.style.display = "none";
-        });
-        let menuIcon = document.querySelector('#menu-icon');
-        let navbar = document.querySelector('.navbar');
-
-        menuIcon.onclick = () => {
-            menuIcon.classList.toggle('bx-x');
-            navbar.classList.toggle('active');
-        };
-
-        let sections = document.querySelectorAll('section');
-        let navLinks = document.querySelectorAll('header nav a');
-
-        window.onscroll = () => {
-            sections.forEach(sec => {
-                let top = window.scrollY;
-                let offset = sec.offsetTop - 150;
-                let height = sec.offsetHeight;
-                let id = sec.getAttribute('id');
-                
-                if(top >= offset && top < offset + height) {
-                    navLinks.forEach(links => {
-                        links.classList.remove('active');
-                        document.querySelector('header nav a[href*= ' + id +']').classList.add('active');
-                    });
-                }; 
+            menuBtn.addEventListener('click', () => {
+                const open = navbar.classList.toggle('open');
+                menuBtn.setAttribute('aria-expanded', String(open));
+                menuIconI.className = open ? 'bx bx-x' : 'bx bx-menu';
             });
-            let header = document.querySelector('header');
-            header.classList.toggle('sticky', window.scrollY > 100);
 
-            menuIcon.classList.remove('bx-x');
-            navbar.classList.remove('active');
-        };
+            drsBtn.addEventListener('click', () => {
+                const active = document.body.classList.toggle('drs-active');
+                drsBtn.classList.toggle('active', active);
+                drsBtn.setAttribute('aria-pressed', String(active));
+            });
 
-        ScrollReveal({
-            distance: '80px',
-            duration: 2000,
-            delay: 200});
+            // Auto-fill service name from ?service=... URL param or quick pick buttons
+            const serviceInput = document.getElementById('service');
+            const quickPicks = document.querySelectorAll('.quick-pick');
+            const params = new URLSearchParams(window.location.search);
+            const prefill = params.get('service');
 
-        ScrollReveal().reveal('.home-content, .heading', { origin: 'top'});
-        ScrollReveal().reveal('.home-img, .expertise-container, .services-container, .portfolio-box, .contact form', { origin: 'bottom'});
-        ScrollReveal().reveal('.home-content h1, .about-img', { origin: 'left'});
-        ScrollReveal().reveal('.home-content p, .about-content', { origin: 'right'});
+            function syncQuickPicks(val) {
+                quickPicks.forEach(btn => {
+                    btn.classList.toggle('active', btn.dataset.val.toLowerCase() === (val || '').trim().toLowerCase());
+                });
+            }
 
-        const typed = new Typed('.multiple-text', {
-            strings: ['a Front-End Developer', 'an AI/ML Enthusiast', 'a CyberSecurity Enthusiast', 'an Ethical Hacking Enthusiast', 'a YouTuber', 'an IITian', 'a KGPian'],
-            typeSpeed: 100,
-            backSpeed: 100,
-            backDelay: 1000,
-            loop: true
-        });
+            if (prefill) {
+                serviceInput.value = prefill;
+                syncQuickPicks(prefill);
+            }
+
+            quickPicks.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    serviceInput.value = btn.dataset.val;
+                    syncQuickPicks(btn.dataset.val);
+                });
+            });
+
+            serviceInput.addEventListener('input', () => syncQuickPicks(serviceInput.value));
+
+            // Typing-reactive radio waveform
+            const form = document.getElementById('service-form');
+            const wave = document.getElementById('radio-wave');
+            let timer = null;
+            form.addEventListener('input', () => {
+                wave.classList.add('active');
+                clearTimeout(timer);
+                timer = setTimeout(() => wave.classList.remove('active'), 900);
+            });
+        })();
     </script>
 </body>
 </html>
-
