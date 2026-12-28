@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-livery="rbr">
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="theme-color" content="#08090d">
+    <meta name="theme-color" content="#060b19">
     <title>Book Service | Uday Sutradhar</title>
     <link rel="icon" type="image/png" href="images/favicon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,30 +12,9 @@
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Orbitron:wght@500;700;800;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
-    <style>
-        .quick-service-picks {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.45rem;
-            margin-top: 0.45rem;
-        }
-        .quick-pick {
-            font-family: var(--font-mono);
-            font-size: 0.68rem;
-            padding: 0.25rem 0.6rem;
-            border-radius: 5px;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid var(--border-strong);
-            color: var(--text-muted);
-            transition: all var(--transition);
-        }
-        .quick-pick:hover,
-        .quick-pick.active {
-            border-color: var(--f1-cyan);
-            color: var(--f1-cyan);
-            background: rgba(0, 240, 255, 0.1);
-        }
-    </style>
+    <script>
+        (function(){var l=localStorage.getItem('uday_f1_livery');if(l)document.documentElement.setAttribute('data-livery',l);})();
+    </script>
 </head>
 <body>
     <div class="track-bg" aria-hidden="true"></div>
@@ -50,6 +29,7 @@
             <nav class="navbar" id="navbar" aria-label="Primary Navigation">
                 <a href="index.html#home"><span class="nav-sec">S1</span> Home</a>
                 <a href="index.html#about"><span class="nav-sec">S2</span> About</a>
+                <a href="index.html#season"><span class="nav-sec">GP</span> Season</a>
                 <a href="index.html#expertise"><span class="nav-sec">S3</span> Expertise</a>
                 <a href="index.html#services" class="active"><span class="nav-sec">S4</span> Services</a>
                 <a href="index.html#portfolio"><span class="nav-sec">S5</span> Projects</a>
@@ -57,17 +37,34 @@
             </nav>
 
             <div class="hud-controls">
-                <button type="button" id="drs-btn" class="hud-chip" aria-pressed="false" title="Toggle DRS Mode">AERO</button>
+                <button type="button" id="livery-btn" class="hud-chip" title="Switch F1 Team Livery (RBR / FER / MER / MCL)">
+                    <span class="livery-dot"></span><span id="livery-label">RBR</span>
+                </button>
+                <button type="button" id="drs-btn" class="hud-chip" aria-pressed="false" title="Toggle DRS Overdrive">AERO</button>
+                <button type="button" id="cmd-btn" class="hud-chip hide-xs" title="Command Palette (Cmd+K)">⌘K</button>
+                <button type="button" id="audio-btn" class="hud-chip" aria-pressed="false" title="Toggle Telemetry SFX">
+                    <i class="bx bx-volume-mute" id="audio-icon"></i>
+                </button>
                 <button type="button" id="menu-icon" class="menu-toggle" aria-label="Toggle Menu" aria-expanded="false" aria-controls="navbar">
                     <i class="bx bx-menu"></i>
                 </button>
             </div>
         </div>
+
         <div class="telemetry-strip">
             <div class="container telemetry-inner">
                 <div class="telemetry-stat"><span class="t-label">CHANNEL</span><span class="t-val accent">PIT STOP BOOKING</span></div>
-                <div class="telemetry-stat hide-sm"><span class="t-label">RESPONSE</span><span class="t-val cyan">DIRECT TO UDAY</span></div>
+                <div class="telemetry-stat hide-sm"><span class="t-label">RESPONSE</span><span class="t-val gold">DIRECT TO UDAY</span></div>
                 <div class="telemetry-stat"><span class="t-label">GRID</span><span class="t-val green">ONLINE</span></div>
+            </div>
+        </div>
+
+        <div class="race-control-bar" aria-label="Live GitHub Race Control Feed">
+            <div class="rc-badge"><span class="live-dot"></span><span>RACE CONTROL</span></div>
+            <div class="rc-marquee">
+                <div class="rc-track" id="rc-track">
+                    <span class="rc-item"><span class="rc-tag">SYNCING</span> Fetching live telemetry from GitHub <strong>@UdaySutradhar</strong>...</span>
+                </div>
             </div>
         </div>
     </header>
@@ -79,7 +76,7 @@
                 <h1 class="heading">CONTACT ME FOR <span class="accent">SERVICES!</span></h1>
             </div>
 
-            <div class="radio-console">
+            <div class="radio-console rbr-stripe">
                 <div class="radio-header">
                     <div class="radio-id">
                         <span class="live-dot"></span>
@@ -153,61 +150,6 @@
         </div>
     </footer>
 
-    <script>
-        (() => {
-            const menuBtn = document.getElementById('menu-icon');
-            const menuIconI = menuBtn.querySelector('i');
-            const navbar = document.getElementById('navbar');
-            const drsBtn = document.getElementById('drs-btn');
-
-            menuBtn.addEventListener('click', () => {
-                const open = navbar.classList.toggle('open');
-                menuBtn.setAttribute('aria-expanded', String(open));
-                menuIconI.className = open ? 'bx bx-x' : 'bx bx-menu';
-            });
-
-            drsBtn.addEventListener('click', () => {
-                const active = document.body.classList.toggle('drs-active');
-                drsBtn.classList.toggle('active', active);
-                drsBtn.setAttribute('aria-pressed', String(active));
-            });
-
-            // Auto-fill service name from ?service=... URL param or quick pick buttons
-            const serviceInput = document.getElementById('service');
-            const quickPicks = document.querySelectorAll('.quick-pick');
-            const params = new URLSearchParams(window.location.search);
-            const prefill = params.get('service');
-
-            function syncQuickPicks(val) {
-                quickPicks.forEach(btn => {
-                    btn.classList.toggle('active', btn.dataset.val.toLowerCase() === (val || '').trim().toLowerCase());
-                });
-            }
-
-            if (prefill) {
-                serviceInput.value = prefill;
-                syncQuickPicks(prefill);
-            }
-
-            quickPicks.forEach(btn => {
-                btn.addEventListener('click', () => {
-                    serviceInput.value = btn.dataset.val;
-                    syncQuickPicks(btn.dataset.val);
-                });
-            });
-
-            serviceInput.addEventListener('input', () => syncQuickPicks(serviceInput.value));
-
-            // Typing-reactive radio waveform
-            const form = document.getElementById('service-form');
-            const wave = document.getElementById('radio-wave');
-            let timer = null;
-            form.addEventListener('input', () => {
-                wave.classList.add('active');
-                clearTimeout(timer);
-                timer = setTimeout(() => wave.classList.remove('active'), 900);
-            });
-        })();
-    </script>
+    <script src="app.js" defer></script>
 </body>
 </html>
