@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en" data-livery="rbr">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#060b19">
+    <title>404 — Safety Car Deployed | Uday Sutradhar</title>
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Orbitron:wght@500;700;800;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script>
+        (function(){var l=localStorage.getItem('uday_f1_livery');if(l)document.documentElement.setAttribute('data-livery',l);})();
+    </script>
+</head>
+<body>
+    <div class="track-bg" aria-hidden="true"></div>
+
+    <header class="header">
+        <div class="header-main container">
+            <a href="index.html" class="logo" aria-label="Uday Sutradhar Home">
+                <span class="logo-badge">01</span>
+                <span class="logo-text">UDAY<span class="accent">.F1</span></span>
+            </a>
+            <div class="hud-controls">
+                <button type="button" id="livery-btn" class="hud-chip"><span class="livery-dot"></span><span id="livery-label">RBR</span></button>
+                <button type="button" id="cmd-btn" class="hud-chip">⌘K</button>
+            </div>
+        </div>
+        <div class="telemetry-strip">
+            <div class="container telemetry-inner">
+                <div class="telemetry-stat"><span class="t-label">FLAG</span><span class="t-val gold">DOUBLE YELLOW</span></div>
+                <div class="telemetry-stat"><span class="t-label">INCIDENT</span><span class="t-val accent">ERR 404 // OFF TRACK</span></div>
+                <div class="telemetry-stat hide-sm"><span class="t-label">ACTION</span><span class="t-val">BOX THIS LAP</span></div>
+            </div>
+        </div>
+    </header>
+
+    <main class="subpage-shell">
+        <div class="container">
+            <section class="subpage-card thank-you-card">
+                <div class="safety-stripe" aria-hidden="true"></div>
+                <div class="safety-beacon"><i class="bx bxs-error"></i></div>
+                <span class="sector-tag">FIA RACE CONTROL // TRACK LIMITS EXCEEDED</span>
+                <h1 class="heading">SAFETY CAR <span class="accent">DEPLOYED</span></h1>
+                <p>
+                    Looks like this route ran wide into the gravel trap (Error 404). Keep your delta positive and rejoin the main circuit from Pit Lane.
+                </p>
+
+                <div class="receipt-strip">
+                    <div class="metric-chip"><span class="m-label">CODE</span><span class="m-val accent">404 NOT FOUND</span></div>
+                    <div class="metric-chip"><span class="m-label">STATUS</span><span class="m-val gold">SC ON TRACK</span></div>
+                </div>
+
+                <div class="cta-group cta-center">
+                    <a href="index.html" class="btn btn-primary btn-lg"><i class="bx bx-flag"></i> Return to Pit Lane</a>
+                    <a href="index.html#portfolio" class="btn btn-outline"><i class="bx bx-list-ol"></i> View Projects</a>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-inner">
+            <div class="footer-text"><p>COPYRIGHT &copy; 2026 <span class="accent">UDAY SUTRADHAR</span> // ALL RIGHTS RESERVED</p></div>
+            <div class="footer-iconTop"><a href="index.html" aria-label="Back to Home"><i class="bx bx-home-alt"></i></a></div>
+        </div>
+    </footer>
+
+    <script src="app.js" defer></script>
+</body>
+</html>
