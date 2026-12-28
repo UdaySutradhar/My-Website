@@ -3,277 +3,1238 @@
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Uday Sutradhar : Portfolio</title>
-    <link rel="icon" type="image/png" href="/images/favicon.png">
-    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#090a0f">
+    <title>Uday Sutradhar | F1 Telemetry Portfolio</title>
+    <link rel="icon" type="image/png" href="images/favicon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Orbitron:wght@600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
     <script src="https://kit.fontawesome.com/51edde9890.js" crossorigin="anonymous"></script>
+
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div id="preloader"></div>
-    <header class="header">
-        <a href="#" class="logo">Portfolio.</a>
-        <i class="bx bx-menu" id="menu-icon"></i>
-        <nav class="navbar">
-            <a href="#home" class="active">Home</a>
-            <a href="#about">About</a>
-            <a href="#expertise">Expertise</a>
-            <a href="#services">Services</a>
-            <a href="#portfolio">Projects</a>
-            <a href="#contact">Contact</a>
-        </nav>
+    <div class="track-bg" aria-hidden="true"></div>
+    <div id="launch-gantry" class="launch-gantry" role="dialog" aria-label="F1 Start Sequence">
+        <div class="gantry-inner">
+            <div class="gantry-tag">UDAY SUTRADHAR // RACE CONTROL</div>
+            <div class="gantry-lights" aria-hidden="true">
+                <div class="light-pod"><span class="bulb"></span><span class="bulb"></span></div>
+                <div class="light-pod"><span class="bulb"></span><span class="bulb"></span></div>
+                <div class="light-pod"><span class="bulb"></span><span class="bulb"></span></div>
+                <div class="light-pod"><span class="bulb"></span><span class="bulb"></span></div>
+                <div class="light-pod"><span class="bulb"></span><span class="bulb"></span></div>
+            </div>
+            <p class="gantry-status" id="gantry-status">FORMATION LAP COMPLETE...</p>
+            <button type="button" class="skip-intro-btn" id="skip-intro-btn">SKIP START SEQUENCE &rarr;</button>
+        </div>
+    </div>
+
+    <header class="header" id="header">
+        <div class="header-main container">
+            <a href="#home" class="logo" aria-label="Uday Sutradhar Home">
+                <span class="logo-flag"></span>
+                <span class="logo-text">UDAY<span class="accent">.F1</span></span>
+            </a>
+
+            <nav class="navbar" id="navbar" aria-label="Primary Navigation">
+                <a href="#home" class="active"><span class="nav-num">01</span>Home</a>
+                <a href="#about"><span class="nav-num">02</span>About</a>
+                <a href="#expertise"><span class="nav-num">03</span>Expertise</a>
+                <a href="#services"><span class="nav-num">04</span>Services</a>
+                <a href="#portfolio"><span class="nav-num">05</span>Projects</a>
+                <a href="#contact"><span class="nav-num">06</span>Contact</a>
+            </nav>
+
+            <div class="header-controls">
+                <button type="button" class="hud-pill" id="drs-toggle" aria-pressed="false" title="Toggle DRS Overdrive Theme">
+                    <span class="dot"></span>DRS
+                </button>
+                <button type="button" class="hud-pill icon-only" id="sound-toggle" aria-pressed="false" title="Toggle Telemetry Audio" aria-label="Toggle Telemetry Audio">
+                    <i class="bx bx-volume-mute"></i>
+                </button>
+                <button type="button" class="hud-pill replay-pill" id="replay-lights" title="Replay 5-Lights Start">
+                    <i class="bx bx-play"></i><span>START</span>
+                </button>
+                <button type="button" class="menu-toggle" id="menu-icon" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navbar">
+                    <i class="bx bx-menu"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Live Scroll-Reactive RPM & Telemetry Bar -->
+        <div class="telemetry-strip" aria-hidden="true">
+            <div class="telemetry-inner container">
+                <div class="rpm-leds" id="rpm-leds">
+                    <!-- 15 LEDs injected cleanly -->
+                    <span></span><span></span><span></span><span></span><span></span>
+                    <span></span><span></span><span></span><span></span><span></span>
+                    <span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <div class="telemetry-readouts">
+                    <span class="readout"><em id="hud-speed">084</em> KM/H</span>
+                    <span class="readout"><em id="hud-gear">G2</em></span>
+                    <span class="readout sector-readout">SEC <em id="hud-sector">S1</em></span>
+                    <span class="readout progress-readout">LAP <em id="hud-lap">0%</em></span>
+                </div>
+            </div>
+        </div>
     </header>
-    <section class="home" id="home">
-        <div class="home-content">
-            <h3>Hello, It's Me</h3>
-            <h1>Uday Sutradhar</h1>
-            <h3>And I'm <span class="multiple-text"></span></h3>
-            <p>It's my personal website, where you will get every detail about me and all my works.</p>
-            <div class="social-media">
-                <a href="https://www.facebook.com/raja.sutradhar.399041"><i class='bx bxl-facebook'></i></a>
-                <a href="https://twitter.com/UdaySutradhar5"><i class='bx bxl-twitter'></i></a>
-                <a href="https://instagram.com/uday__sutradhar?igshid=YmMyMTA2M2Y="><i class='bx bxl-instagram-alt'></i></a>
-                <a href="https://www.linkedin.com/in/uday-sutradhar-61199321b/"><i class='bx bxl-linkedin'></i></a>
-                <a href="https://github.com/UdaySutradhar"><i class='bx bxl-github'></i></a>
-            </div>
-            <a href="myresume_udaysutradhar_software.pdf" class="btn" Download>Download CV</a>
-            <a href="#contact" class="btn1"><p>Hire Me</p></a>
+    <div class="nav-backdrop" id="nav-backdrop" aria-hidden="true"></div>
+
+    <aside class="circuit-minimap" aria-label="Circuit section navigation">
+        <div class="minimap-label">CIRCUIT</div>
+        <svg viewBox="0 0 120 220" class="minimap-svg" id="minimap-svg">
+            <path id="track-outline" d="M 35 20 C 90 20, 102 52, 72 78 C 40 104, 18 110, 32 146 C 46 182, 102 178, 86 202 C 70 218, 22 206, 20 165 C 18 118, 22 65, 22 36 C 22 24, 27 20, 35 20 Z" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path id="track-progress" d="M 35 20 C 90 20, 102 52, 72 78 C 40 104, 18 110, 32 146 C 46 182, 102 178, 86 202 C 70 218, 22 206, 20 165 C 18 118, 22 65, 22 36 C 22 24, 27 20, 35 20 Z" fill="none" stroke="var(--f1-red)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle id="track-car" cx="35" cy="20" r="5" fill="#ffffff" stroke="var(--f1-red)" stroke-width="2.5"/>
+        </svg>
+        <div class="minimap-dots">
+            <a href="#home" data-sec="home" class="active" title="Home">S1</a>
+            <a href="#about" data-sec="about" title="About">S2</a>
+            <a href="#expertise" data-sec="expertise" title="Expertise">S3</a>
+            <a href="#services" data-sec="services" title="Services">PIT</a>
+            <a href="#portfolio" data-sec="portfolio" title="Projects">LOG</a>
+            <a href="#contact" data-sec="contact" title="Contact">RAD</a>
         </div>
-        <div class="home-img">
-            <img src="images/pic1.png" alt="">
-        </div>
-    </section>
-    <section class="about" id="about">
-        <div class="about-img">
-            <img src="images/pic2.png" alt="">
-        </div>
-        <div class="about-content">
-            <h2 class="heading">About <span>Me</span></h2>
-            <h3>Mern-Stack Developer!</h3>
-            <p>I am a Mern-Stack Developer. I'm a 4th-Year Undergraduate from IIT Kharagpur enrolled in it's B-Tech course of Metallurgical & Materials Engineering</p>
-            <a href="https://www.linkedin.com/in/udaysutradhar/" class="btn">Read More</a>
-        </div>
-    </section>
-    <section class="expertise" id="expertise">
-        <h2 class="heading">My <span>Expertise</span></h2>
-        <div class="expertise-container">
-            <div class="expertise-box">
-                <i class="fa-solid fa-user-secret"></i>
-                <h3>Introduction to Ethical Hacking</h3>
-                <p>An online course on Ethical Hacking offered by Simplilearn</p>
-                <a href="https://www.simplilearn.com/skillup-certificate-landing?token=eyJjb3Vyc2VfaWQiOiIzMjY4IiwiY2VydGlmaWNhdGVfdXJsIjoiaHR0cHM6XC9cL2NlcnRpZmljYXRlcy5zaW1wbGljZG4ubmV0XC9zaGFyZVwvdGh1bWJfNDI2NTg0Ml8xNjgwODU5NTM5LnBuZyIsInVzZXJuYW1lIjoiVWRheSBTdXRyYWRoYXIgIn0&utm_source=shared-certificate&utm_medium=app_lms&utm_campaign=shared-certificate-promotion&referrer=https%3A%2F%2Fcertificates.simplicdn.net%2Fshare%2Fthumb_4265842_1680859539.png&_branch_match_id=1172809223071400507&_branch_referrer=H4sIAAAAAAAAA8soKSkottLXL87MLcjJ1EssKNDLyczL1i808s4qNit196tMAgAu3SJ6IwAAAA%3D%3D" class="btn">Certification</a>
-            </div>
-            <div class="expertise-box">
-                <i class="fa-solid fa-shield-halved"></i>
-                <h3>Introduction to CyberSecurity</h3>
-                <p>An online course on CyberSecurity offered by Simplilearn</p>
-                <a href="https://www.simplilearn.com/skillup-certificate-landing?token=eyJjb3Vyc2VfaWQiOiIxMjEzIiwiY2VydGlmaWNhdGVfdXJsIjoiaHR0cHM6XC9cL2NlcnRpZmljYXRlcy5zaW1wbGljZG4ubmV0XC9zaGFyZVwvdGh1bWJfNDI2NTA4NV8xNjgwODU5MzMwLnBuZyIsInVzZXJuYW1lIjoiVWRheSBTdXRyYWRoYXIgIn0&utm_source=shared-certificate&utm_medium=app_lms&utm_campaign=shared-certificate-promotion&referrer=https%3A%2F%2Fcertificates.simplicdn.net%2Fshare%2Fthumb_4265085_1680859330.png&_branch_match_id=1172809223071400507&_branch_referrer=H4sIAAAAAAAAA8soKSkottLXL87MLcjJ1EssKNDLyczL1k8yyHYxjcpy96tMAgAv0pOdIwAAAA%3D%3D" class="btn">Certification</a>
-            </div>
-            <div class="expertise-box">
-                <i class="fa-solid fa-microchip"></i>
-                <h3>Introduction to Artificial Intelligence</h3>
-                <p>An online course on Artificial Intelligence offered by Simplilearn</p>
-                <a href="https://www.simplilearn.com/skillup-certificate-landing?token=eyJjb3Vyc2VfaWQiOiI5MzIiLCJjZXJ0aWZpY2F0ZV91cmwiOiJodHRwczpcL1wvY2VydGlmaWNhdGVzLnNpbXBsaWNkbi5uZXRcL3NoYXJlXC90aHVtYl80MjY2MTQ1XzE2ODA4Njc3NjAucG5nIiwidXNlcm5hbWUiOiJVZGF5IFN1dHJhZGhhciAifQ&utm_source=shared-certificate&utm_medium=app_lms&utm_campaign=shared-certificate-promotion&referrer=https%3A%2F%2Fcertificates.simplicdn.net%2Fshare%2Fthumb_4266145_1680867760.png&_branch_match_id=1172809223071400507&_branch_referrer=H4sIAAAAAAAAA8soKSkottLXL87MLcjJ1EssKNDLyczL1g%2FKdSwJCfcL8KtMAgDmfdEDIwAAAA%3D%3D" class="btn">Certification</a>
-            </div>
-            <div class="expertise-box">
-                <h3>Supervised ML: Regression and Classification</h3>
-                <p>An online course on Supervised Machine Learning offered by DeepLearning.AI, Coursera, Standford CPD, UVM</p>
-                <a href="https://www.coursera.org/account/accomplishments/verify/NF6RK9GUYH6W" class="btn">Certification</a>
-            </div>
-            <div class="expertise-box">
-                <i class='bx bx-brain'></i>
-                <h3>Deep Learning</h3>
-                <p>An online course on Deep Learning offered by Simplilearn</p>
-                <a href="https://www.simplilearn.com/skillup-certificate-landing?token=eyJjb3Vyc2VfaWQiOiIxNzIxIiwiY2VydGlmaWNhdGVfdXJsIjoiaHR0cHM6XC9cL2NlcnRpZmljYXRlcy5zaW1wbGljZG4ubmV0XC9zaGFyZVwvdGh1bWJfNDI2OTA5NF8xNjgxMDY4NTg5LnBuZyIsInVzZXJuYW1lIjoiVWRheSBTdXRyYWRoYXIifQ%3D%3D&utm_source=shared-certificate&utm_medium=lms&utm_campaign=shared-certificate-promotion&referrer=https%3A%2F%2Flms.simplilearn.com%2Fcourses%2F4210%2FDeep-Learning-for-Beginners%2Fcertificate%2Fdownload-skillup&%24web_only=true&_branch_match_id=1172809223071400507&_branch_referrer=H4sIAAAAAAAAA8soKSkottLXL87MLcjJ1EssKNDLyczL1k%2FVz%2Ff3K3AtiXQPqkwCAOIEm2olAAAA" class="btn">Certification</a>
-            </div>
-            <div class="expertise-box">
-                <i class='bx bxl-aws' ></i>
-                <h3>Robotics on AWS</h3>
-                <p>An online course on Robotics on AWS offered by Amazon Web Service (AWS)</p>
-                <a href="https://in.docs.wps.com/l/sIMjUlMO-Aejl1qEG?sa=00&st=0t&v=v2" class="btn">Certification</a>
-            </div>
-            <div class="expertise-box">
-                <i class='bx bxl-java' ></i>
-                <h3>Java(Basics)</h3>
-                <p>An online course on Java(Basics) offered by HackerRank</p>
-                <a href="https://www.hackerrank.com/certificates/69c6d1013c9e" class="btn">Certification</a>
-            </div>
-            <div class="expertise-box">
-                <i class='bx bx-file'></i>
-                <h3>SQL(Basics)</h3>
-                <p>An online course on SQL(Basics) offered by HackerRank</p>
-                <a href="https://www.hackerrank.com/certificates/a3d2b96a858c" class="btn">Certification</a>
-            </div>
-            <div class="expertise-box">
-                <i class='bx bxl-python' ></i>
-                <h3>Python(Basics)</h3>
-                <p>An online course on Python(Basics) offered by HackerRank</p>
-                <a href="https://www.hackerrank.com/certificates/4fdb68e95ffb" class="btn">Certification</a>
-            </div>
-        </div>
-    </section>
-    <section class="services" id="services">
-        <h2 class="heading">My <span>Services</span></h2>
-        <div class="services-container">
-            <div class="services-box">
-                <i class="bx bx-code-alt"></i>
-                <h3>Web Development</h3>
-                <p>Web Development services are provided here. To know more click below</p>
-                <a href="webd.html" class="btn">Know More</a>
-            </div>
-            <div class="services-box">
-                <i class='bx bxl-python'></i>
-                <h3>Python Projects</h3>
-                <p>Services on any type of python projects are provided here. To know more click below</p>
-                <a href="pp.html" class="btn">Know More</a>
-            </div>
-            <div class="services-box">
-                <i class='bx bxl-google' ></i>
-                <h3>Google Analytics</h3>
-                <p>Google Analytics service is provided here. To know more click below</p>
-                <a href="ga.html" class="btn">Know More</a>
-            </div>
-        </div>
-    </section>
-    <section class="portfolio" id="portfolio">
-        <h2 class="heading">Latest <span>Projects</span></h2>
-        <div class="portfolio-container">
-            <div class="portfolio-box">
-                <img src="images/RCS.png" alt="">
-                <div class="portfolio-layer">
-                    <h4>Rubik's Cube Solver</h4>
-                    <p>This is a Rubik's Cube solving App. You can solve your own rubik's cube just by positioning your cube's colour with in the App.</p>
-                    <a href="https://rubiks-cube-solver-kappa.vercel.app/"><i class='bx bx-link-external' ></i></a>
+    </aside>
+
+    <main>
+        <section class="home section" id="home">
+            <div class="container home-grid">
+                <div class="home-content reveal">
+                    <div class="driver-badge">
+                        <span class="live-dot"></span>
+                        <span>P1 GRID</span>
+                        <span class="sep">//</span>
+                        <span>IIT KHARAGPUR</span>
+                        <span class="sep">//</span>
+                        <span>OPEN FOR ROLES</span>
+                    </div>
+
+                    <p class="hero-eyebrow">DRIVER TELEMETRY // HELLO, IT'S ME</p>
+                    <h1 class="hero-name">Uday <span class="accent-stroke">Sutradhar</span></h1>
+
+                    <h2 class="hero-role">
+                        And I'm <span class="typed-wrap"><span class="multiple-text" id="typed-text">a Full Stack Developer</span><span class="typed-cursor" aria-hidden="true">|</span></span>
+                    </h2>
+
+                    <p class="hero-desc">
+                        Welcome to my race garage—a high-velocity hub for my MERN-stack builds, AI/ML models, cybersecurity certifications, and engineering services.
+                    </p>
+
+                    <div class="hero-cta">
+                        <a href="myresume_udaysutradhar_software.pdf" class="f1-btn f1-btn-primary" download>
+                            <i class="bx bx-download"></i>
+                            <span>Download CV</span>
+                        </a>
+                        <a href="#contact" class="f1-btn f1-btn-outline">
+                            <i class="bx bx-radio"></i>
+                            <span>Hire Me</span>
+                        </a>
+                    </div>
+
+                    <div class="social-media" aria-label="Social Links">
+                        <a href="https://github.com/UdaySutradhar" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="bx bxl-github"></i></a>
+                        <a href="https://www.linkedin.com/in/uday-sutradhar-61199321b/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="bx bxl-linkedin"></i></a>
+                        <a href="https://twitter.com/UdaySutradhar5" target="_blank" rel="noopener noreferrer" aria-label="Twitter / X"><i class="bx bxl-twitter"></i></a>
+                        <a href="https://instagram.com/uday__sutradhar?igshid=YmMyMTA2M2Y=" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="bx bxl-instagram-alt"></i></a>
+                        <a href="https://www.facebook.com/raja.sutradhar.399041" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="bx bxl-facebook"></i></a>
+                    </div>
+                </div>
+
+                <div class="hero-console reveal">
+                    <div class="console-tabs" role="tablist">
+                        <button type="button" class="console-tab active" data-tab="driver-panel" role="tab" aria-selected="true">
+                            <i class="bx bx-id-card"></i> DRIVER CARD
+                        </button>
+                        <button type="button" class="console-tab" data-tab="reaction-panel" role="tab" aria-selected="false">
+                            <i class="bx bx-stopwatch"></i> REACTION TEST
+                        </button>
+                    </div>
+
+                    <div class="console-panel active" id="driver-panel" role="tabpanel">
+                        <div class="driver-frame">
+                            <div class="driver-number" aria-hidden="true">01</div>
+                            <div class="driver-ring">
+                                <img src="images/pic1.png" alt="Uday Sutradhar portrait" class="driver-photo">
+                            </div>
+                            <div class="driver-hud-overlay">
+                                <div><span>CAR</span><strong>US-26</strong></div>
+                                <div><span>TYRE</span><strong class="soft-tyre">SOFT</strong></div>
+                                <div><span>PING</span><strong>LIVE</strong></div>
+                            </div>
+                        </div>
+                        <div class="driver-mini-stats">
+                            <div class="mini-stat">
+                                <span class="label">CERTIFICATIONS</span>
+                                <strong>09</strong>
+                            </div>
+                            <div class="mini-stat">
+                                <span class="label">SHIPPED BUILDS</span>
+                                <strong>06+</strong>
+                            </div>
+                            <div class="mini-stat">
+                                <span class="label">CORE STACK</span>
+                                <strong>MERN / ML</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="console-panel" id="reaction-panel" role="tabpanel">
+                        <div class="reaction-box">
+                            <div class="reaction-header">
+                                <span class="mono-tag">F1 START REACTION SIMULATOR</span>
+                                <span class="best-badge">BEST: <strong id="best-reaction">--</strong></span>
+                            </div>
+
+                            <div class="mini-gantry" id="mini-gantry" aria-hidden="true">
+                                <span></span><span></span><span></span><span></span><span></span>
+                            </div>
+
+                            <div class="reaction-display" id="reaction-display">0.000 s</div>
+                            <p class="reaction-msg" id="reaction-msg">Wait for all 5 red lights to go OUT, then tap/click immediately.</p>
+
+                            <button type="button" class="f1-btn f1-btn-primary reaction-btn" id="reaction-btn">
+                                START LIGHTS
+                            </button>
+                        </div>
+                    </div>
                 </div>
             </div>
-            <div class="portfolio-box">
-                <img src="images/portfolio2.png" alt="">
-                <div class="portfolio-layer">
-                    <h4>Portfolio</h4>
-                    <p>This is my portfolio, in which you are currently in. </p>
-                    <a href="https://udaysutradhar.in/"><i class='bx bx-link-external' ></i></a>
+        </section>
+
+        <section class="about section" id="about">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-kicker">SECTOR 02 // DRIVER DOSSIER</span>
+                    <h2 class="heading">About <span>Me</span></h2>
+                </div>
+
+                <div class="about-grid">
+                    <div class="about-card reveal">
+                        <div class="about-photo-wrap">
+                            <img src="images/pic2.png" alt="Uday Sutradhar" class="about-photo">
+                            <div class="photo-scanline" aria-hidden="true"></div>
+                        </div>
+                        <div class="about-meta-list">
+                            <div><span>BASE</span><strong>IIT Kharagpur</strong></div>
+                            <div><span>DEGREE</span><strong>B.Tech, MME</strong></div>
+                            <div><span>ROLE</span><strong>MERN-Stack Dev</strong></div>
+                        </div>
+                    </div>
+
+                    <div class="about-content reveal">
+                        <div class="spec-pill">MERN-STACK DEVELOPER &amp; AI/ML BUILDER</div>
+                        <h3>Engineering fast, scalable software with race-day precision.</h3>
+                        <p>
+                            I am a MERN-Stack Developer and 4th-Year Undergraduate at <strong>IIT Kharagpur</strong>, enrolled in its B.Tech program in Metallurgical &amp; Materials Engineering. I combine full-stack web engineering with applied machine learning, Python automation, and cybersecurity fundamentals to ship reliable, real-world products.
+                        </p>
+
+                        <div class="about-actions">
+                            <a href="https://www.linkedin.com/in/udaysutradhar/" target="_blank" rel="noopener noreferrer" class="f1-btn f1-btn-primary">
+                                <i class="bx bxl-linkedin-square"></i>
+                                <span>Read More on LinkedIn</span>
+                            </a>
+                            <a href="#portfolio" class="f1-btn f1-btn-outline">
+                                <i class="bx bx-flag"></i>
+                                <span>Inspect Race Builds</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="car-inspector reveal">
+                    <div class="inspector-head">
+                        <div>
+                            <span class="section-kicker">INTERACTIVE CHASSIS TELEMETRY</span>
+                            <h3>Inspect My Engineering Stack</h3>
+                        </div>
+                        <p class="inspector-hint">Tap any glowing zone on the car or select a system below</p>
+                    </div>
+
+                    <div class="inspector-body">
+                        <div class="car-stage">
+    
+                            <svg viewBox="0 0 600 220" class="f1-car-svg" role="img" aria-label="Interactive F1 Car Tech Stack Diagram">
+       
+                                <line x1="20" y1="110" x2="580" y2="110" stroke="rgba(255,255,255,0.06)" stroke-dasharray="6 6"/>
+
+                                <!-- Tyres -->
+                                <rect x="112" y="20" width="66" height="34" rx="10" fill="#181b24" stroke="#383f54" stroke-width="2"/>
+                                <rect x="112" y="166" width="66" height="34" rx="10" fill="#181b24" stroke="#383f54" stroke-width="2"/>
+                                <rect x="424" y="24" width="60" height="30" rx="9" fill="#181b24" stroke="#383f54" stroke-width="2"/>
+                                <rect x="424" y="166" width="60" height="30" rx="9" fill="#181b24" stroke="#383f54" stroke-width="2"/>
+                                <!-- Red soft tyre stripes -->
+                                <line x1="122" y1="37" x2="168" y2="37" stroke="var(--f1-red)" stroke-width="2.5"/>
+                                <line x1="122" y1="183" x2="168" y2="183" stroke="var(--f1-red)" stroke-width="2.5"/>
+                                <line x1="434" y1="39" x2="474" y2="39" stroke="var(--f1-red)" stroke-width="2.5"/>
+                                <line x1="434" y1="181" x2="474" y2="181" stroke="var(--f1-red)" stroke-width="2.5"/>
+
+                                <!-- Rear Wing -->
+                                <path d="M 48 44 L 88 44 L 94 176 L 48 176 Z" fill="#1b1f2c" stroke="rgba(255,255,255,0.28)" stroke-width="2"/>
+                                <!-- Floor & Sidepods -->
+                                <path d="M 100 66 L 230 56 L 340 72 L 385 94 L 385 126 L 340 148 L 230 164 L 100 154 Z" fill="#141720" stroke="var(--f1-red)" stroke-width="2"/>
+                                <!-- Monocoque & Nose -->
+                                <path d="M 105 92 L 320 88 L 495 99 L 542 106 L 542 114 L 495 121 L 320 132 L 105 128 Z" fill="#202534" stroke="rgba(255,255,255,0.45)" stroke-width="1.8"/>
+                                <!-- Cockpit / Halo -->
+                                <ellipse cx="295" cy="110" rx="34" ry="14" fill="#090a0f" stroke="var(--f1-cyan)" stroke-width="2"/>
+                                <!-- Front Wing -->
+                                <path d="M 516 42 L 552 52 L 552 168 L 516 178 L 502 156 L 516 110 L 502 64 Z" fill="#1b1f2c" stroke="var(--f1-red)" stroke-width="2"/>
+
+                                <!-- Interactive Hotspots -->
+                                <g class="car-hotspot active" data-zone="frontend" tabindex="0" role="button" aria-label="Front Wing: Frontend & UI">
+                                    <circle cx="525" cy="110" r="18" class="pulse-ring"/>
+                                    <circle cx="525" cy="110" r="7" class="core-dot"/>
+                                </g>
+                                <g class="car-hotspot" data-zone="backend" tabindex="0" role="button" aria-label="Power Unit: MERN Backend">
+                                    <circle cx="195" cy="110" r="18" class="pulse-ring"/>
+                                    <circle cx="195" cy="110" r="7" class="core-dot"/>
+                                </g>
+                                <g class="car-hotspot" data-zone="security" tabindex="0" role="button" aria-label="Halo: CyberSecurity">
+                                    <circle cx="295" cy="110" r="18" class="pulse-ring"/>
+                                    <circle cx="295" cy="110" r="7" class="core-dot"/>
+                                </g>
+                                <g class="car-hotspot" data-zone="aiml" tabindex="0" role="button" aria-label="Sidepods: AI & Machine Learning">
+                                    <circle cx="275" cy="68" r="16" class="pulse-ring"/>
+                                    <circle cx="275" cy="68" r="6" class="core-dot"/>
+                                </g>
+                                <g class="car-hotspot" data-zone="cloud" tabindex="0" role="button" aria-label="Rear Wing: Cloud, SQL & Analytics">
+                                    <circle cx="70" cy="110" r="18" class="pulse-ring"/>
+                                    <circle cx="70" cy="110" r="7" class="core-dot"/>
+                                </g>
+                            </svg>
+
+                            <div class="zone-pills" role="group" aria-label="Chassis system selector">
+                                <button type="button" class="zone-pill active" data-zone="frontend">FRONT WING • UI</button>
+                                <button type="button" class="zone-pill" data-zone="backend">POWER UNIT • MERN</button>
+                                <button type="button" class="zone-pill" data-zone="aiml">AERO • AI / ML</button>
+                                <button type="button" class="zone-pill" data-zone="security">HALO • SECURITY</button>
+                                <button type="button" class="zone-pill" data-zone="cloud">DRS WING • CLOUD &amp; DATA</button>
+                            </div>
+                        </div>
+
+                        <div class="zone-readout" id="zone-readout" aria-live="polite">
+                            <div class="zone-code" id="zone-code">SYS-01 // FRONT WING AERO</div>
+                            <h4 id="zone-title">Frontend &amp; Interactive UI</h4>
+                            <p id="zone-desc">Responsive interfaces engineered for instant feedback, fluid grids across every device, and modern React component architecture.</p>
+                            <div class="zone-tags" id="zone-tags">
+                                <span>React.js</span><span>JavaScript (ES6+)</span><span>HTML5</span><span>CSS3</span><span>Responsive UX</span>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
-            <div class="portfolio-box">
-                <img src="images/chatapp.png" alt="">
-                <div class="portfolio-layer">
-                    <h4>Chatty : Realtime-Chat App</h4>
-                    <p>This is a Real-time Chat App. You can chat with you loved ones 24/7 using this app. </p>
-                    <a href="https://github.com/UdaySutradhar/Real-time_Chat"><i class='bx bx-link-external' ></i></a>
+        </section>
+
+        <section class="expertise section" id="expertise">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-kicker">SECTOR 03 // SUPER LICENSE &amp; CREDENTIALS</span>
+                    <h2 class="heading">My <span>Expertise</span></h2>
+                </div>
+
+                <!-- Interactive Filter Tabs -->
+                <div class="filter-bar reveal" role="tablist" aria-label="Filter certifications">
+                    <button type="button" class="filter-btn active" data-filter="all">ALL (9)</button>
+                    <button type="button" class="filter-btn" data-filter="ai">AI &amp; ML (3)</button>
+                    <button type="button" class="filter-btn" data-filter="sec">CYBERSECURITY (2)</button>
+                    <button type="button" class="filter-btn" data-filter="core">CLOUD &amp; CORE (4)</button>
+                </div>
+
+                <div class="expertise-container">
+                    <article class="expertise-box reveal" data-cat="sec">
+                        <div class="card-top-meta"><span>LIC-01</span><span>SIMPLILEARN</span></div>
+                        <div class="card-icon"><i class="fa-solid fa-user-secret"></i></div>
+                        <h3>Introduction to Ethical Hacking</h3>
+                        <p>An online course on Ethical Hacking offered by Simplilearn</p>
+                        <a href="https://www.simplilearn.com/skillup-certificate-landing?token=eyJjb3Vyc2VfaWQiOiIzMjY4IiwiY2VydGlmaWNhdGVfdXJsIjoiaHR0cHM6XC9cL2NlcnRpZmljYXRlcy5zaW1wbGljZG4ubmV0XC9zaGFyZVwvdGh1bWJfNDI2NTg0Ml8xNjgwODU5NTM5LnBuZyIsInVzZXJuYW1lIjoiVWRheSBTdXRyYWRoYXIgIn0&utm_source=shared-certificate&utm_medium=app_lms&utm_campaign=shared-certificate-promotion&referrer=https%3A%2F%2Fcertificates.simplicdn.net%2Fshare%2Fthumb_4265842_1680859539.png&_branch_match_id=1172809223071400507&_branch_referrer=H4sIAAAAAAAAA8soKSkottLXL87MLcjJ1EssKNDLyczL1i808s4qNit196tMAgAu3SJ6IwAAAA%3D%3D" target="_blank" rel="noopener noreferrer" class="f1-btn f1-btn-sm">
+                            <span>Certification</span><i class="bx bx-link-external"></i>
+                        </a>
+                    </article>
+
+                    <article class="expertise-box reveal" data-cat="sec">
+                        <div class="card-top-meta"><span>LIC-02</span><span>SIMPLILEARN</span></div>
+                        <div class="card-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                        <h3>Introduction to CyberSecurity</h3>
+                        <p>An online course on CyberSecurity offered by Simplilearn</p>
+                        <a href="https://www.simplilearn.com/skillup-certificate-landing?token=eyJjb3Vyc2VfaWQiOiIxMjEzIiwiY2VydGlmaWNhdGVfdXJsIjoiaHR0cHM6XC9cL2NlcnRpZmljYXRlcy5zaW1wbGljZG4ubmV0XC9zaGFyZVwvdGh1bWJfNDI2NTA4NV8xNjgwODU5MzMwLnBuZyIsInVzZXJuYW1lIjoiVWRheSBTdXRyYWRoYXIgIn0&utm_source=shared-certificate&utm_medium=app_lms&utm_campaign=shared-certificate-promotion&referrer=https%3A%2F%2Fcertificates.simplicdn.net%2Fshare%2Fthumb_4265085_1680859330.png&_branch_match_id=1172809223071400507&_branch_referrer=H4sIAAAAAAAAA8soKSkottLXL87MLcjJ1EssKNDLyczL1k8yyHYxjcpy96tMAgAv0pOdIwAAAA%3D%3D" target="_blank" rel="noopener noreferrer" class="f1-btn f1-btn-sm">
+                            <span>Certification</span><i class="bx bx-link-external"></i>
+                        </a>
+                    </article>
+
+                    <article class="expertise-box reveal" data-cat="ai">
+                        <div class="card-top-meta"><span>LIC-03</span><span>SIMPLILEARN</span></div>
+                        <div class="card-icon"><i class="fa-solid fa-microchip"></i></div>
+                        <h3>Introduction to Artificial Intelligence</h3>
+                        <p>An online course on Artificial Intelligence offered by Simplilearn</p>
+                        <a href="https://www.simplilearn.com/skillup-certificate-landing?token=eyJjb3Vyc2VfaWQiOiI5MzIiLCJjZXJ0aWZpY2F0ZV91cmwiOiJodHRwczpcL1wvY2VydGlmaWNhdGVzLnNpbXBsaWNkbi5uZXRcL3NoYXJlXC90aHVtYl80MjY2MTQ1XzE2ODA4Njc3NjAucG5nIiwidXNlcm5hbWUiOiJVZGF5IFN1dHJhZGhhciAifQ&utm_source=shared-certificate&utm_medium=app_lms&utm_campaign=shared-certificate-promotion&referrer=https%3A%2F%2Fcertificates.simplicdn.net%2Fshare%2Fthumb_4266145_1680867760.png&_branch_match_id=1172809223071400507&_branch_referrer=H4sIAAAAAAAAA8soKSkottLXL87MLcjJ1EssKNDLyczL1g%2FKdSwJCfcL8KtMAgDmfdEDIwAAAA%3D%3D" target="_blank" rel="noopener noreferrer" class="f1-btn f1-btn-sm">
+                            <span>Certification</span><i class="bx bx-link-external"></i>
+                        </a>
+                    </article>
+
+                    <article class="expertise-box reveal" data-cat="ai">
+                        <div class="card-top-meta"><span>LIC-04</span><span>STANFORD / COURSERA</span></div>
+                        <div class="card-icon"><i class="bx bx-line-chart"></i></div>
+                        <h3>Supervised ML: Regression and Classification</h3>
+                        <p>An online course on Supervised Machine Learning offered by DeepLearning.AI, Coursera, Stanford CPD, UVM</p>
+                        <a href="https://www.coursera.org/account/accomplishments/verify/NF6RK9GUYH6W" target="_blank" rel="noopener noreferrer" class="f1-btn f1-btn-sm">
+                            <span>Certification</span><i class="bx bx-link-external"></i>
+                        </a>
+                    </article>
+
+                    <article class="expertise-box reveal" data-cat="ai">
+                        <div class="card-top-meta"><span>LIC-05</span><span>SIMPLILEARN</span></div>
+                        <div class="card-icon"><i class="bx bx-brain"></i></div>
+                        <h3>Deep Learning</h3>
+                        <p>An online course on Deep Learning offered by Simplilearn</p>
+                        <a href="https://www.simplilearn.com/skillup-certificate-landing?token=eyJjb3Vyc2VfaWQiOiIxNzIxIiwiY2VydGlmaWNhdGVfdXJsIjoiaHR0cHM6XC9cL2NlcnRpZmljYXRlcy5zaW1wbGljZG4ubmV0XC9zaGFyZVwvdGh1bWJfNDI2OTA5NF8xNjgxMDY4NTg5LnBuZyIsInVzZXJuYW1lIjoiVWRheSBTdXRyYWRoYXIifQ%3D%3D&utm_source=shared-certificate&utm_medium=lms&utm_campaign=shared-certificate-promotion&referrer=https%3A%2F%2Flms.simplilearn.com%2Fcourses%2F4210%2FDeep-Learning-for-Beginners%2Fcertificate%2Fdownload-skillup&%24web_only=true&_branch_match_id=1172809223071400507&_branch_referrer=H4sIAAAAAAAAA8soKSkottLXL87MLcjJ1EssKNDLyczL1k%2FVz%2Ff3K3AtiXQPqkwCAOIEm2olAAAA" target="_blank" rel="noopener noreferrer" class="f1-btn f1-btn-sm">
+                            <span>Certification</span><i class="bx bx-link-external"></i>
+                        </a>
+                    </article>
+
+                    <article class="expertise-box reveal" data-cat="core">
+                        <div class="card-top-meta"><span>LIC-06</span><span>AWS</span></div>
+                        <div class="card-icon"><i class="bx bxl-aws"></i></div>
+                        <h3>Robotics on AWS</h3>
+                        <p>An online course on Robotics on AWS offered by Amazon Web Services (AWS)</p>
+                        <a href="https://in.docs.wps.com/l/sIMjUlMO-Aejl1qEG?sa=00&st=0t&v=v2" target="_blank" rel="noopener noreferrer" class="f1-btn f1-btn-sm">
+                            <span>Certification</span><i class="bx bx-link-external"></i>
+                        </a>
+                    </article>
+
+                    <article class="expertise-box reveal" data-cat="core">
+                        <div class="card-top-meta"><span>LIC-07</span><span>HACKERRANK</span></div>
+                        <div class="card-icon"><i class="bx bxl-java"></i></div>
+                        <h3>Java (Basics)</h3>
+                        <p>An online certification in Java (Basics) offered by HackerRank</p>
+                        <a href="https://www.hackerrank.com/certificates/69c6d1013c9e" target="_blank" rel="noopener noreferrer" class="f1-btn f1-btn-sm">
+                            <span>Certification</span><i class="bx bx-link-external"></i>
+                        </a>
+                    </article>
+
+                    <article class="expertise-box reveal" data-cat="core">
+                        <div class="card-top-meta"><span>LIC-08</span><span>HACKERRANK</span></div>
+                        <div class="card-icon"><i class="bx bx-data"></i></div>
+                        <h3>SQL (Basics)</h3>
+                        <p>An online certification in SQL (Basics) offered by HackerRank</p>
+                        <a href="https://www.hackerrank.com/certificates/a3d2b96a858c" target="_blank" rel="noopener noreferrer" class="f1-btn f1-btn-sm">
+                            <span>Certification</span><i class="bx bx-link-external"></i>
+                        </a>
+                    </article>
+
+                    <article class="expertise-box reveal" data-cat="core">
+                        <div class="card-top-meta"><span>LIC-09</span><span>HACKERRANK</span></div>
+                        <div class="card-icon"><i class="bx bxl-python"></i></div>
+                        <h3>Python (Basics)</h3>
+                        <p>An online certification in Python (Basics) offered by HackerRank</p>
+                        <a href="https://www.hackerrank.com/certificates/4fdb68e95ffb" target="_blank" rel="noopener noreferrer" class="f1-btn f1-btn-sm">
+                            <span>Certification</span><i class="bx bx-link-external"></i>
+                        </a>
+                    </article>
                 </div>
             </div>
-            <div class="portfolio-box">
-                <img src="images/uday-garments.png" alt="">
-                <div class="portfolio-layer">
-                    <h4>Uday Garments : E-commerce Website</h4>
-                    <p>This is Uday Garments, an e-commerce platform. You can buy any type of cloth you want, be it a men collection or women or kid. Everything is now at one place. </p>
-                    <a href="https://github.com/UdaySutradhar/Uday-Garments"><i class='bx bx-link-external' ></i></a>
+        </section>
+
+        <!-- ================= SERVICES / PIT WALL CREW ================= -->
+        <section class="services section" id="services">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-kicker">PIT LANE // ENGINEERING BAYS</span>
+                    <h2 class="heading">My <span>Services</span></h2>
+                </div>
+
+                <div class="services-container">
+                    <article class="services-box reveal">
+                        <div class="pit-bay-tag">PIT BAY 01</div>
+                        <div class="card-icon"><i class="bx bx-code-alt"></i></div>
+                        <h3>Web Development</h3>
+                        <p>Full-stack, responsive websites and web applications built for speed, clean UI, and seamless performance across every screen.</p>
+                        <a href="webd.html" class="f1-btn f1-btn-primary">
+                            <span>Know More</span><i class="bx bx-right-arrow-alt"></i>
+                        </a>
+                    </article>
+
+                    <article class="services-box reveal">
+                        <div class="pit-bay-tag">PIT BAY 02</div>
+                        <div class="card-icon"><i class="bx bxl-python"></i></div>
+                        <h3>Python Projects</h3>
+                        <p>Custom Python engineering—from machine learning models and data analysis pipelines to backend automation scripts.</p>
+                        <a href="pp.html" class="f1-btn f1-btn-primary">
+                            <span>Know More</span><i class="bx bx-right-arrow-alt"></i>
+                        </a>
+                    </article>
+
+                    <article class="services-box reveal">
+                        <div class="pit-bay-tag">PIT BAY 03</div>
+                        <div class="card-icon"><i class="bx bxl-google"></i></div>
+                        <h3>Google Analytics</h3>
+                        <p>Telemetry for your business—custom event tracking, conversion funnels, audience segments, and actionable performance reports.</p>
+                        <a href="ga.html" class="f1-btn f1-btn-primary">
+                            <span>Know More</span><i class="bx bx-right-arrow-alt"></i>
+                        </a>
+                    </article>
                 </div>
             </div>
-            <div class="portfolio-box">
-                <img src="images/mdp.png" alt="">
-                <div class="portfolio-layer">
-                    <h4>Multiple Disease Predictor</h4>
-                    <p>This is a Multiple Disease Predictor. This is a ML model, which is being trained with several data sets for increasing the prediction accuracy. Till now only three disease can get detected.</p>
-                    <a href="https://udaysutradhar-multiple-disease-predictor-app-om1y2h.streamlit.app/"><i class='bx bx-link-external' ></i></a>
+        </section>
+        <section class="portfolio section" id="portfolio">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-kicker">RACE LOG // LIVE TIMING TOWER</span>
+                    <h2 class="heading">Latest <span>Projects</span></h2>
+                </div>
+
+                <div class="timing-showcase reveal">
+                    <div class="timing-tower" role="tablist" aria-label="Project Timing Tower">
+                        <div class="tower-header">
+                            <span>POS</span>
+                            <span>BUILD</span>
+                            <span>STACK</span>
+                        </div>
+                        <button type="button" class="tower-row active" data-project="0" role="tab" aria-selected="true">
+                            <span class="pos p1">P1</span>
+                            <span class="proj-name">Rubik's Cube Solver</span>
+                            <span class="proj-tag">ALG</span>
+                        </button>
+                        <button type="button" class="tower-row" data-project="1" role="tab" aria-selected="false">
+                            <span class="pos">P2</span>
+                            <span class="proj-name">Chatty Real-Time App</span>
+                            <span class="proj-tag">MERN</span>
+                        </button>
+                        <button type="button" class="tower-row" data-project="2" role="tab" aria-selected="false">
+                            <span class="pos">P3</span>
+                            <span class="proj-name">Multiple Disease Predictor</span>
+                            <span class="proj-tag">ML</span>
+                        </button>
+                        <button type="button" class="tower-row" data-project="3" role="tab" aria-selected="false">
+                            <span class="pos">P4</span>
+                            <span class="proj-name">Uday Garments E-Commerce</span>
+                            <span class="proj-tag">SHOP</span>
+                        </button>
+                        <button type="button" class="tower-row" data-project="4" role="tab" aria-selected="false">
+                            <span class="pos">P5</span>
+                            <span class="proj-name">Twitter Clone</span>
+                            <span class="proj-tag">FULL</span>
+                        </button>
+                        <button type="button" class="tower-row" data-project="5" role="tab" aria-selected="false">
+                            <span class="pos">P6</span>
+                            <span class="proj-name">F1 Telemetry Portfolio</span>
+                            <span class="proj-tag">WEB</span>
+                        </button>
+                    </div>
+
+                    <div class="telemetry-viewer" id="telemetry-viewer" aria-live="polite">
+                        <div class="viewer-media">
+                            <img id="viewer-img" src="images/RCS.png" alt="Rubik's Cube Solver preview">
+                            <span class="viewer-badge" id="viewer-badge">LIVE DEPLOYMENT</span>
+                        </div>
+                        <div class="viewer-body">
+                            <div class="viewer-meta" id="viewer-meta">CAR #01 // ALGORITHMS &amp; INTERACTIVE UI</div>
+                            <h3 id="viewer-title">Rubik's Cube Solver</h3>
+                            <p id="viewer-desc">This is a Rubik's Cube solving App. You can solve your own Rubik's cube just by positioning your cube's colours within the App.</p>
+                            <div class="viewer-footer">
+                                <div class="viewer-tags" id="viewer-tags">
+                                    <span>JavaScript</span><span>Solver Engine</span><span>Vercel</span>
+                                </div>
+                                <a id="viewer-link" href="https://rubiks-cube-solver-kappa.vercel.app/" target="_blank" rel="noopener noreferrer" class="f1-btn f1-btn-primary">
+                                    <span>Launch Telemetry</span><i class="bx bx-link-external"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="portfolio-container">
+                    <article class="portfolio-box reveal">
+                        <div class="project-thumb">
+                            <img src="images/RCS.png" alt="Rubik's Cube Solver" loading="lazy">
+                            <span class="grid-pos">P1</span>
+                        </div>
+                        <div class="project-info">
+                            <h4>Rubik's Cube Solver</h4>
+                            <p>Solve your own Rubik's cube by mapping your cube's colours directly inside the interactive app.</p>
+                            <a href="https://rubiks-cube-solver-kappa.vercel.app/" target="_blank" rel="noopener noreferrer" class="project-link">
+                                <span>Open Live App</span><i class="bx bx-link-external"></i>
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="portfolio-box reveal">
+                        <div class="project-thumb">
+                            <img src="images/chatapp.png" alt="Chatty Real-time Chat App" loading="lazy">
+                            <span class="grid-pos">P2</span>
+                        </div>
+                        <div class="project-info">
+                            <h4>Chatty : Real-Time Chat App</h4>
+                            <p>Real-time messaging web application built for seamless 24/7 instant conversations.</p>
+                            <a href="https://github.com/UdaySutradhar/Real-time_Chat" target="_blank" rel="noopener noreferrer" class="project-link">
+                                <span>View on GitHub</span><i class="bx bx-link-external"></i>
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="portfolio-box reveal">
+                        <div class="project-thumb">
+                            <img src="images/mdp.png" alt="Multiple Disease Predictor" loading="lazy">
+                            <span class="grid-pos">P3</span>
+                        </div>
+                        <div class="project-info">
+                            <h4>Multiple Disease Predictor</h4>
+                            <p>Machine learning web app trained across clinical datasets to predict Diabetes, Heart Disease, and Parkinson's.</p>
+                            <a href="https://udaysutradhar-multiple-disease-predictor-app-om1y2h.streamlit.app/" target="_blank" rel="noopener noreferrer" class="project-link">
+                                <span>Open Live ML App</span><i class="bx bx-link-external"></i>
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="portfolio-box reveal">
+                        <div class="project-thumb">
+                            <img src="images/uday-garments.png" alt="Uday Garments E-commerce Website" loading="lazy">
+                            <span class="grid-pos">P4</span>
+                        </div>
+                        <div class="project-info">
+                            <h4>Uday Garments : E-Commerce</h4>
+                            <p>Full-featured online clothing storefront covering men's, women's, and kids' collections in one place.</p>
+                            <a href="https://github.com/UdaySutradhar/Uday-Garments" target="_blank" rel="noopener noreferrer" class="project-link">
+                                <span>View on GitHub</span><i class="bx bx-link-external"></i>
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="portfolio-box reveal">
+                        <div class="project-thumb">
+                            <img src="images/twitter.png" alt="Twitter Clone" loading="lazy">
+                            <span class="grid-pos">P5</span>
+                        </div>
+                        <div class="project-info">
+                            <h4>Twitter Clone</h4>
+                            <p>Social media platform supporting account creation, profile photos, image uploads, and posting tweets.</p>
+                            <a href="https://github.com/UdaySutradhar/Twitter-Clone-Website" target="_blank" rel="noopener noreferrer" class="project-link">
+                                <span>View on GitHub</span><i class="bx bx-link-external"></i>
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="portfolio-box reveal">
+                        <div class="project-thumb">
+                            <img src="images/portfolio2.png" alt="Uday Sutradhar Portfolio" loading="lazy">
+                            <span class="grid-pos">P6</span>
+                        </div>
+                        <div class="project-info">
+                            <h4>Personal Portfolio</h4>
+                            <p>My interactive personal web hub—now upgraded to an F1 telemetry experience on udaysutradhar.in.</p>
+                            <a href="https://udaysutradhar.in/" target="_blank" rel="noopener noreferrer" class="project-link">
+                                <span>Visit Live Site</span><i class="bx bx-link-external"></i>
+                            </a>
+                        </div>
+                    </article>
                 </div>
             </div>
-            <div class="portfolio-box">
-                <img src="images/twitter.png" alt="">
-                <div class="portfolio-layer">
-                    <h4>Twitter Clone</h4>
-                    <p>This is a basic twitter clone. You can create account, can change photo, post photo, post tweets and do all the things which can be done using the original twitter.</p>
-                    <a href="https://github.com/UdaySutradhar/Twitter-Clone-Website"><i class='bx bx-link-external' ></i></a>
+        </section>
+        <section class="contact section" id="contact">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-kicker">PIT WALL // TEAM RADIO CHANNEL</span>
+                    <h2 class="heading">Contact <span>Me!</span></h2>
+                </div>
+
+                <div class="radio-console reveal">
+                    <div class="radio-bar">
+                        <div class="radio-id">
+                            <span class="live-dot"></span>
+                            <strong>UDAY SUTRADHAR</strong>
+                            <span>TEAM RADIO // CH 01</span>
+                        </div>
+                        <canvas id="radio-wave" width="240" height="36" aria-hidden="true"></canvas>
+                    </div>
+
+                    <!-- Exact Web3Forms Setup Preserved -->
+                    <form action="https://api.web3forms.com/submit" method="POST" class="f1-form" id="contact-form">
+                        <input type="hidden" name="access_key" value="5de42fa4-d1d2-4b3f-9e77-8b45603550e8">
+                        <input type="hidden" name="redirect" value="https://web3forms.com/success">
+
+                        <div class="input-grid">
+                            <div class="field">
+                                <label for="fullname">Driver / Sender Name</label>
+                                <input id="fullname" type="text" name="fullname" placeholder="Full Name" autocomplete="name" required>
+                            </div>
+                            <div class="field">
+                                <label for="emailid">Comms Email</label>
+                                <input id="emailid" type="email" name="emailid" placeholder="Email Id" autocomplete="email" required>
+                            </div>
+                            <div class="field">
+                                <label for="mobile">Mobile Number</label>
+                                <input id="mobile" type="tel" name="mobile" placeholder="Mobile Number" autocomplete="tel" required>
+                            </div>
+                            <div class="field">
+                                <label for="subject">Transmission Subject</label>
+                                <input id="subject" type="text" name="subject" placeholder="Email Subject" required>
+                            </div>
+                        </div>
+
+                        <div class="field">
+                            <label for="message">Radio Message</label>
+                            <textarea id="message" name="message" rows="6" placeholder="Your Message" required></textarea>
+                        </div>
+
+                        <div class="captcha-wrap">
+                            <div class="h-captcha" data-captcha="true" data-theme="dark"></div>
+                        </div>
+
+                        <div class="form-submit-wrap">
+                            <button type="submit" class="f1-btn f1-btn-primary submit-btn">
+                                <i class="bx bx-broadcast"></i>
+                                <span>Transmit Message</span>
+                            </button>
+                        </div>
+                    </form>
                 </div>
             </div>
-            
-        </div>
-    </section>
-    <section class="contact" id="contact">
-        <h2 class="heading">Contact <span>Me!</span></h2>
-        <form action="https://api.web3forms.com/submit" method="POST">
-            <div class="input-box">
-                <input type="hidden" name="access_key" value="5de42fa4-d1d2-4b3f-9e77-8b45603550e8">
-                <input type="text" name="fullname" placeholder="Full Name" required>
-                <input type="email" name="emailid" placeholder="Email Id" required>
-            </div>
-            <div class="input-box">
-                <input type="number" name="mobile" placeholder="Mobile Number" required>
-                <input type="text" name="subject" placeholder="Email Subject" required>
-                <textarea name="message" id="" cols="30" rows="10" placeholder="Your Message" required></textarea>
-            </div>
-            <input type="hidden" name="redirect" value="https://web3forms.com/success">
-            <div class="h-captcha" data-captcha="true"></div>
-            <input type="submit" value="Send Message" class="btn">
-        </form>
-        <script src="https://web3forms.com/client/script.js" async defer></script>
-    </section>
+            <script src="https://web3forms.com/client/script.js" async defer></script>
+        </section>
+    </main>
+
     <footer class="footer">
-        <div class="footer-text">
-            <p>Copyright &copy; 2026 by Uday Sutradhar | All Rights Reserved</p>
-        </div>
-        <div class="footer-iconTop">
-            <a href="#home"><i class='bx bx-up-arrow-alt'></i></a>
+        <div class="curb-strip" aria-hidden="true"></div>
+        <div class="container footer-inner">
+            <div class="footer-text">
+                <p>Copyright &copy; 2026 by <strong>Uday Sutradhar</strong> | All Rights Reserved</p>
+            </div>
+            <div class="footer-iconTop">
+                <a href="#home" aria-label="Back to top"><i class="bx bx-up-arrow-alt"></i></a>
+            </div>
         </div>
     </footer>
-    <script src="https://unpkg.com/scrollreveal"></script>
-    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+
     <script>
-        var loader = document.getElementById("preloader");
+        (() => {
+            let soundEnabled = false;
+            let audioCtx = null;
 
-        window.addEventListener("load", function(){
-        loader.style.display = "none";
-        });
-        let menuIcon = document.querySelector('#menu-icon');
-        let navbar = document.querySelector('.navbar');
+            function playTone(freq = 640, duration = 0.08, type = 'sine', gainVal = 0.06) {
+                if (!soundEnabled) return;
+                try {
+                    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                    if (!audioCtx) audioCtx = new AudioContextClass();
+                    if (audioCtx.state === 'suspended') audioCtx.resume();
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = type;
+                    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                    gain.gain.setValueAtTime(gainVal, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + duration);
+                } catch (e) {}
+            }
 
-        menuIcon.onclick = () => {
-            menuIcon.classList.toggle('bx-x');
-            navbar.classList.toggle('active');
-        };
-
-        let sections = document.querySelectorAll('section');
-        let navLinks = document.querySelectorAll('header nav a');
-
-        window.onscroll = () => {
-            sections.forEach(sec => {
-                let top = window.scrollY;
-                let offset = sec.offsetTop - 150;
-                let height = sec.offsetHeight;
-                let id = sec.getAttribute('id');
-                
-                if(top >= offset && top < offset + height) {
-                    navLinks.forEach(links => {
-                        links.classList.remove('active');
-                        document.querySelector('header nav a[href*= ' + id +']').classList.add('active');
-                    });
-                }; 
+            const soundToggle = document.getElementById('sound-toggle');
+            soundToggle.addEventListener('click', () => {
+                soundEnabled = !soundEnabled;
+                soundToggle.setAttribute('aria-pressed', String(soundEnabled));
+                soundToggle.classList.toggle('active', soundEnabled);
+                soundToggle.innerHTML = soundEnabled
+                    ? '<i class="bx bx-volume-full"></i>'
+                    : '<i class="bx bx-volume-mute"></i>';
+                if (soundEnabled) playTone(880, 0.1, 'triangle', 0.08);
             });
-            let header = document.querySelector('header');
-            header.classList.toggle('sticky', window.scrollY > 100);
+            const gantry = document.getElementById('launch-gantry');
+            const pods = gantry.querySelectorAll('.light-pod');
+            const gantryStatus = document.getElementById('gantry-status');
+            const skipBtn = document.getElementById('skip-intro-btn');
+            const replayBtn = document.getElementById('replay-lights');
+            let gantryTimers = [];
 
-            menuIcon.classList.remove('bx-x');
-            navbar.classList.remove('active');
-        };
+            function clearGantryTimers() {
+                gantryTimers.forEach(t => clearTimeout(t));
+                gantryTimers = [];
+            }
 
-        ScrollReveal({
-            distance: '80px',
-            duration: 2000,
-            delay: 200});
+            function dismissGantry() {
+                clearGantryTimers();
+                gantry.classList.add('hidden');
+                document.body.classList.remove('no-scroll');
+            }
 
-        ScrollReveal().reveal('.home-content, .heading', { origin: 'top'});
-        ScrollReveal().reveal('.home-img, .expertise-container, .services-container, .portfolio-box, .contact form', { origin: 'bottom'});
-        ScrollReveal().reveal('.home-content h1, .about-img', { origin: 'left'});
-        ScrollReveal().reveal('.home-content p, .about-content', { origin: 'right'});
+            function runLaunchSequence() {
+                clearGantryTimers();
+                gantry.classList.remove('hidden');
+                document.body.classList.add('no-scroll');
+                pods.forEach(p => p.classList.remove('lit', 'go'));
+                gantryStatus.textContent = 'HOLDING ON THE GRID...';
 
-        const typed = new Typed('.multiple-text', {
-            strings: ['a Full Stack Developer', 'an AI/ML Enthusiast', 'a CyberSecurity Enthusiast', 'an Ethical Hacking Enthusiast', 'an IITian'],
-            typeSpeed: 100,
-            backSpeed: 100,
-            backDelay: 1000,
-            loop: true
-        });
+                pods.forEach((pod, idx) => {
+                    gantryTimers.push(setTimeout(() => {
+                        pod.classList.add('lit');
+                        playTone(440, 0.12, 'square', 0.05);
+                        gantryStatus.textContent = `LIGHT ${idx + 1} OF 5`;
+                    }, 220 + idx * 240));
+                });
+
+                gantryTimers.push(setTimeout(() => {
+                    pods.forEach(p => {
+                        p.classList.remove('lit');
+                        p.classList.add('go');
+                    });
+                    gantryStatus.textContent = 'LIGHTS OUT AND AWAY WE GO!';
+                    playTone(980, 0.22, 'sawtooth', 0.07);
+                }, 1650));
+
+                gantryTimers.push(setTimeout(dismissGantry, 2100));
+            }
+
+            skipBtn.addEventListener('click', dismissGantry);
+            replayBtn.addEventListener('click', runLaunchSequence);
+
+            const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (prefersReduced || sessionStorage.getItem('f1_intro_seen')) {
+                dismissGantry();
+            } else {
+                sessionStorage.setItem('f1_intro_seen', '1');
+                runLaunchSequence();
+            }
+
+            const drsBtn = document.getElementById('drs-toggle');
+            drsBtn.addEventListener('click', () => {
+                const active = document.body.classList.toggle('drs-active');
+                drsBtn.classList.toggle('active', active);
+                drsBtn.setAttribute('aria-pressed', String(active));
+                playTone(active ? 1040 : 520, 0.1, 'triangle', 0.06);
+            });
+
+            const menuBtn = document.getElementById('menu-icon');
+            const navbar = document.getElementById('navbar');
+            const backdrop = document.getElementById('nav-backdrop');
+
+            function setMenu(open) {
+                navbar.classList.toggle('active', open);
+                backdrop.classList.toggle('active', open);
+                menuBtn.setAttribute('aria-expanded', String(open));
+                menuBtn.innerHTML = open ? '<i class="bx bx-x"></i>' : '<i class="bx bx-menu"></i>';
+            }
+
+            menuBtn.addEventListener('click', () => setMenu(!navbar.classList.contains('active')));
+            backdrop.addEventListener('click', () => setMenu(false));
+            navbar.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setMenu(false)));
+
+            const roles = [
+                'a Full Stack Developer',
+                'an AI/ML Enthusiast',
+                'a CyberSecurity Enthusiast',
+                'an Ethical Hacking Enthusiast',
+                'an IITian'
+            ];
+            const typedEl = document.getElementById('typed-text');
+            let roleIdx = 0, charIdx = roles[0].length, deleting = true;
+
+            function tickTyped() {
+                const current = roles[roleIdx];
+                if (deleting) {
+                    charIdx--;
+                    typedEl.textContent = current.slice(0, charIdx);
+                    if (charIdx === 0) {
+                        deleting = false;
+                        roleIdx = (roleIdx + 1) % roles.length;
+                        setTimeout(tickTyped, 280);
+                        return;
+                    }
+                    setTimeout(tickTyped, 42);
+                } else {
+                    charIdx++;
+                    typedEl.textContent = current.slice(0, charIdx);
+                    if (charIdx === current.length) {
+                        deleting = true;
+                        setTimeout(tickTyped, 1400);
+                        return;
+                    }
+                    setTimeout(tickTyped, 70);
+                }
+            }
+            if (!prefersReduced) setTimeout(tickTyped, 1600);
+
+            const sections = document.querySelectorAll('main section[id]');
+            const navLinks = document.querySelectorAll('.navbar a');
+            const minimapLinks = document.querySelectorAll('.minimap-dots a');
+            const rpmLeds = document.querySelectorAll('#rpm-leds span');
+            const hudSpeed = document.getElementById('hud-speed');
+            const hudGear = document.getElementById('hud-gear');
+            const hudSector = document.getElementById('hud-sector');
+            const hudLap = document.getElementById('hud-lap');
+            const trackProgress = document.getElementById('track-progress');
+            const trackCar = document.getElementById('track-car');
+
+            let trackLen = 0;
+            if (trackProgress && trackProgress.getTotalLength) {
+                trackLen = trackProgress.getTotalLength();
+                trackProgress.style.strokeDasharray = trackLen;
+                trackProgress.style.strokeDashoffset = trackLen;
+            }
+
+            let lastScrollY = window.scrollY;
+            let smoothVelocity = 0;
+
+            function updateTelemetry() {
+                const docHeight = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+                const progress = Math.min(1, Math.max(0, window.scrollY / docHeight));
+                const delta = Math.abs(window.scrollY - lastScrollY);
+                lastScrollY = window.scrollY;
+                smoothVelocity = smoothVelocity * 0.72 + delta * 0.28;
+
+                const drsBonus = document.body.classList.contains('drs-active') ? 32 : 0;
+                const speed = Math.min(358, Math.round(82 + progress * 175 + smoothVelocity * 3.5 + drsBonus));
+                const gear = Math.min(8, Math.max(1, Math.ceil(speed / 44)));
+                const sector = progress < 0.34 ? 'S1' : progress < 0.68 ? 'S2' : 'S3';
+
+                hudSpeed.textContent = String(speed).padStart(3, '0');
+                hudGear.textContent = `G${gear}`;
+                hudSector.textContent = sector;
+                hudLap.textContent = `${Math.round(progress * 100)}%`;
+
+                const litCount = Math.max(2, Math.round(((speed - 60) / 300) * rpmLeds.length));
+                rpmLeds.forEach((led, i) => {
+                    led.classList.toggle('on', i < litCount);
+                });
+
+                if (trackLen > 0) {
+                    const pt = trackProgress.getPointAtLength(progress * trackLen);
+                    trackCar.setAttribute('cx', pt.x.toFixed(1));
+                    trackCar.setAttribute('cy', pt.y.toFixed(1));
+                    trackProgress.style.strokeDashoffset = (trackLen * (1 - progress)).toFixed(1);
+                }
+
+                let activeId = 'home';
+                const checkY = window.scrollY + 180;
+                sections.forEach(sec => {
+                    if (checkY >= sec.offsetTop) activeId = sec.id;
+                });
+
+                navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === `#${activeId}`));
+                minimapLinks.forEach(a => a.classList.toggle('active', a.dataset.sec === activeId));
+            }
+
+            window.addEventListener('scroll', updateTelemetry, { passive: true });
+            updateTelemetry();
+
+            const consoleTabs = document.querySelectorAll('.console-tab');
+            const consolePanels = document.querySelectorAll('.console-panel');
+            consoleTabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    consoleTabs.forEach(t => {
+                        t.classList.remove('active');
+                        t.setAttribute('aria-selected', 'false');
+                    });
+                    consolePanels.forEach(p => p.classList.remove('active'));
+                    tab.classList.add('active');
+                    tab.setAttribute('aria-selected', 'true');
+                    document.getElementById(tab.dataset.tab).classList.add('active');
+                    playTone(720, 0.05, 'sine', 0.04);
+                });
+            });
+
+            const miniLights = document.querySelectorAll('#mini-gantry span');
+            const reactionBtn = document.getElementById('reaction-btn');
+            const reactionDisplay = document.getElementById('reaction-display');
+            const reactionMsg = document.getElementById('reaction-msg');
+            const bestReactionEl = document.getElementById('best-reaction');
+
+            let rxState = 'idle';
+            let rxStartTime = 0;
+            let rxTimers = [];
+            let bestMs = Number(localStorage.getItem('f1_best_rx')) || null;
+            if (bestMs) bestReactionEl.textContent = `${(bestMs / 1000).toFixed(3)}s`;
+
+            function resetRxTimers() {
+                rxTimers.forEach(t => clearTimeout(t));
+                rxTimers = [];
+            }
+
+            reactionBtn.addEventListener('click', () => {
+                if (rxState === 'idle') {
+                    resetRxTimers();
+                    rxState = 'arming';
+                    miniLights.forEach(l => l.classList.remove('lit', 'go'));
+                    reactionDisplay.textContent = 'WAIT...';
+                    reactionMsg.textContent = 'Hold steady—do not jump the start!';
+                    reactionBtn.textContent = 'TAP ON LIGHTS OUT';
+
+                    miniLights.forEach((light, i) => {
+                        rxTimers.push(setTimeout(() => {
+                            light.classList.add('lit');
+                            playTone(440, 0.09, 'square', 0.05);
+                        }, 350 + i * 420));
+                    });
+
+                    const randomDelay = 2450 + Math.random() * 1700;
+                    rxTimers.push(setTimeout(() => {
+                        miniLights.forEach(l => {
+                            l.classList.remove('lit');
+                            l.classList.add('go');
+                        });
+                        rxState = 'go';
+                        rxStartTime = performance.now();
+                        reactionDisplay.textContent = 'GO!';
+                        reactionMsg.textContent = 'LIGHTS OUT! HIT THE BUTTON NOW!';
+                        playTone(1000, 0.16, 'sawtooth', 0.06);
+                    }, randomDelay));
+                } else if (rxState === 'arming') {
+                    resetRxTimers();
+                    rxState = 'idle';
+                    miniLights.forEach(l => l.classList.remove('lit', 'go'));
+                    reactionDisplay.textContent = 'JUMP START';
+                    reactionMsg.textContent = '+5s penalty! Wait until all 5 red lights turn off.';
+                    reactionBtn.textContent = 'TRY AGAIN';
+                    playTone(180, 0.2, 'sawtooth', 0.06);
+                } else if (rxState === 'go') {
+                    const elapsed = Math.round(performance.now() - rxStartTime);
+                    rxState = 'idle';
+                    reactionDisplay.textContent = `${(elapsed / 1000).toFixed(3)} s`;
+                    if (!bestMs || elapsed < bestMs) {
+                        bestMs = elapsed;
+                        localStorage.setItem('f1_best_rx', String(bestMs));
+                        bestReactionEl.textContent = `${(bestMs / 1000).toFixed(3)}s`;
+                    }
+                    reactionMsg.textContent = elapsed < 240
+                        ? 'Pole Position reflexes! F1 driver-tier launch.'
+                        : elapsed < 360
+                            ? 'Clean launch—solid midfield reaction time.'
+                            : 'Wheelspin off the line—run another lap!';
+                    reactionBtn.textContent = 'RUN AGAIN';
+                    playTone(880, 0.1, 'triangle', 0.06);
+                }
+            });
+
+            const carZones = {
+                frontend: {
+                    code: 'SYS-01 // FRONT WING AERO',
+                    title: 'Frontend & Interactive UI',
+                    desc: 'Responsive interfaces engineered for instant feedback, fluid grids across every device, and modern React component architecture.',
+                    tags: ['React.js', 'JavaScript (ES6+)', 'HTML5', 'CSS3', 'Responsive UX']
+                },
+                backend: {
+                    code: 'SYS-02 // HYBRID POWER UNIT',
+                    title: 'MERN Stack & Backend Engineering',
+                    desc: 'Scalable REST APIs, real-time sockets, authentication flows, and database modeling built to handle high-velocity web workloads.',
+                    tags: ['MongoDB', 'Express.js', 'Node.js', 'Socket.io', 'REST APIs']
+                },
+                aiml: {
+                    code: 'SYS-03 // SIDEPOD AI & SENSORS',
+                    title: 'Machine Learning & Deep Learning',
+                    desc: 'Predictive modeling, classification pipelines, and neural networks trained on real-world datasets and deployed with Python & Streamlit.',
+                    tags: ['Python', 'Supervised ML', 'Deep Learning', 'Scikit-Learn', 'Streamlit']
+                },
+                security: {
+                    code: 'SYS-04 // TITANIUM HALO',
+                    title: 'CyberSecurity & Ethical Hacking',
+                    desc: 'Security-first engineering grounded in ethical hacking fundamentals, vulnerability awareness, and hardened web architectures.',
+                    tags: ['CyberSecurity', 'Ethical Hacking', 'Web Security', 'Auth & CAPTCHA']
+                },
+                cloud: {
+                    code: 'SYS-05 // DRS REAR WING & DATA',
+                    title: 'Cloud, Core Languages & Analytics',
+                    desc: 'Multi-language problem solving across Python, Java, and SQL, paired with AWS robotics foundations and Google Analytics telemetry.',
+                    tags: ['AWS', 'SQL', 'Java', 'Git & GitHub', 'Google Analytics']
+                }
+            };
+
+            const hotspots = document.querySelectorAll('.car-hotspot');
+            const zonePills = document.querySelectorAll('.zone-pill');
+            const zoneCode = document.getElementById('zone-code');
+            const zoneTitle = document.getElementById('zone-title');
+            const zoneDesc = document.getElementById('zone-desc');
+            const zoneTags = document.getElementById('zone-tags');
+
+            function selectCarZone(key) {
+                const data = carZones[key];
+                if (!data) return;
+                hotspots.forEach(h => h.classList.toggle('active', h.dataset.zone === key));
+                zonePills.forEach(p => p.classList.toggle('active', p.dataset.zone === key));
+                zoneCode.textContent = data.code;
+                zoneTitle.textContent = data.title;
+                zoneDesc.textContent = data.desc;
+                zoneTags.innerHTML = data.tags.map(t => `<span>${t}</span>`).join('');
+                playTone(680, 0.06, 'sine', 0.04);
+            }
+
+            hotspots.forEach(h => {
+                h.addEventListener('click', () => selectCarZone(h.dataset.zone));
+                h.addEventListener('keydown', e => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        selectCarZone(h.dataset.zone);
+                    }
+                });
+            });
+            zonePills.forEach(p => p.addEventListener('click', () => selectCarZone(p.dataset.zone)));
+
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const certCards = document.querySelectorAll('.expertise-box');
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const cat = btn.dataset.filter;
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    certCards.forEach(card => {
+                        const match = cat === 'all' || card.dataset.cat === cat;
+                        card.style.display = match ? 'flex' : 'none';
+                    });
+                    playTone(600, 0.05, 'triangle', 0.04);
+                });
+            });
+
+            const projectsData = [
+                {
+                    img: 'images/RCS.png',
+                    badge: 'LIVE DEPLOYMENT',
+                    meta: 'CAR #01 // ALGORITHMS & INTERACTIVE UI',
+                    title: "Rubik's Cube Solver",
+                    desc: "This is a Rubik's Cube solving App. You can solve your own Rubik's cube just by positioning your cube's colours within the App.",
+                    tags: ['JavaScript', 'Solver Engine', 'Vercel'],
+                    link: 'https://rubiks-cube-solver-kappa.vercel.app/',
+                    cta: 'Launch Live App'
+                },
+                {
+                    img: 'images/chatapp.png',
+                    badge: 'GITHUB REPO',
+                    meta: 'CAR #02 // REAL-TIME COMMUNICATIONS',
+                    title: 'Chatty : Real-Time Chat App',
+                    desc: 'This is a Real-time Chat App. You can chat with your loved ones 24/7 with low-latency messaging.',
+                    tags: ['MERN Stack', 'Real-Time', 'WebSockets'],
+                    link: 'https://github.com/UdaySutradhar/Real-time_Chat',
+                    cta: 'Inspect Source Code'
+                },
+                {
+                    img: 'images/mdp.png',
+                    badge: 'LIVE ML APP',
+                    meta: 'CAR #03 // PREDICTIVE MACHINE LEARNING',
+                    title: 'Multiple Disease Predictor',
+                    desc: 'An ML model trained on multiple clinical datasets for high prediction accuracy—detecting Diabetes, Heart Disease, and Parkinson\'s.',
+                    tags: ['Python', 'Machine Learning', 'Streamlit'],
+                    link: 'https://udaysutradhar-multiple-disease-predictor-app-om1y2h.streamlit.app/',
+                    cta: 'Launch ML App'
+                },
+                {
+                    img: 'images/uday-garments.png',
+                    badge: 'GITHUB REPO',
+                    meta: 'CAR #04 // E-COMMERCE PLATFORM',
+                    title: 'Uday Garments : E-Commerce Website',
+                    desc: 'An e-commerce storefront featuring men\'s, women\'s, and kids\' collections with clean product browsing in one unified platform.',
+                    tags: ['React / Web', 'E-Commerce', 'Storefront'],
+                    link: 'https://github.com/UdaySutradhar/Uday-Garments',
+                    cta: 'Inspect Source Code'
+                },
+                {
+                    img: 'images/twitter.png',
+                    badge: 'GITHUB REPO',
+                    meta: 'CAR #05 // SOCIAL PLATFORM CLONE',
+                    title: 'Twitter Clone',
+                    desc: 'A full social web app where users can create accounts, update profile photos, upload images, and publish tweets.',
+                    tags: ['Full Stack', 'Auth & Media', 'Social UI'],
+                    link: 'https://github.com/UdaySutradhar/Twitter-Clone-Website',
+                    cta: 'Inspect Source Code'
+                },
+                {
+                    img: 'images/portfolio2.png',
+                    badge: 'LIVE SITE',
+                    meta: 'CAR #06 // PERSONAL TELEMETRY HUB',
+                    title: 'Personal Portfolio (udaysutradhar.in)',
+                    desc: 'My personal portfolio website showcasing my engineering journey, certifications, services, and shipped builds.',
+                    tags: ['HTML5', 'CSS3', 'Vanilla JS'],
+                    link: 'https://udaysutradhar.in/',
+                    cta: 'Visit Live Site'
+                }
+            ];
+
+            const towerRows = document.querySelectorAll('.tower-row');
+            const vImg = document.getElementById('viewer-img');
+            const vBadge = document.getElementById('viewer-badge');
+            const vMeta = document.getElementById('viewer-meta');
+            const vTitle = document.getElementById('viewer-title');
+            const vDesc = document.getElementById('viewer-desc');
+            const vTags = document.getElementById('viewer-tags');
+            const vLink = document.getElementById('viewer-link');
+
+            towerRows.forEach(row => {
+                row.addEventListener('click', () => {
+                    const p = projectsData[Number(row.dataset.project)];
+                    if (!p) return;
+                    towerRows.forEach(r => {
+                        r.classList.remove('active');
+                        r.setAttribute('aria-selected', 'false');
+                    });
+                    row.classList.add('active');
+                    row.setAttribute('aria-selected', 'true');
+
+                    vImg.src = p.img;
+                    vImg.alt = `${p.title} preview`;
+                    vBadge.textContent = p.badge;
+                    vMeta.textContent = p.meta;
+                    vTitle.textContent = p.title;
+                    vDesc.textContent = p.desc;
+                    vTags.innerHTML = p.tags.map(t => `<span>${t}</span>`).join('');
+                    vLink.href = p.link;
+                    vLink.querySelector('span').textContent = p.cta;
+                    playTone(760, 0.06, 'sine', 0.04);
+                });
+            });
+
+            const waveCanvas = document.getElementById('radio-wave');
+            const waveCtx = waveCanvas ? waveCanvas.getContext('2d') : null;
+            let waveEnergy = 0.25;
+            let wavePhase = 0;
+
+            document.querySelectorAll('#contact-form input, #contact-form textarea').forEach(el => {
+                el.addEventListener('input', () => {
+                    waveEnergy = 1.0;
+                });
+            });
+
+            function drawWave() {
+                if (!waveCtx) return;
+                const w = waveCanvas.width;
+                const h = waveCanvas.height;
+                waveCtx.clearRect(0, 0, w, h);
+
+                waveEnergy = Math.max(0.22, waveEnergy * 0.94);
+                wavePhase += 0.14;
+
+                const bars = 26;
+                const gap = w / bars;
+                const isDrs = document.body.classList.contains('drs-active');
+                waveCtx.fillStyle = isDrs ? '#00f0ff' : '#e10600';
+
+                for (let i = 0; i < bars; i++) {
+                    const n = Math.abs(Math.sin(wavePhase + i * 0.55) * Math.cos(wavePhase * 0.4 + i * 0.2));
+                    const barH = Math.max(4, n * (h - 6) * waveEnergy);
+                    const x = i * gap + 2;
+                    const y = (h - barH) / 2;
+                    waveCtx.fillRect(x, y, Math.max(2, gap - 4), barH);
+                }
+                if (!prefersReduced) requestAnimationFrame(drawWave);
+            }
+            drawWave();
+
+            const revealEls = document.querySelectorAll('.reveal');
+            if ('IntersectionObserver' in window && !prefersReduced) {
+                const io = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('in-view');
+                            io.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+                revealEls.forEach(el => io.observe(el));
+            } else {
+                revealEls.forEach(el => el.classList.add('in-view'));
+            }
+        })();
     </script>
 </body>
 </html>
