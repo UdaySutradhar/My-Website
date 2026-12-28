@@ -851,6 +851,46 @@ button {
     animation: floatCar 4.5s ease-in-out infinite;
 }
 
+.driver-frame {
+    padding: 1.25rem;
+}
+
+.visor-ring {
+    width: min(86%, 296px);
+}
+
+.driver-img {
+    width: min(74%, 256px);
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    object-position: 50% 10%;
+    border-radius: 50%;
+    border: 3px solid var(--f1-red);
+    box-shadow:
+        0 0 0 6px #0c1018,
+        0 0 26px var(--f1-red-glow),
+        inset 0 0 18px rgba(8, 9, 13, 0.55);
+    filter: contrast(1.04) saturate(1.03);
+    animation: none;
+}
+
+.about-img-wrap {
+    padding: 0.65rem;
+    background: linear-gradient(145deg, rgba(225, 6, 0, 0.14), rgba(0, 240, 255, 0.08));
+    border: 1px solid var(--border-strong);
+    border-top: 3px solid var(--f1-cyan);
+}
+
+.about-img-wrap img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: 50% 12%;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+
 @keyframes floatCar {
     0%, 100% { transform: translateY(0); }
     50% { transform: translateY(-10px); }
