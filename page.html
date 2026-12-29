@@ -19,7 +19,7 @@
 <body>
     <div class="track-bg" aria-hidden="true"></div>
 
-    <header class="header">
+    <header class="header" id="site-header">
         <div class="header-main container">
             <a href="index.html" class="logo" aria-label="Uday Sutradhar Home">
                 <span class="logo-badge">01</span>
@@ -29,8 +29,8 @@
             <nav class="navbar" id="navbar" aria-label="Primary Navigation">
                 <a href="index.html#home"><span class="nav-sec">S1</span> Home</a>
                 <a href="index.html#about"><span class="nav-sec">S2</span> About</a>
-                <a href="index.html#season"><span class="nav-sec">GP</span> Season</a>
-                <a href="index.html#expertise"><span class="nav-sec">S3</span> Expertise</a>
+                <a href="index.html#season"><span class="nav-sec">GP</span> Experience</a>
+                <a href="index.html#expertise"><span class="nav-sec">S3</span> Skills</a>
                 <a href="index.html#services" class="active"><span class="nav-sec">S4</span> Services</a>
                 <a href="index.html#portfolio"><span class="nav-sec">S5</span> Projects</a>
                 <a href="index.html#contact"><span class="nav-sec">S6</span> Contact</a>
@@ -40,7 +40,7 @@
                 <button type="button" id="livery-btn" class="hud-chip" title="Switch F1 Team Livery (RBR / FER / MER / MCL)">
                     <span class="livery-dot"></span><span id="livery-label">RBR</span>
                 </button>
-                <button type="button" id="drs-btn" class="hud-chip" aria-pressed="false" title="Toggle DRS Overdrive">AERO</button>
+                <button type="button" id="drs-btn" class="hud-chip" aria-pressed="false" title="Toggle DRS Overdrive">DRS</button>
                 <button type="button" id="cmd-btn" class="hud-chip hide-xs" title="Command Palette (Cmd+K)">⌘K</button>
                 <button type="button" id="audio-btn" class="hud-chip" aria-pressed="false" title="Toggle Telemetry SFX">
                     <i class="bx bx-volume-mute" id="audio-icon"></i>
@@ -88,6 +88,12 @@
                     </div>
                 </div>
 
+                <div class="contact-direct-bar">
+                    <a href="mailto:sutradharuday4@gmail.com" class="direct-link"><i class="bx bx-envelope"></i> sutradharuday4@gmail.com</a>
+                    <a href="tel:+918348404779" class="direct-link"><i class="bx bx-phone"></i> +91 8348404779</a>
+                    <button type="button" id="copy-email-btn" class="hud-chip copy-chip"><i class="bx bx-copy"></i> <span>Copy Email</span></button>
+                </div>
+
                 <form action="https://api.web3forms.com/submit" method="POST" id="service-form" class="f1-form">
                     <input type="hidden" name="access_key" value="b9a9f9dd-a844-46c6-a15c-8d2879e9a191">
                     <input type="hidden" name="redirect" value="https://udaysutradhar.in/thank-you.html">
@@ -110,7 +116,7 @@
                             <input type="text" id="service" name="service" placeholder="Web Development / Python / Analytics" required>
                             <div class="quick-service-picks" aria-label="Quick select service">
                                 <button type="button" class="quick-pick" data-val="Web Development">Web Dev</button>
-                                <button type="button" class="quick-pick" data-val="Python Projects">Python</button>
+                                <button type="button" class="quick-pick" data-val="Python Projects">Python &amp; Data</button>
                                 <button type="button" class="quick-pick" data-val="Google Analytics">Analytics</button>
                             </div>
                         </div>
