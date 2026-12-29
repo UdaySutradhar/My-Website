@@ -308,7 +308,12 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
     font-size: 1.5rem;
 }
 
-.telemetry-strip { border-top: 1px solid var(--border); background: color-mix(in srgb, var(--bg-alt) 94%, transparent); }
+.telemetry-strip {
+    position: relative;
+    z-index: 3;
+    border-top: 1px solid var(--border);
+    background: color-mix(in srgb, var(--bg-alt) 94%, transparent);
+}
 .telemetry-inner { display: flex; align-items: center; justify-content: space-between; gap: clamp(0.45rem, 2vw, 1.4rem); min-height: 34px; padding-block: 0.2rem; }
 .telemetry-stat { display: inline-flex; align-items: baseline; gap: 0.35rem; font-family: var(--font-mono); white-space: nowrap; }
 .t-label { font-size: 0.64rem; color: var(--text-muted); letter-spacing: 0.08em; }
@@ -321,7 +326,16 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 .rpm-bar span.on:nth-child(n+6):nth-child(-n+10) { background: var(--f1-secondary); box-shadow: 0 0 8px var(--f1-secondary-glow); }
 .rpm-bar span.on:nth-child(n+11) { background: var(--f1-primary); box-shadow: 0 0 10px var(--f1-primary-glow); }
 
-.race-control-bar { border-top: 1px solid var(--border); background: var(--panel-deep); display: flex; align-items: center; min-height: 30px; overflow: hidden; }
+.race-control-bar {
+    position: relative;
+    z-index: 3;
+    border-top: 1px solid var(--border);
+    background: var(--panel-deep);
+    display: flex;
+    align-items: center;
+    min-height: 30px;
+    overflow: hidden;
+}
 .rc-badge {
     flex-shrink: 0;
     display: inline-flex;
@@ -901,25 +915,44 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 @media (max-width: 1100px) {
     .menu-toggle { display: inline-flex; }
     .navbar {
-        position: fixed;
-        top: calc(62px + env(safe-area-inset-top));
-        left: 0; right: 0;
-        max-height: calc(100dvh - 62px - env(safe-area-inset-top));
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        z-index: 1;
+        max-height: calc(100dvh - var(--header-h) - 12px);
         overflow-y: auto;
-        background: color-mix(in srgb, var(--bg) 98%, transparent);
-        backdrop-filter: blur(18px);
+        background: var(--bg);
+        backdrop-filter: none;
         border-bottom: 1px solid var(--border-strong);
+        box-shadow: 0 24px 48px rgba(0, 0, 0, 0.72);
         flex-direction: column;
         align-items: stretch;
-        gap: 0.25rem;
-        padding: 1rem 1.25rem 1.5rem;
-        transform: translateY(-130%);
+        gap: 0.45rem;
+        padding: 1rem 1.25rem 1.35rem;
+        transform: translateY(-16px);
         opacity: 0;
+        visibility: hidden;
         pointer-events: none;
-        transition: transform 0.3s ease, opacity 0.3s ease;
+        transition: transform 0.28s ease, opacity 0.24s ease, visibility 0.28s ease;
     }
-    .navbar.open { transform: translateY(0); opacity: 1; pointer-events: auto; }
-    .navbar a { padding: 0.82rem 0.9rem; border-radius: 8px; background: rgba(255, 255, 255, 0.04); font-size: 0.88rem; }
+    .navbar.open {
+        transform: translateY(0);
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+    }
+    .navbar a {
+        padding: 0.85rem 1rem;
+        border-radius: 8px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        font-size: 0.88rem;
+    }
+    .navbar a.active,
+    .navbar a:hover {
+        border-color: var(--f1-primary);
+    }
 }
 
 @media (max-width: 1024px) {
@@ -933,6 +966,12 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 }
 
 @media (max-width: 640px) {
+    .hero-metrics {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .hero-metrics .metric-chip { min-width: 0; }
+    .hero-metrics .metric-chip:last-child:nth-child(odd) { grid-column: 1 / -1; }
     .about-card { grid-template-columns: 1fr; text-align: center; }
     .about-img-wrap { max-width: 220px; margin-inline: auto; }
     .about-card .cta-group, .award-strip { justify-content: center; text-align: left; }
