@@ -354,7 +354,7 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 @keyframes tickerScroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
 
 /* =========================================================
-   FLOATING CIRCUIT MINIMAP (Desktop >= 1260px)
+   FLOATING CIRCUIT MINIMAP (Desktop >= 1261px)
    ========================================================= */
 .circuit-minimap {
     position: fixed;
@@ -377,6 +377,7 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 .circuit-svg { width: 80px; height: 118px; }
 .minimap-links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.22rem; width: 100%; }
 .minimap-links a { font-family: var(--font-mono); font-size: 0.62rem; text-align: center; padding: 0.16rem 0; border-radius: 4px; color: var(--text-muted); background: rgba(255, 255, 255, 0.05); transition: all var(--transition); }
+.minimap-links a[data-sec="contact"] { grid-column: 1 / -1; }
 .minimap-links a.active, .minimap-links a:hover { background: var(--f1-primary); color: var(--btn-on-primary); }
 
 /* =========================================================
@@ -883,6 +884,17 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
    ========================================================= */
 @media (min-width: 1800px) { :root { --container-max: 1440px; } }
 @media (min-width: 641px) and (max-width: 1720px) { .footer-inner { padding-right: 11.75rem; } }
+@media (min-width: 1261px) and (max-width: 1600px) {
+    .circuit-minimap {
+        right: 0.6rem;
+        width: 104px;
+        padding-inline: 0.45rem;
+    }
+
+    main .container {
+        width: min(100% - 256px, var(--container-max));
+    }
+}
 @media (max-width: 1320px) { .hide-lg-down { display: none; } }
 @media (max-width: 1260px) { .circuit-minimap { display: none; } }
 
