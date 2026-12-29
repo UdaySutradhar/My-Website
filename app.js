@@ -1,6 +1,7 @@
 (() => {
     const GITHUB_USER = 'UdaySutradhar';
-    // Optional: paste your free Cloudflare Worker / Edge Function URL for live LLM replies
+    const CONTACT_EMAIL = 'sutradharuday4@gmail.com';
+    // Optional: paste a Cloudflare Worker / Edge Function URL for live LLM replies
     const ENGINEER_API_URL = '';
 
     const LIVERIES = {
@@ -11,11 +12,59 @@
     };
     const LIVERY_ORDER = ['rbr', 'fer', 'mer', 'mcl'];
 
+    // Minimal dark SVG fallback if a thumbnail image hasn't been uploaded yet
+    const FALLBACK_IMG = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
+            <rect width="800" height="450" fill="#070e21"/>
+            <path d="M0 150 H800 M0 300 H800 M200 0 V450 M400 0 V450 M600 0 V450" stroke="rgba(148,174,224,0.12)" stroke-width="1"/>
+            <path d="M60 320 Q200 120 380 260 T740 140" fill="none" stroke="#db0a40" stroke-width="5"/>
+            <path d="M60 350 Q240 200 420 290 T740 190" fill="none" stroke="#fcd700" stroke-width="3" stroke-dasharray="10 8"/>
+            <text x="400" y="405" text-anchor="middle" fill="#9eb0d1" font-family="monospace" font-size="22" letter-spacing="4">TELEMETRY PREVIEW</text>
+        </svg>`
+    );
+
     const PROJECTS = [
         {
-            pos: 'P1 // LIVE BUILD', cat: 'WEB APP', title: "Rubik's Cube Solver", repo: '',
+            pos: 'P1 // MARCH 2026', cat: 'DATA PIPELINE', title: 'F1 Telemetry Analytics Dashboard', repo: 'F1_telemetry_dashboard',
+            desc: 'Lap-by-lap and sector-by-sector performance comparison across speed, throttle, brake, gear, tyre temperature, and G-force powered by a Python Pandas/NumPy pipeline and a Node.js/Express REST API.',
+            img: 'images/f1-telemetry.png', link: 'https://github.com/UdaySutradhar/F1_telemetry_dashboard',
+            ctaLabel: 'View Repo', ctaIcon: 'bxl-github',
+            stack: ['React.js', 'Node.js', 'Express.js', 'Python', 'Pandas', 'NumPy', 'Chart.js'],
+            highlights: [
+                'Engineered a Python data pipeline using Pandas and NumPy to parse and clean raw Formula 1 telemetry streams.',
+                'Built lap-by-lap and sector-by-sector aggregated visualizations for speed, throttle, brake, gear, tyre temperature, and G-force.',
+                'Designed a Node.js and Express REST API layer for responsive on-demand delivery of large telemetry datasets across sessions.'
+            ]
+        },
+        {
+            pos: 'P2 // APRIL 2026', cat: 'REAL-TIME UDP', title: 'Live AI Driving Coach', repo: 'F1_AI_DRIVING_COACH',
+            desc: 'Real-time Python telemetry engine that ingests live UDP packets from F1 game/simulator sessions and delivers instant hands-free voice coaching via text-to-speech against reference laps.',
+            img: 'images/ai-coach.png', link: 'https://github.com/UdaySutradhar/F1_AI_DRIVING_COACH',
+            ctaLabel: 'View Repo', ctaIcon: 'bxl-github',
+            stack: ['Python', 'UDP Telemetry', 'Rules / ML Engine', 'Text-to-Speech'],
+            highlights: [
+                'Parses live UDP telemetry packets continuously during active sessions for speed, throttle, brake, steering, and gear values.',
+                'Implements a rules-based analysis engine comparing live braking and throttle points against reference lap telemetry.',
+                'Outputs hands-free instant voice cues via text-to-speech without breaking driver focus on track.'
+            ]
+        },
+        {
+            pos: 'P3 // MAY 2025', cat: 'REAL-TIME APP', title: 'Chatty : Real-Time Chat App', repo: 'Real-time_Chat',
+            desc: 'Full-stack WebSocket messaging platform with typing indicators, notifications, JWT auth, MongoDB persistence, load-distribution design, Docker Compose containerization, and AWS EC2 deployment.',
+            img: 'images/chatapp.png', link: 'https://github.com/UdaySutradhar/Real-time_Chat',
+            ctaLabel: 'View Code', ctaIcon: 'bxl-github',
+            stack: ['React.js', 'Node.js', 'Express.js', 'Socket.io', 'MongoDB', 'JWT', 'Docker', 'AWS EC2'],
+            highlights: [
+                'Implemented secure real-time messaging with typing indicators, notifications, and concurrent multi-user sessions on Socket.io with JWT auth.',
+                'Architected a scalable Node.js and Express service applying system design principles for load distribution and persistent MongoDB chat history.',
+                'Containerized frontend, backend, and MongoDB using Docker and docker-compose and deployed publicly to AWS EC2.'
+            ]
+        },
+        {
+            pos: 'P4 // LIVE BUILD', cat: 'WEB APP', title: "Rubik's Cube Solver", repo: '',
             desc: "An interactive Rubik's Cube solving web app where you input your cube's face colors and compute a step-by-step solution.",
             img: 'images/RCS.png', link: 'https://rubiks-cube-solver-kappa.vercel.app/',
+            ctaLabel: 'Launch Live', ctaIcon: 'bx-link-external',
             stack: ['JavaScript', 'Algorithmic Search', 'Interactive UI', 'Vercel'],
             highlights: [
                 'Visual 6-face color mapper with instant validation before solving.',
@@ -24,31 +73,22 @@
             ]
         },
         {
-            pos: 'P2 // LIVE ML MODEL', cat: 'MACHINE LEARNING', title: 'Multiple Disease Predictor', repo: '',
-            desc: 'A multi-disease ML prediction app trained on clinical datasets across three diagnostic workflows and deployed on Streamlit.',
+            pos: 'P5 // LIVE ML MODEL', cat: 'MACHINE LEARNING', title: 'Multiple Disease Predictor', repo: '',
+            desc: 'A multi-disease ML prediction app trained on clinical datasets across three diagnostic workflows and deployed on Streamlit Cloud.',
             img: 'images/mdp.png', link: 'https://udaysutradhar-multiple-disease-predictor-app-om1y2h.streamlit.app/',
+            ctaLabel: 'Launch Live', ctaIcon: 'bx-link-external',
             stack: ['Python', 'Scikit-Learn', 'Streamlit', 'Pandas', 'NumPy'],
             highlights: [
-                'Unified prediction dashboard covering Diabetes, Heart Disease, and Parkinson’s models.',
-                'Serialized trained pipelines for instant real-time inference from user clinical inputs.',
+                'Unified prediction dashboard spanning three trained disease classification pipelines.',
+                'Serialized models for fast real-time inference from user clinical inputs.',
                 'Deployed publicly on Streamlit Cloud for zero-setup browser evaluation.'
             ]
         },
         {
-            pos: 'P3 // GITHUB REPO', cat: 'REAL-TIME APP', title: 'Chatty : Realtime-Chat App', repo: 'Real-time_Chat',
-            desc: 'A real-time messaging platform designed for low-latency 24/7 conversations with instant message delivery.',
-            img: 'images/chatapp.png', link: 'https://github.com/UdaySutradhar/Real-time_Chat',
-            stack: ['MongoDB', 'Express.js', 'React', 'Node.js', 'Socket.IO'],
-            highlights: [
-                'Event-driven bidirectional WebSocket channels for instant message broadcast.',
-                'Persistent chat history and user authentication backed by MongoDB.',
-                'Clean responsive chat interface built on the MERN stack.'
-            ]
-        },
-        {
-            pos: 'P4 // GITHUB REPO', cat: 'E-COMMERCE', title: 'Uday Garments : E-commerce Website', repo: 'Uday-Garments',
+            pos: 'P6 // GITHUB REPO', cat: 'E-COMMERCE', title: 'Uday Garments : E-commerce Website', repo: 'Uday-Garments',
             desc: "A full-stack e-commerce storefront covering men's, women's, and kids' apparel collections in one unified platform.",
             img: 'images/uday-garments.png', link: 'https://github.com/UdaySutradhar/Uday-Garments',
+            ctaLabel: 'View Code', ctaIcon: 'bxl-github',
             stack: ['MERN Stack', 'REST APIs', 'Cart State', 'Responsive CSS'],
             highlights: [
                 'Category-filtered apparel catalog spanning Men, Women, and Kids collections.',
@@ -57,24 +97,14 @@
             ]
         },
         {
-            pos: 'P5 // GITHUB REPO', cat: 'SOCIAL PLATFORM', title: 'Twitter Clone', repo: 'Twitter-Clone-Website',
-            desc: 'A full-featured Twitter clone supporting account creation, profile updates, image uploads, and publishing tweets.',
-            img: 'images/twitter.png', link: 'https://github.com/UdaySutradhar/Twitter-Clone-Website',
-            stack: ['Full-Stack Web', 'Auth Flows', 'Media Uploads', 'Feed Timeline'],
-            highlights: [
-                'End-to-end user accounts with customizable avatars and bio profiles.',
-                'Text and image post composer rendered into a live social feed.',
-                'Structured CRUD API endpoints for social interactions.'
-            ]
-        },
-        {
-            pos: 'P6 // LIVE DOMAIN', cat: 'PORTFOLIO', title: 'Personal F1 Telemetry Portfolio', repo: 'My-Website',
-            desc: 'This live engineering website at udaysutradhar.in featuring Three.js 3D inspection, GitHub Race Control, and F1 telemetry.',
+            pos: 'P7 // LIVE DOMAIN', cat: 'PORTFOLIO', title: 'Personal F1 Telemetry Portfolio', repo: 'My-Website',
+            desc: 'This live engineering site at udaysutradhar.in featuring Three.js 3D inspection, GitHub Race Control, multi-team liveries, and live F1 telemetry.',
             img: 'images/portfolio2.png', link: 'https://udaysutradhar.in/',
+            ctaLabel: 'Live Site', ctaIcon: 'bx-link-external',
             stack: ['HTML5', 'CSS3', 'Three.js', 'Canvas API', 'Web Audio API', 'GitHub API'],
             highlights: [
-                'Multi-livery theme engine (Red Bull, Ferrari, Mercedes, McLaren) + DRS Overdrive.',
-                'Real-time GitHub Race Control ticker, Three.js 3D car inspector, and Cmd+K palette.',
+                'Multi-livery theme engine (Red Bull, Ferrari, Mercedes, McLaren) with DRS Overdrive.',
+                'Real-time GitHub Race Control ticker, Three.js 3D chassis inspector, and Cmd+K palette.',
                 'Responsive from 280px flip/foldable screens up to 4K ultrawide monitors.'
             ]
         }
@@ -82,66 +112,79 @@
 
     const SEASON_ROUNDS = [
         {
-            round: 'RD 01 • 2022–2026', title: 'IIT Kharagpur — B.Tech Grid Entry',
-            tag: 'ACADEMIC CHASSIS',
-            desc: 'Graduated from IIT Kharagpur in Metallurgical & Materials Engineering while building strong foundations in Python, Java, SQL, algorithms, and systems thinking.',
-            tags: ['IIT Kharagpur', 'B.Tech', 'Python', 'Java', 'SQL']
+            round: 'RD 01 • 2022–2026', title: 'Indian Institute of Technology Kharagpur — B.Tech. (Hons.)',
+            tag: 'EDUCATION & AWARDS',
+            desc: 'Graduated in Metallurgical and Materials Engineering (CGPA: 8.16/10). Recipient of the WBJEE 2022 Academic Excellence Award from the Government of West Bengal. Earlier completed Class XII (85.2%, 2021) at Sarada Vidya Mandir, Raiganj.',
+            tags: ['IIT Kharagpur', 'B.Tech. (Hons.)', 'CGPA 8.16/10', 'WBJEE 2022 Award', 'Class XII: 85.2%']
         },
         {
-            round: 'RD 02 • FULL-STACK', title: 'MERN & Real-Time Web Engineering',
-            tag: 'WEB PADDOCK',
-            desc: 'Architected end-to-end web apps including Chatty (real-time messaging), Uday Garments (e-commerce), Twitter Clone, and an algorithmic Rubik’s Cube Solver.',
-            tags: ['MongoDB', 'Express', 'React', 'Node.js', 'Socket.IO']
+            round: 'RD 02 • AUG–OCT 2023', title: 'Head of Web Development — CLUMOSS (Remote)',
+            tag: 'LEADERSHIP',
+            desc: 'Onboarded and mentored 100+ interns through HTML, CSS, JavaScript, and GitHub Pages deployment so each independently shipped a live portfolio site. Designed a standardized 4-project curriculum adopted across future cohorts and led ongoing development of the official company website.',
+            tags: ['100+ Interns Mentored', 'HTML / CSS / JS', 'Curriculum Design', 'GitHub Pages']
         },
         {
-            round: 'RD 03 • AI & SECURITY', title: 'Machine Learning, Cloud & CyberSecurity',
-            tag: 'POWER UNIT',
-            desc: 'Earned credentials from DeepLearning.AI / Stanford CPD (Supervised ML), AWS Robotics, HackerRank, and Simplilearn (AI, Deep Learning, Ethical Hacking & CyberSecurity) and shipped the Multiple Disease Predictor.',
-            tags: ['Supervised ML', 'Deep Learning', 'AWS', 'Ethical Hacking', 'Streamlit']
+            round: 'RD 03 • APR–JUN 2025', title: 'Software Engineer Intern — ELiteTech Intern (Remote)',
+            tag: 'FULL-STACK DELIVERY',
+            desc: 'Delivered 4 distinct applications end-to-end from scratch: a JS quiz app, a WebSocket chat app, a portfolio site, and a multi-page React e-learning platform featuring reusable, accessible UI components with instant-feedback progress tracking.',
+            tags: ['4 Apps Shipped', 'React.js', 'WebSockets', 'Accessible UI']
         },
         {
-            round: 'RD 04 • 2026 SEASON', title: 'Live Telemetry Portfolio & Services',
-            tag: 'POLE POSITION',
-            desc: 'Building interactive web experiences, Python/ML pipelines, and Google Analytics telemetry solutions while open to software & AI engineering roles.',
-            tags: ['Full-Stack SWE', 'Python / ML', 'Google Analytics', 'udaysutradhar.in']
+            round: 'RD 04 • SEP–NOV 2025', title: 'Software Engineer Intern (Front-End) — Tryp.com (Remote)',
+            tag: 'PRODUCTION ENGINEERING',
+            desc: 'Improved reliability on a live travel booking platform by debugging React and TypeScript defects. Shipped 5+ features from design specs to production with reduced bundle size and faster render-pipeline execution, maintaining a clean main branch via structured PR code reviews (screenshots & lint diffs) in CI.',
+            tags: ['React.js', 'TypeScript', '5+ Features', 'Bundle Optimization', 'CI Code Reviews']
         }
     ];
 
     const CAR_SPECS = {
         aero: {
-            title: 'FRONT WING // FRONTEND AERO', score: '94%',
-            desc: 'Responsive interfaces engineered for zero-lag rendering across desktops, foldables, and mobile viewports.',
-            tags: ['React.js', 'HTML5', 'CSS3', 'JavaScript ES6+', 'Three.js'],
-            cam: { x: -3.2, y: 1.5, z: 2.3 }
+            title: 'FRONT WING // LANGUAGES & FRONTEND', score: '95%',
+            desc: 'Production React & TypeScript interfaces tuned for bundle efficiency, smooth rendering, and zero-lag responsiveness across every screen size.',
+            tags: ['React.js', 'TypeScript', 'JavaScript (ES6+)', 'HTML5', 'CSS3', 'Chakra UI', 'Chart.js']
         },
         cockpit: {
-            title: 'COCKPIT // MERN FULL-STACK', score: '92%',
-            desc: 'Real-time applications, REST APIs, authentication, and scalable backend architecture.',
-            tags: ['MongoDB', 'Express.js', 'React', 'Node.js', 'Socket.IO', 'SQL'],
-            cam: { x: 0.2, y: 2.4, z: 2.8 }
+            title: 'COCKPIT // BACKEND & REAL-TIME', score: '93%',
+            desc: 'REST APIs, JWT authentication, and bidirectional WebSocket architectures engineered for concurrent multi-user sessions.',
+            tags: ['Node.js', 'Express.js', 'Django', 'Socket.io', 'WebSockets', 'REST APIs', 'JWT Auth']
         },
         power: {
-            title: 'POWER UNIT // AI & MACHINE LEARNING', score: '89%',
-            desc: 'Predictive classification models, supervised learning pipelines, and deep learning workflows.',
-            tags: ['Python', 'Scikit-Learn', 'Deep Learning', 'Streamlit', 'Pandas'],
-            cam: { x: 1.4, y: 1.7, z: 2.7 }
+            title: 'POWER UNIT // PYTHON, DATA & TELEMETRY', score: '92%',
+            desc: 'High-frequency UDP telemetry parsing, Pandas/NumPy cleaning pipelines, and algorithms built in Python, C, and C++.',
+            tags: ['Python', 'Pandas', 'NumPy', 'UDP Telemetry', 'C', 'C++', 'DSA']
         },
         security: {
-            title: 'HALO // CYBERSECURITY & ETHICAL HACKING', score: '86%',
-            desc: 'Security-first engineering informed by ethical hacking fundamentals and vulnerability awareness.',
-            tags: ['Ethical Hacking', 'CyberSecurity', 'Network Basics', 'Java', 'Auth'],
-            cam: { x: -0.6, y: 2.0, z: -2.9 }
+            title: 'HALO // DATABASES & SYSTEM DESIGN', score: '90%',
+            desc: 'Relational and document data modeling backed by OOP, concurrency fundamentals, and load-aware system design.',
+            tags: ['PostgreSQL', 'MongoDB', 'SQL', 'System Design', 'OOP', 'Concurrency & Scalability']
         },
         drs: {
-            title: 'REAR WING // CLOUD, ANALYTICS & DEPLOY', score: '88%',
-            desc: 'Production deployment pipelines, cloud robotics exploration, and user-behavior analytics.',
-            tags: ['AWS', 'Google Analytics', 'Git & GitHub', 'Vercel', 'Web3Forms'],
-            cam: { x: 3.4, y: 1.6, z: 2.2 }
+            title: 'REAR WING // DEVOPS, CLOUD & HARDWARE', score: '89%',
+            desc: 'Containerized multi-service deployments on AWS EC2, CI/CD workflows, version control, and hardware prototyping tools.',
+            tags: ['Docker', 'AWS (EC2)', 'GitHub Actions (CI/CD)', 'Git', 'GitHub Pages', 'Figma', 'Fusion360', 'Arduino']
         }
     };
 
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const isHomePage = Boolean(document.getElementById('home'));
+
+    // Measure live header height so scroll-padding & hero top offset stay exact at any viewport
+    const siteHeader = document.getElementById('site-header') || document.querySelector('.header');
+    function syncHeaderHeight() {
+        if (!siteHeader) return;
+        const h = Math.ceil(siteHeader.getBoundingClientRect().height);
+        if (h > 40) document.documentElement.style.setProperty('--header-h', `${h}px`);
+    }
+    syncHeaderHeight();
+    window.addEventListener('resize', syncHeaderHeight);
+    if ('ResizeObserver' in window && siteHeader) new ResizeObserver(syncHeaderHeight).observe(siteHeader);
+
+    // Attach image fallback to all project preview images
+    document.querySelectorAll('.monitor-img-wrap img, .project-thumb img').forEach(img => {
+        img.addEventListener('error', () => {
+            if (img.src !== FALLBACK_IMG) img.src = FALLBACK_IMG;
+        });
+    });
 
     // =========================================================
     // 1. WEB AUDIO SYNTH (GEAR SHIFTS, REV SWEEPS & UI TICKS)
@@ -269,6 +312,33 @@
         navbar.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
     }
 
+    // Copy Email Helper
+    function copyEmail(triggerEl) {
+        const done = () => {
+            playTone(880, 0.08, 'triangle', 0.05);
+            if (triggerEl) {
+                const span = triggerEl.querySelector('span');
+                const old = span ? span.textContent : '';
+                if (span) span.textContent = 'Copied!';
+                setTimeout(() => { if (span) span.textContent = old; }, 1800);
+            }
+        };
+        if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(CONTACT_EMAIL).then(done).catch(() => {});
+        } else {
+            const ta = document.createElement('textarea');
+            ta.value = CONTACT_EMAIL;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); done(); } catch (_) {}
+            document.body.removeChild(ta);
+        }
+    }
+    const copyEmailBtn = document.getElementById('copy-email-btn');
+    if (copyEmailBtn) copyEmailBtn.addEventListener('click', () => copyEmail(copyEmailBtn));
+
     // =========================================================
     // 4. DYNAMIC BROWSER TAB STATUS
     // =========================================================
@@ -287,7 +357,7 @@
     // =========================================================
     const repoMap = {};
     async function loadGitHubTelemetry() {
-        const cacheKey = 'uday_gh_telemetry_v1';
+        const cacheKey = 'uday_gh_telemetry_v3';
         let data = null;
         try {
             const cached = JSON.parse(sessionStorage.getItem(cacheKey) || 'null');
@@ -326,7 +396,7 @@
             const ghStat = document.getElementById('gh-repo-stat');
             if (ghStat) ghStat.textContent = `${data.user.public_repos} REPOS • ${totalStars}★`;
 
-            items.push(`<span class="rc-item"><span class="rc-tag">GITHUB LIVE</span> <strong>${data.user.public_repos} PUBLIC REPOS</strong> • ${totalStars} STARS • TOP: ${topLangs || 'JS / PYTHON'}</span>`);
+            items.push(`<span class="rc-item"><span class="rc-tag">GITHUB LIVE</span> <strong>${data.user.public_repos} PUBLIC REPOS</strong> • ${totalStars} STARS • TOP: ${topLangs || 'PYTHON / TS'}</span>`);
 
             (data.events || []).slice(0, 5).forEach(ev => {
                 const repoShort = (ev.repo && ev.repo.name) ? ev.repo.name.replace(`${GITHUB_USER}/`, '') : 'repo';
@@ -341,8 +411,8 @@
 
         if (items.length < 3) {
             items.push(
-                '<span class="rc-item"><span class="rc-tag">TRACK GREEN</span> <strong>UDAY SUTRADHAR</strong> • IIT KHARAGPUR • MERN &amp; AI/ML ENGINEER</span>',
-                '<span class="rc-item"><span class="rc-tag">FASTEST LAP</span> <strong>RUBIK\'S CUBE SOLVER</strong> • LIVE ON VERCEL</span>',
+                '<span class="rc-item"><span class="rc-tag">TRACK GREEN</span> <strong>UDAY SUTRADHAR</strong> • IIT KHARAGPUR \'26 • SOFTWARE ENGINEER</span>',
+                '<span class="rc-item"><span class="rc-tag">NEW BUILDS</span> <strong>F1_TELEMETRY_DASHBOARD</strong> &amp; <strong>F1_AI_DRIVING_COACH</strong></span>',
                 '<span class="rc-item"><span class="rc-tag">PIT WALL</span> PRESS <strong>CMD + K</strong> FOR COMMAND PALETTE OR SWITCH LIVERY</span>'
             );
         }
@@ -371,7 +441,7 @@
         <div class="modal-card cmd-card rbr-stripe" role="dialog" aria-label="Pit Wall Command Palette">
             <div class="cmd-input-wrap">
                 <i class="bx bx-terminal"></i>
-                <input type="text" id="cmd-input" placeholder="Type a command (livery, projects, cv, drs, engineer)..." autocomplete="off">
+                <input type="text" id="cmd-input" placeholder="Type a command (experience, f1, cv, email, drs, livery)..." autocomplete="off">
                 <button type="button" class="modal-close" id="cmd-close" aria-label="Close">&times;</button>
             </div>
             <div class="cmd-list" id="cmd-list"></div>
@@ -388,12 +458,15 @@
         return [
             { icon: 'bx-flag', label: 'Jump to Starting Grid (Home)', kbd: 'S1', run: () => goToSection('#home') },
             { icon: 'bx-car', label: 'Inspect 3D F1 Chassis & About', kbd: 'S2', run: () => goToSection('#about') },
-            { icon: 'bx-calendar', label: 'View Season Calendar Timeline', kbd: 'GP', run: () => goToSection('#season') },
-            { icon: 'bx-certification', label: 'Jump to Expertise & Credentials', kbd: 'S3', run: () => goToSection('#expertise') },
+            { icon: 'bx-briefcase', label: 'View Experience & Education (Tryp, ELiteTech, CLUMOSS)', kbd: 'GP', run: () => goToSection('#season') },
+            { icon: 'bx-certification', label: 'Jump to Skills Matrix & Certifications', kbd: 'S3', run: () => goToSection('#expertise') },
             { icon: 'bx-wrench', label: 'Jump to Pit Crew Services', kbd: 'S4', run: () => goToSection('#services') },
-            { icon: 'bx-list-ol', label: 'Jump to Projects Timing Tower', kbd: 'S5', run: () => goToSection('#portfolio') },
-            { icon: 'bx-radio', label: 'Jump to Pit Wall Contact Radio', kbd: 'S6', run: () => goToSection('#contact') },
-            { icon: 'bx-download', label: 'Download CV (Software Resume PDF)', kbd: 'PDF', run: () => { window.open('myresume_udaysutradhar_software.pdf', '_blank'); } },
+            { icon: 'bx-list-ol', label: 'Jump to Projects Timing Tower (P1–P7)', kbd: 'S5', run: () => goToSection('#portfolio') },
+            { icon: 'bxl-github', label: 'Open F1 Telemetry Dashboard Repo', kbd: 'P1', run: () => window.open('https://github.com/UdaySutradhar/F1_telemetry_dashboard', '_blank') },
+            { icon: 'bxl-github', label: 'Open Live AI Driving Coach Repo', kbd: 'P2', run: () => window.open('https://github.com/UdaySutradhar/F1_AI_DRIVING_COACH', '_blank') },
+            { icon: 'bx-radio', label: 'Jump to Contact Pit Wall Radio', kbd: 'S6', run: () => goToSection('#contact') },
+            { icon: 'bx-copy', label: `Copy Direct Email (${CONTACT_EMAIL})`, kbd: 'MAIL', run: () => copyEmail(copyEmailBtn) },
+            { icon: 'bx-download', label: 'Download CV (Software Resume PDF)', kbd: 'PDF', run: () => window.open('myresume_udaysutradhar_software.pdf', '_blank') },
             { icon: 'bx-bot', label: 'Open AI Race Engineer Radio', kbd: 'BOT', run: () => toggleEngineer(true) },
             { icon: 'bx-stopwatch', label: 'Play F1 Lights-Out Start Test', kbd: 'GAME', run: () => { goToSection('#home'); const tab = document.querySelector('[data-tab="reaction"]'); if (tab) tab.click(); } },
             { icon: 'bx-tachometer', label: 'Toggle DRS Overdrive Mode', kbd: 'DRS', run: toggleDRS },
@@ -435,7 +508,6 @@
         setTimeout(() => cmdInput.focus(), 40);
         playTone(720, 0.05);
     }
-
     function closeCmd() { cmdModal.classList.remove('open'); }
 
     const cmdOpenBtn = document.getElementById('cmd-btn');
@@ -446,13 +518,9 @@
 
     cmdInput.addEventListener('keydown', e => {
         if (!filteredCmds.length) return;
-        if (e.key === 'ArrowDown') {
-            e.preventDefault();
-            cmdSelected = (cmdSelected + 1) % filteredCmds.length;
-        } else if (e.key === 'ArrowUp') {
-            e.preventDefault();
-            cmdSelected = (cmdSelected - 1 + filteredCmds.length) % filteredCmds.length;
-        } else if (e.key === 'Enter') {
+        if (e.key === 'ArrowDown') { e.preventDefault(); cmdSelected = (cmdSelected + 1) % filteredCmds.length; }
+        else if (e.key === 'ArrowUp') { e.preventDefault(); cmdSelected = (cmdSelected - 1 + filteredCmds.length) % filteredCmds.length; }
+        else if (e.key === 'Enter') {
             e.preventDefault();
             const item = filteredCmds[cmdSelected];
             closeCmd();
@@ -492,13 +560,13 @@
             <button type="button" class="modal-close" id="eng-close" aria-label="Close">&times;</button>
         </div>
         <div class="eng-messages" id="eng-messages">
-            <div class="eng-msg bot">Copy that, radio check loud and clear! Ask me about Uday's tech stack, IIT Kharagpur background, projects, CV, or services.</div>
+            <div class="eng-msg bot">Copy that, radio check loud and clear! Ask me about Uday's experience (Tryp.com, ELiteTech, CLUMOSS), F1 telemetry builds, stack, IIT Kharagpur degree, or CV.</div>
         </div>
         <div class="eng-chips">
+            <button type="button" class="eng-chip" data-q="What is Uday's work experience?">Experience</button>
+            <button type="button" class="eng-chip" data-q="Show me top projects">F1 Projects</button>
             <button type="button" class="eng-chip" data-q="What is Uday's tech stack?">Tech Stack</button>
-            <button type="button" class="eng-chip" data-q="Show me top projects">Projects</button>
-            <button type="button" class="eng-chip" data-q="Where does Uday study?">IIT KGP</button>
-            <button type="button" class="eng-chip" data-q="How can I hire or download CV?">CV &amp; Hire</button>
+            <button type="button" class="eng-chip" data-q="How can I contact or download CV?">CV &amp; Contact</button>
         </div>
         <form class="eng-form" id="eng-form">
             <input type="text" id="eng-input" placeholder="Radio pit wall..." autocomplete="off" required>
@@ -514,36 +582,35 @@
     function toggleEngineer(force) {
         const open = typeof force === 'boolean' ? force : !engDrawer.classList.contains('open');
         engDrawer.classList.toggle('open', open);
-        if (open) {
-            playTone(840, 0.06);
-            setTimeout(() => engInput.focus(), 50);
-        }
+        if (open) { playTone(840, 0.06); setTimeout(() => engInput.focus(), 50); }
     }
-
     engFab.addEventListener('click', () => toggleEngineer());
     engDrawer.querySelector('#eng-close').addEventListener('click', () => toggleEngineer(false));
 
     function localEngineerReply(q) {
         const t = q.toLowerCase();
         if (/(cv|resume|download|pdf)/.test(t)) {
-            return 'Copy that — pulling telemetry packet now. You can <a href="myresume_udaysutradhar_software.pdf" download>download Uday\'s Software CV (PDF)</a> directly.';
+            return `Copy that — pulling telemetry packet now. <a href="myresume_udaysutradhar_software.pdf" download>Download Uday's Software Resume (PDF)</a> or email <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a>.`;
         }
-        if (/(project|build|cube|chat|disease|twitter|garment|github)/.test(t)) {
-            return 'Checking the Timing Tower: Uday\'s pole-position builds are <strong>Rubik\'s Cube Solver</strong> (live web app), <strong>Multiple Disease Predictor</strong> (ML on Streamlit), <strong>Chatty</strong> (real-time MERN chat), <strong>Uday Garments</strong> (e-commerce), and <strong>Twitter Clone</strong>. Check them on <a href="https://github.com/UdaySutradhar" target="_blank" rel="noopener">GitHub</a> or Sector 5.';
+        if (/(experience|intern|work|job|tryp|elitetech|clumoss|company|mentor)/.test(t)) {
+            return 'Career telemetry: <strong>Tryp.com</strong> (Front-End SWE Intern, Sep–Nov 2025 — React/TypeScript, 5+ features, bundle optimization &amp; CI PR reviews), <strong>ELiteTech Intern</strong> (SWE Intern, Apr–Jun 2025 — shipped 4 apps end-to-end), and <strong>CLUMOSS</strong> (Head of Web Development, Aug–Oct 2023 — mentored 100+ interns &amp; standardized curriculum).';
         }
-        if (/(stack|skill|tech|mern|python|ai|ml|cyber|security|java|sql|aws)/.test(t)) {
-            return 'Chassis specs confirmed: <strong>MERN Stack</strong> (MongoDB, Express, React, Node.js), <strong>Python &amp; AI/ML</strong> (Supervised ML, Deep Learning, Streamlit), <strong>Java &amp; SQL</strong>, plus <strong>CyberSecurity / Ethical Hacking</strong> and <strong>AWS Robotics</strong> credentials.';
+        if (/(project|build|f1|telemetry|coach|udp|chat|cube|disease|garment|github)/.test(t)) {
+            return 'Checking Timing Tower (P1–P7): <a href="https://github.com/UdaySutradhar/F1_telemetry_dashboard" target="_blank" rel="noopener">F1 Telemetry Analytics Dashboard</a> (React/Express/Python/Pandas/NumPy/Chart.js), <a href="https://github.com/UdaySutradhar/F1_AI_DRIVING_COACH" target="_blank" rel="noopener">Live AI Driving Coach</a> (Python/UDP Telemetry/TTS), <a href="https://github.com/UdaySutradhar/Real-time_Chat" target="_blank" rel="noopener">Chatty</a> (Socket.io/JWT/Docker/AWS EC2), <strong>Rubik\'s Cube Solver</strong>, <strong>Multiple Disease Predictor</strong>, and <strong>Uday Garments</strong>.';
         }
-        if (/(iit|kgp|kharagpur|college|study|education|degree|about)/.test(t)) {
-            return 'Driver profile: Uday Sutradhar is a B.Tech Graduate from <strong>IIT Kharagpur</strong> in Metallurgical &amp; Materials Engineering, combining core engineering rigor with full-stack &amp; AI software development.';
+        if (/(stack|skill|tech|react|typescript|python|node|django|docker|aws|postgres|mongo|sql|c\+\+)/.test(t)) {
+            return 'Full chassis spec: <strong>C, C++, Python, JS (ES6+), TypeScript</strong>; <strong>React, Node.js, Express, Django, Socket.io, Pandas, NumPy</strong>; <strong>PostgreSQL, MongoDB, SQL</strong>; and <strong>Docker, AWS EC2, GitHub Actions CI/CD, JWT, WebSockets, UDP Telemetry Parsing</strong>.';
         }
-        if (/(service|book|hire|contact|email|freelance|analytics|web dev)/.test(t)) {
-            return 'Box, box! Uday offers <strong>Web Development</strong>, <strong>Python Projects</strong>, and <strong>Google Analytics</strong> services. Head to <a href="page.html">Service Booking</a> or drop a direct transmission in the Contact section.';
+        if (/(iit|kgp|kharagpur|college|study|education|degree|cgpa|award|wbjee|graduat)/.test(t)) {
+            return 'Driver profile: Uday Sutradhar graduated from <strong>IIT Kharagpur</strong> (2022–2026) with a <strong>B.Tech. (Hons.) in Metallurgical &amp; Materials Engineering</strong> (CGPA: <strong>8.16/10</strong>). Awarded the <strong>WBJEE 2022 Academic Excellence Award</strong> by the Government of West Bengal.';
+        }
+        if (/(contact|email|phone|call|hire|service|book|analytics)/.test(t)) {
+            return `Direct radio line: <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a> • <strong>+91 8348404779</strong>. Uday is open to <strong>Software Development Engineer (SDE)</strong> roles, or you can request Web/Python/Analytics work via <a href="page.html">Service Booking</a>.`;
         }
         if (/(livery|color|theme|ferrari|mercedes|mclaren|red bull|drs)/.test(t)) {
-            return 'You can switch live between <strong>Red Bull (RBR)</strong>, <strong>Ferrari (FER)</strong>, <strong>Mercedes (MER)</strong>, and <strong>McLaren (MCL)</strong> using the livery button in the navbar — or hit <strong>Cmd + K</strong>!';
+            return 'Switch live between <strong>Red Bull (RBR)</strong>, <strong>Ferrari (FER)</strong>, <strong>Mercedes (MER)</strong>, and <strong>McLaren (MCL)</strong> in the navbar — or press <strong>Cmd + K</strong>!';
         }
-        return 'Copy that — I\'m tracking Uday\'s full-stack MERN projects, AI/ML work, IIT Kharagpur credentials, and services. Ask about his <strong>projects</strong>, <strong>tech stack</strong>, <strong>CV</strong>, or <strong>booking a service</strong>!';
+        return 'Copy that — ask me about Uday\'s <strong>work experience</strong> (Tryp.com, ELiteTech, CLUMOSS), <strong>F1 telemetry projects</strong>, <strong>tech stack</strong>, <strong>IIT Kharagpur graduation &amp; CGPA</strong>, or <strong>CV &amp; contact</strong>!';
     }
 
     async function handleEngineerQuery(text) {
@@ -587,7 +654,7 @@
     });
 
     // =========================================================
-    // 8. SUB-PAGE BOOKING AUTO-FILL & RADIO WAVEFORM (page.html)
+    // 8. SUB-PAGE BOOKING AUTO-FILL & RADIO WAVEFORM
     // =========================================================
     const serviceInput = document.getElementById('service');
     if (serviceInput) {
@@ -658,7 +725,13 @@
     // =========================================================
     // 10. TYPEWRITER, HERO POD TABS & START REACTION GAME
     // =========================================================
-    const roles = ['a Full Stack Developer', 'an AI/ML Engineer', 'a CyberSecurity Enthusiast', 'a Data Analyst', 'an IITian'];
+    const roles = [
+        'a Software Engineer',
+        'a Full-Stack Developer',
+        'a Telemetry & AI Engineer',
+        'an IIT Kharagpur Graduate',
+        'a Python & React Builder'
+    ];
     const typedEl = document.getElementById('typed-role');
     let rIdx = 0, cIdx = 0, del = false;
     function tickTypewriter() {
@@ -764,7 +837,6 @@
             const w = traceCanvas.width, h = traceCanvas.height;
             ctx.clearRect(0, 0, w, h);
 
-            // Subtle telemetry grid
             ctx.strokeStyle = 'rgba(255,255,255,0.07)';
             ctx.lineWidth = 1;
             for (let i = 1; i < 4; i++) {
@@ -809,11 +881,13 @@
     const specScore = document.getElementById('spec-score');
     const specDesc = document.getElementById('spec-desc');
     const specTags = document.getElementById('spec-tags');
+    let activePart = 'aero';
     let focus3DPart = null;
 
     function selectCarPart(partKey, silent = false) {
         const data = CAR_SPECS[partKey];
         if (!data) return;
+        activePart = partKey;
         partPills.forEach(p => p.classList.toggle('active', p.dataset.part === partKey));
         if (specTitle) specTitle.textContent = data.title;
         if (specScore) specScore.textContent = data.score;
@@ -834,10 +908,8 @@
         const scene = new THREE.Scene();
         const camera = new THREE.PerspectiveCamera(38, 16 / 9, 0.1, 100);
         camera.position.set(-3.1, 1.85, 2.7);
-
         renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 
-        // Lighting
         scene.add(new THREE.AmbientLight(0xffffff, 0.72));
         const keyLight = new THREE.DirectionalLight(0xffffff, 1.15);
         keyLight.position.set(4, 7, 5);
@@ -849,12 +921,10 @@
         accentLight.position.set(3, 1.5, 2.5);
         scene.add(accentLight);
 
-        // Floor Telemetry Grid
         const grid = new THREE.GridHelper(10, 20, 0x38528a, 0x162447);
         grid.position.y = -0.36;
         scene.add(grid);
 
-        // Build Low-Poly F1 Car Group
         const carGroup = new THREE.Group();
         scene.add(carGroup);
 
@@ -865,7 +935,6 @@
         const carbonMat = new THREE.MeshStandardMaterial({ color: 0x0d1018, metalness: 0.2, roughness: 0.7 });
         const tyreMat = new THREE.MeshStandardMaterial({ color: 0x111318, roughness: 0.85 });
 
-        // Monocoque & Nosecone
         const body = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.34, 0.72), chassisMat);
         body.position.set(0.1, 0.08, 0);
         carGroup.add(body);
@@ -878,7 +947,6 @@
         noseTip.position.set(-2.15, -0.02, 0);
         carGroup.add(noseTip);
 
-        // Front Wing
         const fw = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.08, 1.68), primaryMat);
         fw.position.set(-2.22, -0.14, 0);
         carGroup.add(fw);
@@ -888,7 +956,6 @@
             carGroup.add(ep);
         });
 
-        // Sidepods + Engine Cover + Halo
         [-0.56, 0.56].forEach(z => {
             const pod = new THREE.Mesh(new THREE.BoxGeometry(1.35, 0.32, 0.44), chassisMat);
             pod.position.set(0.25, 0.04, z);
@@ -912,7 +979,6 @@
         helmet.position.set(-0.1, 0.34, 0);
         carGroup.add(helmet);
 
-        // Rear Wing + Rain Light
         const rwMain = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.08, 1.15), primaryMat);
         rwMain.position.set(1.85, 0.52, 0);
         carGroup.add(rwMain);
@@ -926,7 +992,6 @@
             carGroup.add(rep);
         });
 
-        // 4 Wheels + Sidewall Rings
         const wheelPositions = [[-1.45, -0.08, -0.82], [-1.45, -0.08, 0.82], [1.35, -0.06, -0.86], [1.35, -0.06, 0.86]];
         wheelPositions.forEach(([x, y, z], i) => {
             const rad = i >= 2 ? 0.3 : 0.28;
@@ -939,7 +1004,6 @@
             carGroup.add(ring);
         });
 
-        // Interactive 3D Hotspot Spheres
         const hotspotCoords = {
             aero: [-2.2, 0.08, 0],
             cockpit: [-0.1, 0.55, 0],
@@ -951,13 +1015,23 @@
         Object.entries(hotspotCoords).forEach(([part, [x, y, z]]) => {
             const m = new THREE.Mesh(
                 new THREE.SphereGeometry(0.11, 14, 14),
-                new THREE.MeshBasicMaterial({ color: part === 'aero' ? liv.primary : liv.secondary })
+                new THREE.MeshBasicMaterial({ color: part === activePart ? liv.primary : liv.secondary })
             );
             m.position.set(x, y, z);
             m.userData.part = part;
+            m.scale.setScalar(part === activePart ? 1.35 : 0.95);
             carGroup.add(m);
             hotspotMeshes.push(m);
         });
+
+        function paintHotspots(partKey) {
+            const cur = LIVERIES[currentLivery];
+            hotspotMeshes.forEach(m => {
+                const isAct = m.userData.part === partKey;
+                m.material.color.setHex(isAct ? cur.primary : cur.secondary);
+                m.scale.setScalar(isAct ? 1.35 : 0.95);
+            });
+        }
 
         let targetRotY = 0.55;
         let currentRotY = 0.55;
@@ -967,11 +1041,7 @@
         focus3DPart = partKey => {
             const angles = { aero: -0.65, cockpit: 0.35, power: 0.9, security: 2.3, drs: 2.85 };
             targetRotY = angles[partKey] ?? 0.55;
-            hotspotMeshes.forEach(m => {
-                const active = m.userData.part === partKey;
-                m.material.color.setHex(active ? LIVERIES[currentLivery].primary : LIVERIES[currentLivery].secondary);
-                m.scale.setScalar(active ? 1.35 : 0.95);
-            });
+            paintHotspots(partKey);
         };
 
         onLiveryUpdate = newLiv => {
@@ -980,9 +1050,9 @@
             secondaryMat.color.setHex(newLiv.secondary);
             rimLight.color.setHex(newLiv.primary);
             accentLight.color.setHex(newLiv.secondary);
+            paintHotspots(activePart);
         };
 
-        // Drag-to-Orbit + Click Raycast
         const raycaster = new THREE.Raycaster();
         const pointer = new THREE.Vector2();
         let downX = 0;
@@ -1021,12 +1091,9 @@
         window.addEventListener('resize', resize3D);
         resize3D();
 
-        // Pause offscreen for 60fps battery & foldable performance
         let inViewport = true;
         if ('IntersectionObserver' in window) {
-            new IntersectionObserver(entries => {
-                inViewport = entries[0].isIntersecting;
-            }, { threshold: 0.05 }).observe(canvas3d);
+            new IntersectionObserver(entries => { inViewport = entries[0].isIntersecting; }, { threshold: 0.05 }).observe(canvas3d);
         }
 
         function animate3D() {
@@ -1102,6 +1169,7 @@
             monTitle.textContent = p.title;
             monDesc.textContent = p.desc;
             monLink.href = p.link;
+            monLink.innerHTML = `<i class="bx ${p.ctaIcon}"></i> ${p.ctaLabel}`;
             playTone(740, 0.05);
         });
     });
@@ -1119,7 +1187,6 @@
         });
     });
 
-    // Setup Sheet Modal
     const setupModal = document.getElementById('setup-modal');
     function openSetupSheet(idx) {
         const p = PROJECTS[idx];
@@ -1129,11 +1196,13 @@
         document.getElementById('setup-title').textContent = p.title;
         document.getElementById('setup-desc').textContent = p.desc;
         document.getElementById('setup-lang').textContent = (gh && gh.language) ? gh.language : p.stack[0];
-        document.getElementById('setup-stars').textContent = gh ? `${gh.stargazers_count} ★ / ${gh.forks_count} FORKS` : 'VERIFIED LIVE';
-        document.getElementById('setup-updated').textContent = (gh && gh.updated_at) ? new Date(gh.updated_at).toLocaleDateString() : 'ACTIVE 2026';
+        document.getElementById('setup-stars').textContent = gh ? `${gh.stargazers_count} ★ / ${gh.forks_count} FORKS` : (p.link.includes('github.com') ? 'GITHUB REPO' : 'VERIFIED LIVE');
+        document.getElementById('setup-updated').textContent = (gh && gh.updated_at) ? new Date(gh.updated_at).toLocaleDateString() : '2026 BUILD';
         document.getElementById('setup-stack').innerHTML = p.stack.map(s => `<span>${s}</span>`).join('');
         document.getElementById('setup-highlights').innerHTML = p.highlights.map(h => `<li>${h}</li>`).join('');
-        document.getElementById('setup-launch').href = p.link;
+        const launchEl = document.getElementById('setup-launch');
+        launchEl.href = p.link;
+        launchEl.innerHTML = `<i class="bx ${p.ctaIcon}"></i> ${p.ctaLabel}`;
         setupModal.classList.add('open');
         playTone(800, 0.06);
     }
@@ -1171,8 +1240,8 @@
     }
 
     const sectorLabels = {
-        home: 'S1 • GRID', about: 'S2 • 3D SPEC', season: 'GP • CALENDAR',
-        expertise: 'S3 • LICENSE', services: 'S4 • PIT CREW', portfolio: 'S5 • PROJECTS', contact: 'S6 • RADIO'
+        home: 'S1 • GRID', about: 'S2 • 3D SPEC', season: 'GP • EXPERIENCE',
+        expertise: 'S3 • SKILLS', services: 'S4 • PIT CREW', portfolio: 'S5 • PROJECTS', contact: 'S6 • RADIO'
     };
 
     let lastScrollY = window.scrollY;
@@ -1237,12 +1306,11 @@
     }, { passive: true });
     updateTelemetry();
 
-    // Scroll Reveal
     const revealEls = document.querySelectorAll('.reveal');
     if ('IntersectionObserver' in window && !prefersReduced) {
         const obs = new IntersectionObserver(entries => {
             entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in-view'); obs.unobserve(e.target); } });
-        }, { threshold: 0.1 });
+        }, { threshold: 0.08 });
         revealEls.forEach(el => obs.observe(el));
     } else {
         revealEls.forEach(el => el.classList.add('in-view'));
