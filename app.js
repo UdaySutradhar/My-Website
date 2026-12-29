@@ -1149,28 +1149,111 @@
 
     let activeProjectIndex = 0;
     const towerRows = document.querySelectorAll('.tower-row');
+    const towerItems = [];
     const monPos = document.getElementById('mon-pos');
     const monCat = document.getElementById('mon-cat');
     const monImg = document.getElementById('mon-img');
     const monTitle = document.getElementById('mon-title');
     const monDesc = document.getElementById('mon-desc');
     const monLink = document.getElementById('mon-link');
+    const mobileTowerMq = window.matchMedia('(max-width: 1024px)');
 
+    // Wrap each row + its inline mobile expand panel so clicking enlarges it in place
     towerRows.forEach(row => {
+        const idx = Number(row.dataset.index);
+        const p = PROJECTS[idx];
+        if (!p) return;
+
+        const item = document.createElement('div');
+        item.className = 'tower-item' + (idx === activeProjectIndex ? ' active' : '');
+        item.dataset.index = String(idx);
+        item.setAttribute('role', 'none');
+        row.parentNode.insertBefore(item, row);
+        item.appendChild(row);
+
+        const expand = document.createElement('div');
+        expand.className = 'tower-expand';
+        expand.innerHTML = `
+            <div class="tower-expand-clip">
+                <div class="tower-expand-inner">
+                    <div class="tower-expand-meta">
+                        <span class="mono-tag">${p.pos}</span>
+                        <span class="live-pill">${p.cat}</span>
+                    </div>
+                    <div class="monitor-img-wrap">
+                        <img src="${p.img}" alt="${p.title} preview" loading="lazy">
+                    </div>
+                    <p class="tower-expand-desc">${p.desc}</p>
+                    <div class="tower-expand-actions">
+                        <a href="${p.link}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                            <i class="bx ${p.ctaIcon}"></i> ${p.ctaLabel}
+                        </a>
+                        <button type="button" class="btn btn-outline expand-setup-btn" data-index="${idx}">
+                            <i class="bx bx-spreadsheet"></i> Setup Sheet
+                        </button>
+                    </div>
+                </div>
+            </div>
+        `;
+        item.appendChild(expand);
+        towerItems.push(item);
+
+        const expandImg = expand.querySelector('img');
+        if (expandImg) {
+            expandImg.addEventListener('error', () => {
+                if (expandImg.src !== FALLBACK_IMG) expandImg.src = FALLBACK_IMG;
+            });
+        }
+        expand.querySelector('.expand-setup-btn').addEventListener('click', e => {
+            e.stopPropagation();
+            openSetupSheet(idx);
+        });
+
         row.addEventListener('click', () => {
-            activeProjectIndex = Number(row.dataset.index);
-            const p = PROJECTS[activeProjectIndex];
-            if (!p) return;
-            towerRows.forEach(r => { r.classList.toggle('active', r === row); r.setAttribute('aria-selected', String(r === row)); });
-            monPos.textContent = p.pos;
-            monCat.textContent = p.cat;
-            monImg.src = p.img;
-            monImg.alt = p.title + ' preview';
-            monTitle.textContent = p.title;
-            monDesc.textContent = p.desc;
-            monLink.href = p.link;
-            monLink.innerHTML = `<i class="bx ${p.ctaIcon}"></i> ${p.ctaLabel}`;
+            const alreadyOpen = item.classList.contains('active');
+
+            // On mobile, tapping the already-open project collapses it back down
+            if (mobileTowerMq.matches && alreadyOpen) {
+                item.classList.remove('active');
+                row.classList.remove('active');
+                row.setAttribute('aria-selected', 'false');
+                playTone(540, 0.04);
+                return;
+            }
+
+            activeProjectIndex = idx;
+            towerItems.forEach(it => {
+                const isAct = it === item;
+                it.classList.toggle('active', isAct);
+                const btn = it.querySelector('.tower-row');
+                if (btn) {
+                    btn.classList.toggle('active', isAct);
+                    btn.setAttribute('aria-selected', String(isAct));
+                }
+            });
+
+            // Keep desktop right-hand monitor synced (and ready if resized)
+            if (monPos) monPos.textContent = p.pos;
+            if (monCat) monCat.textContent = p.cat;
+            if (monImg) { monImg.src = p.img; monImg.alt = p.title + ' preview'; }
+            if (monTitle) monTitle.textContent = p.title;
+            if (monDesc) monDesc.textContent = p.desc;
+            if (monLink) {
+                monLink.href = p.link;
+                monLink.innerHTML = `<i class="bx ${p.ctaIcon}"></i> ${p.ctaLabel}`;
+            }
             playTone(740, 0.05);
+
+            // Prevent the tapped card from jumping behind the header after the previous card closes
+            if (mobileTowerMq.matches) {
+                setTimeout(() => {
+                    const headerH = siteHeader ? siteHeader.getBoundingClientRect().height : 132;
+                    const rect = item.getBoundingClientRect();
+                    if (rect.top < headerH + 8 || rect.bottom > window.innerHeight - 16) {
+                        item.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                }, 340);
+            }
         });
     });
 
