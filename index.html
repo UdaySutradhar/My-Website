@@ -5,7 +5,8 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="theme-color" content="#060b19">
-    <title>Uday Sutradhar | F1 Telemetry Portfolio</title>
+    <meta name="description" content="Uday Sutradhar — Software Engineer & IIT Kharagpur B.Tech. (Hons.) Graduate (2022–2026). Full-stack React/TypeScript, Python real-time data pipelines, WebSocket systems, and F1 telemetry builds.">
+    <title>Uday Sutradhar | Software Engineer • F1 Telemetry Portfolio</title>
     <link rel="icon" type="image/png" href="images/favicon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -51,8 +52,8 @@
             <nav class="navbar" id="navbar" aria-label="Primary Navigation">
                 <a href="#home" class="active"><span class="nav-sec">S1</span> Home</a>
                 <a href="#about"><span class="nav-sec">S2</span> About</a>
-                <a href="#season"><span class="nav-sec">GP</span> Season</a>
-                <a href="#expertise"><span class="nav-sec">S3</span> Expertise</a>
+                <a href="#season"><span class="nav-sec">GP</span> Experience</a>
+                <a href="#expertise"><span class="nav-sec">S3</span> Skills</a>
                 <a href="#services"><span class="nav-sec">S4</span> Services</a>
                 <a href="#portfolio"><span class="nav-sec">S5</span> Projects</a>
                 <a href="#contact"><span class="nav-sec">S6</span> Contact</a>
@@ -62,12 +63,12 @@
                 <button type="button" id="livery-btn" class="hud-chip" title="Switch F1 Team Livery (RBR / FER / MER / MCL)">
                     <span class="livery-dot"></span><span id="livery-label">RBR</span>
                 </button>
-                <button type="button" id="drs-btn" class="hud-chip" aria-pressed="false" title="Toggle DRS Overdrive">AERO</button>
+                <button type="button" id="drs-btn" class="hud-chip" aria-pressed="false" title="Toggle DRS Overdrive">DRS</button>
                 <button type="button" id="cmd-btn" class="hud-chip hide-xs" title="Command Palette (Cmd+K)">⌘K</button>
                 <button type="button" id="audio-btn" class="hud-chip" aria-pressed="false" title="Toggle Gear-Shift & Telemetry SFX">
                     <i class="bx bx-volume-mute" id="audio-icon"></i>
                 </button>
-                <button type="button" id="replay-launch-btn" class="hud-chip hide-sm" title="Replay 5-Lights Start">START</button>
+                <button type="button" id="replay-launch-btn" class="hud-chip hide-lg-down" title="Replay 5-Lights Start">START</button>
                 <button type="button" id="menu-icon" class="menu-toggle" aria-label="Toggle Menu" aria-expanded="false" aria-controls="navbar">
                     <i class="bx bx-menu"></i>
                 </button>
@@ -112,8 +113,8 @@
             <a href="#about" data-sec="about">S2</a>
             <a href="#season" data-sec="season">GP</a>
             <a href="#expertise" data-sec="expertise">S3</a>
-            <a href="#services" data-sec="services">S4</a>
             <a href="#portfolio" data-sec="portfolio">S5</a>
+            <a href="#contact" data-sec="contact">S6</a>
         </div>
     </aside>
 
@@ -122,31 +123,31 @@
         <section class="home section" id="home">
             <div class="container home-grid">
                 <div class="home-content reveal">
-                    <div class="status-pill"><span class="live-dot"></span><span>PIT WALL LIVE • IIT KHARAGPUR</span></div>
+                    <div class="status-pill"><span class="live-dot"></span><span>IIT KHARAGPUR '26 • OPEN TO SDE ROLES</span></div>
                     <p class="eyebrow">HELLO, IT'S ME</p>
                     <h1 class="hero-name">UDAY <span class="accent">SUTRADHAR</span></h1>
                     <h2 class="hero-role">AND I'M <span class="typed-role" id="typed-role"></span><span class="cursor">|</span></h2>
                     <p class="hero-desc">
-                        Welcome to my live engineering paddock — where full-stack systems, machine learning models, and cybersecurity projects run at race pace.
+                        Software Engineer with full-stack experience across React/TypeScript production platforms and Python-based real-time data pipelines, including live UDP telemetry processing and WebSocket systems.
                     </p>
 
                     <div class="hero-metrics">
-                        <div class="metric-chip"><span class="m-label">BASE</span><span class="m-val">IIT KGP</span></div>
+                        <div class="metric-chip"><span class="m-label">BASE</span><span class="m-val">IIT KGP '26</span></div>
+                        <div class="metric-chip"><span class="m-label">CGPA</span><span class="m-val">8.16 / 10</span></div>
                         <div class="metric-chip"><span class="m-label">GITHUB</span><span class="m-val gold" id="gh-repo-stat">LIVE SYNC</span></div>
-                        <div class="metric-chip"><span class="m-label">STATUS</span><span class="m-val green">RACE READY</span></div>
+                        <div class="metric-chip"><span class="m-label">STATUS</span><span class="m-val green">OPEN TO SDE</span></div>
                     </div>
 
-                    <div class="social-media" aria-label="Social Media Links">
+                    <div class="social-media" aria-label="Professional Links">
                         <a href="https://github.com/UdaySutradhar" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="bx bxl-github"></i></a>
                         <a href="https://www.linkedin.com/in/uday-sutradhar-61199321b/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="bx bxl-linkedin"></i></a>
-                        <a href="https://twitter.com/UdaySutradhar5" target="_blank" rel="noopener noreferrer" aria-label="Twitter"><i class="bx bxl-twitter"></i></a>
-                        <a href="https://instagram.com/uday__sutradhar?igshid=YmMyMTA2M2Y=" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="bx bxl-instagram-alt"></i></a>
-                        <a href="https://www.facebook.com/raja.sutradhar.399041" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="bx bxl-facebook"></i></a>
+                        <a href="mailto:sutradharuday4@gmail.com" aria-label="Email Uday Sutradhar"><i class="bx bx-envelope"></i></a>
+                        <a href="https://twitter.com/UdaySutradhar5" target="_blank" rel="noopener noreferrer" aria-label="X / Twitter"><i class="bx bxl-twitter"></i></a>
                     </div>
 
                     <div class="cta-group">
                         <a href="myresume_udaysutradhar_software.pdf" class="btn btn-primary" download><i class="bx bx-download"></i> Download CV</a>
-                        <a href="#contact" class="btn btn-outline"><i class="bx bx-radio"></i> Hire Me</a>
+                        <a href="#contact" class="btn btn-outline"><i class="bx bx-radio"></i> Contact Me</a>
                     </div>
                 </div>
 
@@ -167,7 +168,7 @@
                             <img src="images/profile.png" alt="Uday Sutradhar portrait" class="driver-img">
                         </div>
                         <div class="driver-footer">
-                            <div><span class="t-label">CHASSIS</span><strong>FULL-STACK / AI</strong></div>
+                            <div><span class="t-label">CHASSIS</span><strong>SDE / TELEMETRY</strong></div>
                             <div><span class="t-label">TYRE</span><strong class="tyre-badge soft">S</strong></div>
                             <div><span class="t-label">BEST START</span><strong class="gold" id="hero-best-time">--.--s</strong></div>
                         </div>
@@ -215,11 +216,20 @@
                             <span class="driver-code">UDY // 01</span>
                         </div>
                         <div class="about-content">
-                            <h3>Software Developer <span class="accent">&amp; Engineer</span></h3>
-                            <p>I am a Full-Stack Developer and a Graduate from <strong>IIT Kharagpur</strong>, enrolled in its B.Tech program in Metallurgical &amp; Materials Engineering.</p>
-                            <p>I bridge core engineering rigor with modern software architecture — building real-time web applications, machine learning predictors, and security-aware systems.</p>
+                            <h3>Software Engineer <span class="accent">&amp; IIT KGP Graduate</span></h3>
+                            <p>
+                                I hold a <strong>B.Tech. (Hons.) in Metallurgical and Materials Engineering</strong> from <strong>IIT Kharagpur</strong> (2022–2026, CGPA: <strong>8.16/10</strong>).
+                            </p>
+                            <p>
+                                With a strong foundation in data structures, algorithms, and system design, I build production React/TypeScript web apps, scalable WebSocket backends, and Python-based real-time F1 telemetry pipelines — backed by hands-on experience leading and mentoring technical teams.
+                            </p>
+                            <div class="award-strip">
+                                <i class="bx bxs-trophy"></i>
+                                <span><strong>Academic Excellence Award</strong> — WBJEE 2022 (Govt. of West Bengal)</span>
+                            </div>
                             <div class="cta-group">
-                                <a href="https://www.linkedin.com/in/udaysutradhar/" target="_blank" rel="noopener noreferrer" class="btn btn-primary"><i class="bx bxl-linkedin"></i> Read More on LinkedIn</a>
+                                <a href="https://www.linkedin.com/in/udaysutradhar/" target="_blank" rel="noopener noreferrer" class="btn btn-primary"><i class="bx bxl-linkedin"></i> LinkedIn Profile</a>
+                                <a href="myresume_udaysutradhar_software.pdf" class="btn btn-outline" download><i class="bx bx-file"></i> Resume PDF</a>
                             </div>
                         </div>
                     </div>
@@ -242,18 +252,18 @@
                             <button type="button" class="part-pill active" data-part="aero">FRONT WING</button>
                             <button type="button" class="part-pill" data-part="cockpit">COCKPIT</button>
                             <button type="button" class="part-pill" data-part="power">POWER UNIT</button>
-                            <button type="button" class="part-pill" data-part="security">HALO / SEC</button>
+                            <button type="button" class="part-pill" data-part="security">HALO / DB</button>
                             <button type="button" class="part-pill" data-part="drs">REAR WING</button>
                         </div>
 
                         <div class="spec-readout" id="spec-readout">
                             <div class="spec-head">
-                                <h4 id="spec-title">FRONT WING // FRONTEND AERO</h4>
-                                <span class="spec-score" id="spec-score">94%</span>
+                                <h4 id="spec-title">FRONT WING // LANGUAGES &amp; FRONTEND</h4>
+                                <span class="spec-score" id="spec-score">95%</span>
                             </div>
-                            <p id="spec-desc">Responsive interfaces engineered for zero-lag rendering across desktops, foldables, and mobile viewports.</p>
+                            <p id="spec-desc">Production React &amp; TypeScript interfaces tuned for bundle efficiency, smooth rendering, and zero-lag responsiveness across every screen size.</p>
                             <div class="spec-tags" id="spec-tags">
-                                <span>React.js</span><span>HTML5</span><span>CSS3</span><span>JavaScript ES6+</span><span>Three.js</span>
+                                <span>React.js</span><span>TypeScript</span><span>JavaScript (ES6+)</span><span>HTML5</span><span>CSS3</span><span>Chakra UI</span><span>Chart.js</span>
                             </div>
                         </div>
                     </div>
@@ -261,116 +271,132 @@
             </div>
         </section>
 
-        <!-- CAREER SEASON CALENDAR TIMELINE -->
+        <!-- CAREER & EXPERIENCE TIMELINE (SEASON CALENDAR) -->
         <section class="section" id="season">
             <div class="container">
                 <div class="section-head reveal">
-                    <span class="sector-tag">CHAMPIONSHIP SCHEDULE // ENGINEERING TIMELINE</span>
+                    <span class="sector-tag">EXPERIENCE &amp; EDUCATION // CHAMPIONSHIP SCHEDULE</span>
                     <h2 class="heading">SEASON <span class="accent">CALENDAR</span></h2>
                 </div>
 
                 <div class="calendar-grid reveal">
                     <button type="button" class="gp-card active" data-round="0">
                         <div class="gp-top"><span>RD 01</span><span>2022–2026</span></div>
-                        <svg viewBox="0 0 140 50" class="gp-svg"><path d="M12 36 L45 12 L98 14 L126 32 L84 40 L26 38 Z" fill="none" stroke="var(--f1-primary)" stroke-width="3" stroke-linejoin="round"/></svg>
+                        <svg viewBox="0 0 140 50" class="gp-svg" aria-hidden="true"><path d="M12 36 L45 12 L98 14 L126 32 L84 40 L26 38 Z" fill="none" stroke="var(--f1-primary)" stroke-width="3" stroke-linejoin="round"/></svg>
                         <h3>IIT Kharagpur GP</h3>
-                        <p>B.Tech foundations &amp; core programming.</p>
+                        <p>B.Tech. (Hons.) Graduate • CGPA 8.16/10.</p>
                     </button>
 
                     <button type="button" class="gp-card" data-round="1">
-                        <div class="gp-top"><span>RD 02</span><span>FULL-STACK</span></div>
-                        <svg viewBox="0 0 140 50" class="gp-svg"><path d="M16 32 Q32 8 68 18 T124 22 Q126 42 84 40 L22 38 Z" fill="none" stroke="var(--f1-secondary)" stroke-width="3"/></svg>
-                        <h3>MERN Paddock GP</h3>
-                        <p>Real-time chat, e-commerce &amp; web apps.</p>
+                        <div class="gp-top"><span>RD 02</span><span>AUG–OCT 2023</span></div>
+                        <svg viewBox="0 0 140 50" class="gp-svg" aria-hidden="true"><path d="M16 32 Q32 8 68 18 T124 22 Q126 42 84 40 L22 38 Z" fill="none" stroke="var(--f1-secondary)" stroke-width="3"/></svg>
+                        <h3>CLUMOSS GP</h3>
+                        <p>Head of Web Dev • Mentored 100+ interns.</p>
                     </button>
 
                     <button type="button" class="gp-card" data-round="2">
-                        <div class="gp-top"><span>RD 03</span><span>AI &amp; SEC</span></div>
-                        <svg viewBox="0 0 140 50" class="gp-svg"><path d="M14 26 L44 10 L76 32 L110 12 L128 36 L46 42 Z" fill="none" stroke="var(--f1-primary)" stroke-width="3" stroke-linejoin="round"/></svg>
-                        <h3>ML &amp; Cyber GP</h3>
-                        <p>Stanford/DeepLearning.AI ML, AWS &amp; Security.</p>
+                        <div class="gp-top"><span>RD 03</span><span>APR–JUN 2025</span></div>
+                        <svg viewBox="0 0 140 50" class="gp-svg" aria-hidden="true"><path d="M14 26 L44 10 L76 32 L110 12 L128 36 L46 42 Z" fill="none" stroke="var(--f1-primary)" stroke-width="3" stroke-linejoin="round"/></svg>
+                        <h3>ELiteTech GP</h3>
+                        <p>SWE Intern • Shipped 4 full apps end-to-end.</p>
                     </button>
 
                     <button type="button" class="gp-card" data-round="3">
-                        <div class="gp-top"><span>RD 04</span><span>LIVE</span></div>
-                        <svg viewBox="0 0 140 50" class="gp-svg"><path d="M18 38 L22 14 L88 12 Q124 12 122 28 Q120 42 86 40 Z" fill="none" stroke="var(--f1-green)" stroke-width="3"/></svg>
-                        <h3>Race Season</h3>
-                        <p>Live engineering builds &amp; client services.</p>
+                        <div class="gp-top"><span>RD 04</span><span>SEP–NOV 2025</span></div>
+                        <svg viewBox="0 0 140 50" class="gp-svg" aria-hidden="true"><path d="M18 38 L22 14 L88 12 Q124 12 122 28 Q120 42 86 40 Z" fill="none" stroke="var(--f1-green)" stroke-width="3"/></svg>
+                        <h3>Tryp.com GP</h3>
+                        <p>Front-End SWE Intern • React/TS &amp; CI.</p>
                     </button>
                 </div>
 
                 <div class="gp-debrief reveal">
                     <div class="gp-debrief-head">
                         <span class="mono-tag" id="debrief-round">RD 01 • 2022–2026</span>
-                        <span class="live-pill" id="debrief-tag">ACADEMIC CHASSIS</span>
+                        <span class="live-pill" id="debrief-tag">EDUCATION &amp; AWARDS</span>
                     </div>
-                    <h3 id="debrief-title">IIT Kharagpur — B.Tech Grid Entry</h3>
-                    <p id="debrief-desc">Enrolled at IIT Kharagpur in Metallurgical &amp; Materials Engineering while building strong foundations in Python, Java, SQL, algorithms, and systems thinking.</p>
+                    <h3 id="debrief-title">Indian Institute of Technology Kharagpur — B.Tech. (Hons.)</h3>
+                    <p id="debrief-desc">Graduated in Metallurgical and Materials Engineering (CGPA: 8.16/10). Recipient of the WBJEE 2022 Academic Excellence Award from the Government of West Bengal. Earlier completed Class XII (85.2%, 2021) at Sarada Vidya Mandir, Raiganj.</p>
                     <div class="spec-tags" id="debrief-tags">
-                        <span>IIT Kharagpur</span><span>B.Tech</span><span>Python</span><span>Java</span><span>SQL</span>
+                        <span>IIT Kharagpur</span><span>B.Tech. (Hons.)</span><span>CGPA 8.16/10</span><span>WBJEE 2022 Award</span><span>Class XII: 85.2%</span>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- SECTOR 3: EXPERTISE / CERTIFICATIONS -->
+        <!-- SECTOR 3: TECHNICAL SKILLS MATRIX & CERTIFICATIONS -->
         <section class="expertise section section-alt" id="expertise">
             <div class="container">
                 <div class="section-head reveal">
-                    <span class="sector-tag">SECTOR 03 // SUPER LICENSE CREDENTIALS</span>
-                    <h2 class="heading">MY <span class="accent">EXPERTISE</span></h2>
+                    <span class="sector-tag">SECTOR 03 // TECHNICAL TELEMETRY &amp; CREDENTIALS</span>
+                    <h2 class="heading">SKILLS &amp; <span class="accent">CREDENTIALS</span></h2>
+                </div>
+
+                <!-- Resume Technical Skills Matrix -->
+                <div class="skills-matrix reveal" aria-label="Core Technical Skills">
+                    <div class="skill-group rbr-stripe">
+                        <div class="skill-group-head">
+                            <span class="mono-tag">01 // LANGUAGES</span>
+                            <i class="bx bx-code-curly"></i>
+                        </div>
+                        <div class="spec-tags">
+                            <span>C</span><span>C++</span><span>Python</span><span>JavaScript (ES6+)</span><span>TypeScript</span><span>HTML5</span><span>CSS3</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-group rbr-stripe">
+                        <div class="skill-group-head">
+                            <span class="mono-tag">02 // CORE CONCEPTS</span>
+                            <i class="bx bx-network-chart"></i>
+                        </div>
+                        <div class="spec-tags">
+                            <span>DSA</span><span>OOP</span><span>System Design</span><span>REST APIs</span><span>JWT Auth</span><span>WebSockets</span><span>Real-Time Streaming</span><span>UDP Telemetry</span><span>Concurrency &amp; Scalability</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-group rbr-stripe">
+                        <div class="skill-group-head">
+                            <span class="mono-tag">03 // FRAMEWORKS &amp; LIBS</span>
+                            <i class="bx bx-layer"></i>
+                        </div>
+                        <div class="spec-tags">
+                            <span>React.js</span><span>Node.js</span><span>Express.js</span><span>Django</span><span>Socket.io</span><span>Chakra UI</span><span>Pandas</span><span>NumPy</span><span>Chart.js</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-group rbr-stripe">
+                        <div class="skill-group-head">
+                            <span class="mono-tag">04 // DATABASES &amp; TOOLS</span>
+                            <i class="bx bx-server"></i>
+                        </div>
+                        <div class="spec-tags">
+                            <span>PostgreSQL</span><span>MongoDB</span><span>SQL</span><span>Docker</span><span>AWS (EC2)</span><span>GitHub Actions (CI/CD)</span><span>Git</span><span>GitHub Pages</span><span>Figma</span><span>Fusion360</span><span>Arduino</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Filterable Verified Certifications -->
+                <div class="certs-subhead reveal">
+                    <span class="mono-tag">SUPER LICENSE // VERIFIED CERTIFICATIONS</span>
                 </div>
 
                 <div class="filter-bar reveal" role="tablist" aria-label="Filter certifications">
                     <button type="button" class="filter-btn active" data-filter="all">ALL (9)</button>
                     <button type="button" class="filter-btn" data-filter="ai">AI &amp; ML (3)</button>
-                    <button type="button" class="filter-btn" data-filter="security">CYBERSECURITY (2)</button>
                     <button type="button" class="filter-btn" data-filter="code">CODE &amp; CLOUD (4)</button>
+                    <button type="button" class="filter-btn" data-filter="security">SECURITY (2)</button>
                 </div>
 
                 <div class="expertise-container">
-                    <article class="expertise-box reveal" data-cat="security">
-                        <div class="card-top"><span class="card-index">CERT // 01</span><span class="card-cat">SECURITY</span></div>
-                        <i class="fa-solid fa-user-secret card-icon"></i>
-                        <h3>Introduction to Ethical Hacking</h3>
-                        <p>An online course on Ethical Hacking offered by Simplilearn.</p>
-                        <a href="https://www.simplilearn.com/skillup-certificate-landing?token=eyJjb3Vyc2VfaWQiOiIzMjY4IiwiY2VydGlmaWNhdGVfdXJsIjoiaHR0cHM6XC9cL2NlcnRpZmljYXRlcy5zaW1wbGljZG4ubmV0XC9zaGFyZVwvdGh1bWJfNDI2NTg0Ml8xNjgwODU5NTM5LnBuZyIsInVzZXJuYW1lIjoiVWRheSBTdXRyYWRoYXIgIn0&utm_source=shared-certificate&utm_medium=app_lms&utm_campaign=shared-certificate-promotion&referrer=https%3A%2F%2Fcertificates.simplicdn.net%2Fshare%2Fthumb_4265842_1680859539.png&_branch_match_id=1172809223071400507&_branch_referrer=H4sIAAAAAAAAA8soKSkottLXL87MLcjJ1EssKNDLyczL1i808s4qNit196tMAgAu3SJ6IwAAAA%3D%3D" target="_blank" rel="noopener noreferrer" class="btn btn-sm">Verify Certificate</a>
-                    </article>
-
-                    <article class="expertise-box reveal" data-cat="security">
-                        <div class="card-top"><span class="card-index">CERT // 02</span><span class="card-cat">SECURITY</span></div>
-                        <i class="fa-solid fa-shield-halved card-icon"></i>
-                        <h3>Introduction to CyberSecurity</h3>
-                        <p>An online course on CyberSecurity offered by Simplilearn.</p>
-                        <a href="https://www.simplilearn.com/skillup-certificate-landing?token=eyJjb3Vyc2VfaWQiOiIxMjEzIiwiY2VydGlmaWNhdGVfdXJsIjoiaHR0cHM6XC9cL2NlcnRpZmljYXRlcy5zaW1wbGljZG4ubmV0XC9zaGFyZVwvdGh1bWJfNDI2NTA4NV8xNjgwODU5MzMwLnBuZyIsInVzZXJuYW1lIjoiVWRheSBTdXRyYWRoYXIgIn0&utm_source=shared-certificate&utm_medium=app_lms&utm_campaign=shared-certificate-promotion&referrer=https%3A%2F%2Fcertificates.simplicdn.net%2Fshare%2Fthumb_4265085_1680859330.png&_branch_match_id=1172809223071400507&_branch_referrer=H4sIAAAAAAAAA8soKSkottLXL87MLcjJ1EssKNDLyczL1k8yyHYxjcpy96tMAgAv0pOdIwAAAA%3D%3D" target="_blank" rel="noopener noreferrer" class="btn btn-sm">Verify Certificate</a>
-                    </article>
-
                     <article class="expertise-box reveal" data-cat="ai">
-                        <div class="card-top"><span class="card-index">CERT // 03</span><span class="card-cat">AI / ML</span></div>
-                        <i class="fa-solid fa-microchip card-icon"></i>
-                        <h3>Introduction to Artificial Intelligence</h3>
-                        <p>An online course on Artificial Intelligence offered by Simplilearn.</p>
-                        <a href="https://www.simplilearn.com/skillup-certificate-landing?token=eyJjb3Vyc2VfaWQiOiI5MzIiLCJjZXJ0aWZpY2F0ZV91cmwiOiJodHRwczpcL1wvY2VydGlmaWNhdGVzLnNpbXBsaWNkbi5uZXRcL3NoYXJlXC90aHVtYl80MjY2MTQ1XzE2ODA4Njc3NjAucG5nIiwidXNlcm5hbWUiOiJVZGF5IFN1dHJhZGhhciAifQ&utm_source=shared-certificate&utm_medium=app_lms&utm_campaign=shared-certificate-promotion&referrer=https%3A%2F%2Fcertificates.simplicdn.net%2Fshare%2Fthumb_4266145_1680867760.png&_branch_match_id=1172809223071400507&_branch_referrer=H4sIAAAAAAAAA8soKSkottLXL87MLcjJ1EssKNDLyczL1g%2FKdSwJCfcL8KtMAgDmfdEDIwAAAA%3D%3D" target="_blank" rel="noopener noreferrer" class="btn btn-sm">Verify Certificate</a>
-                    </article>
-
-                    <article class="expertise-box reveal" data-cat="ai">
-                        <div class="card-top"><span class="card-index">CERT // 04</span><span class="card-cat">AI / ML</span></div>
+                        <div class="card-top"><span class="card-index">CERT // 01</span><span class="card-cat">AI / ML</span></div>
                         <i class="bx bx-network-chart card-icon"></i>
                         <h3>Supervised ML: Regression &amp; Classification</h3>
                         <p>Offered by DeepLearning.AI, Coursera, Stanford CPD, and UVM.</p>
                         <a href="https://www.coursera.org/account/accomplishments/verify/NF6RK9GUYH6W" target="_blank" rel="noopener noreferrer" class="btn btn-sm">Verify Certificate</a>
                     </article>
 
-                    <article class="expertise-box reveal" data-cat="ai">
-                        <div class="card-top"><span class="card-index">CERT // 05</span><span class="card-cat">AI / ML</span></div>
-                        <i class="bx bx-brain card-icon"></i>
-                        <h3>Deep Learning</h3>
-                        <p>An online course on Deep Learning offered by Simplilearn.</p>
-                        <a href="https://www.simplilearn.com/skillup-certificate-landing?token=eyJjb3Vyc2VfaWQiOiIxNzIxIiwiY2VydGlmaWNhdGVfdXJsIjoiaHR0cHM6XC9cL2NlcnRpZmljYXRlcy5zaW1wbGljZG4ubmV0XC9zaGFyZVwvdGh1bWJfNDI2OTA5NF8xNjgxMDY4NTg5LnBuZyIsInVzZXJuYW1lIjoiVWRheSBTdXRyYWRoYXIifQ%3D%3D&utm_source=shared-certificate&utm_medium=lms&utm_campaign=shared-certificate-promotion&referrer=https%3A%2F%2Flms.simplilearn.com%2Fcourses%2F4210%2FDeep-Learning-for-Beginners%2Fcertificate%2Fdownload-skillup&%24web_only=true&_branch_match_id=1172809223071400507&_branch_referrer=H4sIAAAAAAAAA8soKSkottLXL87MLcjJ1EssKNDLyczL1k%2FVz%2Ff3K3AtiXQPqkwCAOIEm2olAAAA" target="_blank" rel="noopener noreferrer" class="btn btn-sm">Verify Certificate</a>
-                    </article>
-
                     <article class="expertise-box reveal" data-cat="code">
-                        <div class="card-top"><span class="card-index">CERT // 06</span><span class="card-cat">CLOUD</span></div>
+                        <div class="card-top"><span class="card-index">CERT // 02</span><span class="card-cat">CLOUD</span></div>
                         <i class="bx bxl-aws card-icon"></i>
                         <h3>Robotics on AWS</h3>
                         <p>An online course on Robotics on AWS offered by Amazon Web Services (AWS).</p>
@@ -378,15 +404,15 @@
                     </article>
 
                     <article class="expertise-box reveal" data-cat="code">
-                        <div class="card-top"><span class="card-index">CERT // 07</span><span class="card-cat">CODE</span></div>
-                        <i class="bx bxl-java card-icon"></i>
-                        <h3>Java (Basics)</h3>
-                        <p>Verified Java (Basics) skills certification offered by HackerRank.</p>
-                        <a href="https://www.hackerrank.com/certificates/69c6d1013c9e" target="_blank" rel="noopener noreferrer" class="btn btn-sm">Verify Certificate</a>
+                        <div class="card-top"><span class="card-index">CERT // 03</span><span class="card-cat">CODE</span></div>
+                        <i class="bx bxl-python card-icon"></i>
+                        <h3>Python (Basics)</h3>
+                        <p>Verified Python (Basics) skills certification offered by HackerRank.</p>
+                        <a href="https://www.hackerrank.com/certificates/4fdb68e95ffb" target="_blank" rel="noopener noreferrer" class="btn btn-sm">Verify Certificate</a>
                     </article>
 
                     <article class="expertise-box reveal" data-cat="code">
-                        <div class="card-top"><span class="card-index">CERT // 08</span><span class="card-cat">DATA</span></div>
+                        <div class="card-top"><span class="card-index">CERT // 04</span><span class="card-cat">DATA</span></div>
                         <i class="bx bx-data card-icon"></i>
                         <h3>SQL (Basics)</h3>
                         <p>Verified SQL (Basics) skills certification offered by HackerRank.</p>
@@ -394,11 +420,43 @@
                     </article>
 
                     <article class="expertise-box reveal" data-cat="code">
-                        <div class="card-top"><span class="card-index">CERT // 09</span><span class="card-cat">CODE</span></div>
-                        <i class="bx bxl-python card-icon"></i>
-                        <h3>Python (Basics)</h3>
-                        <p>Verified Python (Basics) skills certification offered by HackerRank.</p>
-                        <a href="https://www.hackerrank.com/certificates/4fdb68e95ffb" target="_blank" rel="noopener noreferrer" class="btn btn-sm">Verify Certificate</a>
+                        <div class="card-top"><span class="card-index">CERT // 05</span><span class="card-cat">CODE</span></div>
+                        <i class="bx bxl-java card-icon"></i>
+                        <h3>Java (Basics)</h3>
+                        <p>Verified Java (Basics) skills certification offered by HackerRank.</p>
+                        <a href="https://www.hackerrank.com/certificates/69c6d1013c9e" target="_blank" rel="noopener noreferrer" class="btn btn-sm">Verify Certificate</a>
+                    </article>
+
+                    <article class="expertise-box reveal" data-cat="ai">
+                        <div class="card-top"><span class="card-index">CERT // 06</span><span class="card-cat">AI / ML</span></div>
+                        <i class="bx bx-brain card-icon"></i>
+                        <h3>Deep Learning</h3>
+                        <p>An online course on Deep Learning offered by Simplilearn.</p>
+                        <a href="https://www.simplilearn.com/skillup-certificate-landing?token=eyJjb3Vyc2VfaWQiOiIxNzIxIiwiY2VydGlmaWNhdGVfdXJsIjoiaHR0cHM6XC9cL2NlcnRpZmljYXRlcy5zaW1wbGljZG4ubmV0XC9zaGFyZVwvdGh1bWJfNDI2OTA5NF8xNjgxMDY4NTg5LnBuZyIsInVzZXJuYW1lIjoiVWRheSBTdXRyYWRoYXIifQ%3D%3D&utm_source=shared-certificate&utm_medium=lms&utm_campaign=shared-certificate-promotion&referrer=https%3A%2F%2Flms.simplilearn.com%2Fcourses%2F4210%2FDeep-Learning-for-Beginners%2Fcertificate%2Fdownload-skillup&%24web_only=true&_branch_match_id=1172809223071400507&_branch_referrer=H4sIAAAAAAAAA8soKSkottLXL87MLcjJ1EssKNDLyczL1k%2FVz%2Ff3K3AtiXQPqkwCAOIEm2olAAAA" target="_blank" rel="noopener noreferrer" class="btn btn-sm">Verify Certificate</a>
+                    </article>
+
+                    <article class="expertise-box reveal" data-cat="ai">
+                        <div class="card-top"><span class="card-index">CERT // 07</span><span class="card-cat">AI / ML</span></div>
+                        <i class="fa-solid fa-microchip card-icon"></i>
+                        <h3>Introduction to Artificial Intelligence</h3>
+                        <p>An online course on Artificial Intelligence offered by Simplilearn.</p>
+                        <a href="https://www.simplilearn.com/skillup-certificate-landing?token=eyJjb3Vyc2VfaWQiOiI5MzIiLCJjZXJ0aWZpY2F0ZV91cmwiOiJodHRwczpcL1wvY2VydGlmaWNhdGVzLnNpbXBsaWNkbi5uZXRcL3NoYXJlXC90aHVtYl80MjY2MTQ1XzE2ODA4Njc3NjAucG5nIiwidXNlcm5hbWUiOiJVZGF5IFN1dHJhZGhhciAifQ&utm_source=shared-certificate&utm_medium=app_lms&utm_campaign=shared-certificate-promotion&referrer=https%3A%2F%2Fcertificates.simplicdn.net%2Fshare%2Fthumb_4266145_1680867760.png&_branch_match_id=1172809223071400507&_branch_referrer=H4sIAAAAAAAAA8soKSkottLXL87MLcjJ1EssKNDLyczL1g%2FKdSwJCfcL8KtMAgDmfdEDIwAAAA%3D%3D" target="_blank" rel="noopener noreferrer" class="btn btn-sm">Verify Certificate</a>
+                    </article>
+
+                    <article class="expertise-box reveal" data-cat="security">
+                        <div class="card-top"><span class="card-index">CERT // 08</span><span class="card-cat">SECURITY</span></div>
+                        <i class="fa-solid fa-shield-halved card-icon"></i>
+                        <h3>Introduction to CyberSecurity</h3>
+                        <p>An online course on CyberSecurity offered by Simplilearn.</p>
+                        <a href="https://www.simplilearn.com/skillup-certificate-landing?token=eyJjb3Vyc2VfaWQiOiIxMjEzIiwiY2VydGlmaWNhdGVfdXJsIjoiaHR0cHM6XC9cL2NlcnRpZmljYXRlcy5zaW1wbGljZG4ubmV0XC9zaGFyZVwvdGh1bWJfNDI2NTA4NV8xNjgwODU5MzMwLnBuZyIsInVzZXJuYW1lIjoiVWRheSBTdXRyYWRoYXIgIn0&utm_source=shared-certificate&utm_medium=app_lms&utm_campaign=shared-certificate-promotion&referrer=https%3A%2F%2Fcertificates.simplicdn.net%2Fshare%2Fthumb_4265085_1680859330.png&_branch_match_id=1172809223071400507&_branch_referrer=H4sIAAAAAAAAA8soKSkottLXL87MLcjJ1EssKNDLyczL1k8yyHYxjcpy96tMAgAv0pOdIwAAAA%3D%3D" target="_blank" rel="noopener noreferrer" class="btn btn-sm">Verify Certificate</a>
+                    </article>
+
+                    <article class="expertise-box reveal" data-cat="security">
+                        <div class="card-top"><span class="card-index">CERT // 09</span><span class="card-cat">SECURITY</span></div>
+                        <i class="fa-solid fa-user-secret card-icon"></i>
+                        <h3>Introduction to Ethical Hacking</h3>
+                        <p>An online course on Ethical Hacking offered by Simplilearn.</p>
+                        <a href="https://www.simplilearn.com/skillup-certificate-landing?token=eyJjb3Vyc2VfaWQiOiIzMjY4IiwiY2VydGlmaWNhdGVfdXJsIjoiaHR0cHM6XC9cL2NlcnRpZmljYXRlcy5zaW1wbGljZG4ubmV0XC9zaGFyZVwvdGh1bWJfNDI2NTg0Ml8xNjgwODU5NTM5LnBuZyIsInVzZXJuYW1lIjoiVWRheSBTdXRyYWRoYXIgIn0&utm_source=shared-certificate&utm_medium=app_lms&utm_campaign=shared-certificate-promotion&referrer=https%3A%2F%2Fcertificates.simplicdn.net%2Fshare%2Fthumb_4265842_1680859539.png&_branch_match_id=1172809223071400507&_branch_referrer=H4sIAAAAAAAAA8soKSkottLXL87MLcjJ1EssKNDLyczL1i808s4qNit196tMAgAu3SJ6IwAAAA%3D%3D" target="_blank" rel="noopener noreferrer" class="btn btn-sm">Verify Certificate</a>
                     </article>
                 </div>
             </div>
@@ -417,7 +475,7 @@
                         <div class="service-top"><span class="mono-tag">BOX 01</span><span class="tyre-badge soft">S</span></div>
                         <i class="bx bx-code-alt card-icon"></i>
                         <h3>Web Development</h3>
-                        <p>Full-stack MERN web apps, responsive landing pages, performance optimization, and custom digital platforms built from scratch.</p>
+                        <p>Production React/TypeScript web apps, Node/Express APIs, WebSocket platforms, performance tuning, and containerized deployments.</p>
                         <div class="service-actions">
                             <a href="webd.html" class="btn btn-primary">Know More</a>
                             <a href="page.html?service=Web+Development" class="btn btn-outline">Book Now</a>
@@ -427,8 +485,8 @@
                     <article class="services-box rbr-stripe reveal">
                         <div class="service-top"><span class="mono-tag">BOX 02</span><span class="tyre-badge medium">M</span></div>
                         <i class="bx bxl-python card-icon"></i>
-                        <h3>Python Projects</h3>
-                        <p>Custom Python engineering, automation scripts, data analysis pipelines, and end-to-end machine learning implementations.</p>
+                        <h3>Python &amp; Data Pipelines</h3>
+                        <p>Real-time telemetry ingestion, Pandas/NumPy data processing, automation scripts, Django backends, and ML implementations.</p>
                         <div class="service-actions">
                             <a href="pp.html" class="btn btn-primary">Know More</a>
                             <a href="page.html?service=Python+Projects" class="btn btn-outline">Book Now</a>
@@ -439,7 +497,7 @@
                         <div class="service-top"><span class="mono-tag">BOX 03</span><span class="tyre-badge hard">H</span></div>
                         <i class="bx bxl-google card-icon"></i>
                         <h3>Google Analytics</h3>
-                        <p>Custom tracking setups, conversion telemetry, user-behavior segmentation, and actionable analytics reporting for growth.</p>
+                        <p>Custom GA4 event tracking, conversion telemetry, user-behavior segmentation, and actionable reporting dashboards.</p>
                         <div class="service-actions">
                             <a href="ga.html" class="btn btn-primary">Know More</a>
                             <a href="page.html?service=Google+Analytics" class="btn btn-outline">Book Now</a>
@@ -449,7 +507,7 @@
             </div>
         </section>
 
-        <!-- SECTOR 5: PROJECTS / LIVE TIMING TOWER + SETUP SHEETS -->
+        <!-- SECTOR 5: PROJECTS / LIVE TIMING TOWER + SETUP SHEETS (P1–P7) -->
         <section class="portfolio section section-alt" id="portfolio">
             <div class="container">
                 <div class="section-head-row reveal">
@@ -467,31 +525,36 @@
                     <div class="tower-list" role="listbox" aria-label="Project Timing Tower">
                         <button type="button" class="tower-row active" data-index="0" role="option" aria-selected="true">
                             <span class="pos">P1</span><span class="team-bar" style="--bar:#db0a40"></span>
-                            <span class="proj-meta"><strong>Rubik's Cube Solver</strong><small>Algorithmic Web App</small></span>
-                            <span class="tyre-badge soft">S</span><span class="lap-time">LIVE</span>
+                            <span class="proj-meta"><strong>F1 Telemetry Analytics Dashboard</strong><small>React • Python • Pandas • Chart.js</small></span>
+                            <span class="tyre-badge soft">S</span><span class="lap-time">NEW</span>
                         </button>
                         <button type="button" class="tower-row" data-index="1" role="option" aria-selected="false">
                             <span class="pos">P2</span><span class="team-bar" style="--bar:#fcd700"></span>
-                            <span class="proj-meta"><strong>Multiple Disease Predictor</strong><small>Machine Learning • Streamlit</small></span>
-                            <span class="tyre-badge soft">S</span><span class="lap-time">LIVE</span>
+                            <span class="proj-meta"><strong>Live AI Driving Coach</strong><small>Python • UDP Telemetry • TTS</small></span>
+                            <span class="tyre-badge soft">S</span><span class="lap-time">NEW</span>
                         </button>
                         <button type="button" class="tower-row" data-index="2" role="option" aria-selected="false">
                             <span class="pos">P3</span><span class="team-bar" style="--bar:#3b82f6"></span>
-                            <span class="proj-meta"><strong>Chatty : Realtime-Chat App</strong><small>Real-Time Messaging</small></span>
-                            <span class="tyre-badge medium">M</span><span class="lap-time">REPO</span>
+                            <span class="proj-meta"><strong>Chatty : Real-Time Chat App</strong><small>Socket.io • JWT • Docker • AWS EC2</small></span>
+                            <span class="tyre-badge soft">S</span><span class="lap-time">REPO</span>
                         </button>
                         <button type="button" class="tower-row" data-index="3" role="option" aria-selected="false">
                             <span class="pos">P4</span><span class="team-bar" style="--bar:#00e676"></span>
-                            <span class="proj-meta"><strong>Uday Garments : E-commerce</strong><small>Full-Stack Storefront</small></span>
-                            <span class="tyre-badge medium">M</span><span class="lap-time">REPO</span>
+                            <span class="proj-meta"><strong>Rubik's Cube Solver</strong><small>Algorithmic Web App • Vercel</small></span>
+                            <span class="tyre-badge medium">M</span><span class="lap-time">LIVE</span>
                         </button>
                         <button type="button" class="tower-row" data-index="4" role="option" aria-selected="false">
                             <span class="pos">P5</span><span class="team-bar" style="--bar:#38bdf8"></span>
-                            <span class="proj-meta"><strong>Twitter Clone</strong><small>Social Media Platform</small></span>
-                            <span class="tyre-badge hard">H</span><span class="lap-time">REPO</span>
+                            <span class="proj-meta"><strong>Multiple Disease Predictor</strong><small>Machine Learning • Streamlit</small></span>
+                            <span class="tyre-badge medium">M</span><span class="lap-time">LIVE</span>
                         </button>
                         <button type="button" class="tower-row" data-index="5" role="option" aria-selected="false">
-                            <span class="pos">P6</span><span class="team-bar" style="--bar:#f43f5e"></span>
+                            <span class="pos">P6</span><span class="team-bar" style="--bar:#a855f7"></span>
+                            <span class="proj-meta"><strong>Uday Garments : E-commerce</strong><small>Full-Stack Storefront</small></span>
+                            <span class="tyre-badge hard">H</span><span class="lap-time">REPO</span>
+                        </button>
+                        <button type="button" class="tower-row" data-index="6" role="option" aria-selected="false">
+                            <span class="pos">P7</span><span class="team-bar" style="--bar:#f43f5e"></span>
                             <span class="proj-meta"><strong>Personal F1 Portfolio</strong><small>udaysutradhar.in</small></span>
                             <span class="tyre-badge hard">H</span><span class="lap-time">LIVE</span>
                         </button>
@@ -499,17 +562,17 @@
 
                     <div class="tower-monitor">
                         <div class="monitor-top">
-                            <span class="mono-tag" id="mon-pos">P1 // LIVE BUILD</span>
-                            <span class="live-pill" id="mon-cat">WEB APP</span>
+                            <span class="mono-tag" id="mon-pos">P1 // MARCH 2026</span>
+                            <span class="live-pill" id="mon-cat">DATA PIPELINE</span>
                         </div>
                         <div class="monitor-img-wrap">
-                            <img id="mon-img" src="images/RCS.png" alt="Rubik's Cube Solver preview">
+                            <img id="mon-img" src="images/f1-telemetry.png" alt="F1 Telemetry Analytics Dashboard preview">
                         </div>
                         <div class="monitor-body">
-                            <h3 id="mon-title">Rubik's Cube Solver</h3>
-                            <p id="mon-desc">An interactive Rubik's Cube solving web app where you input your cube's face colors and compute a step-by-step solution.</p>
+                            <h3 id="mon-title">F1 Telemetry Analytics Dashboard</h3>
+                            <p id="mon-desc">Lap-by-lap and sector-by-sector performance comparison across speed, throttle, brake, gear, tyre temperature, and G-force powered by a Python Pandas/NumPy pipeline and a Node.js/Express REST API.</p>
                             <div class="monitor-actions">
-                                <a id="mon-link" href="https://rubiks-cube-solver-kappa.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-primary"><i class="bx bx-link-external"></i> Launch</a>
+                                <a id="mon-link" href="https://github.com/UdaySutradhar/F1_telemetry_dashboard" target="_blank" rel="noopener noreferrer" class="btn btn-primary"><i class="bx bxl-github"></i> View Repo</a>
                                 <button type="button" id="mon-setup-btn" class="btn btn-outline"><i class="bx bx-spreadsheet"></i> Setup Sheet</button>
                             </div>
                         </div>
@@ -518,34 +581,34 @@
 
                 <div class="portfolio-grid hidden" id="projects-grid-view">
                     <article class="project-card">
-                        <div class="project-thumb"><img src="images/RCS.png" alt="Rubik's Cube Solver" loading="lazy"><span class="pos-badge">P1</span></div>
+                        <div class="project-thumb"><img src="images/f1-telemetry.png" alt="F1 Telemetry Analytics Dashboard" loading="lazy"><span class="pos-badge">P1</span></div>
                         <div class="project-body">
-                            <h4>Rubik's Cube Solver</h4>
-                            <p>Interactive Rubik's Cube solver app where you position your cube's face colors for step-by-step solutions.</p>
+                            <h4>F1 Telemetry Analytics Dashboard</h4>
+                            <p>Lap-by-lap &amp; sector-by-sector visual comparisons of speed, throttle, brake, gear, tyre temps, and G-force via Python, Pandas, NumPy, Express, and Chart.js.</p>
                             <div class="project-card-actions">
-                                <a href="https://rubiks-cube-solver-kappa.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-sm"><i class="bx bx-link-external"></i> Live</a>
+                                <a href="https://github.com/UdaySutradhar/F1_telemetry_dashboard" target="_blank" rel="noopener noreferrer" class="btn btn-sm"><i class="bx bxl-github"></i> Repo</a>
                                 <button type="button" class="btn btn-sm open-setup-btn" data-index="0">Setup Sheet</button>
                             </div>
                         </div>
                     </article>
 
                     <article class="project-card">
-                        <div class="project-thumb"><img src="images/mdp.png" alt="Multiple Disease Predictor" loading="lazy"><span class="pos-badge">P2</span></div>
+                        <div class="project-thumb"><img src="images/ai-coach.png" alt="Live AI Driving Coach" loading="lazy"><span class="pos-badge">P2</span></div>
                         <div class="project-body">
-                            <h4>Multiple Disease Predictor</h4>
-                            <p>Multi-disease ML prediction system trained on clinical datasets across three diagnostic models.</p>
+                            <h4>Live AI Driving Coach</h4>
+                            <p>Real-time Python UDP telemetry ingestion from F1 simulator sessions with a rules/ML engine delivering instant hands-free voice coaching via text-to-speech.</p>
                             <div class="project-card-actions">
-                                <a href="https://udaysutradhar-multiple-disease-predictor-app-om1y2h.streamlit.app/" target="_blank" rel="noopener noreferrer" class="btn btn-sm"><i class="bx bx-link-external"></i> Live</a>
+                                <a href="https://github.com/UdaySutradhar/F1_AI_DRIVING_COACH" target="_blank" rel="noopener noreferrer" class="btn btn-sm"><i class="bx bxl-github"></i> Repo</a>
                                 <button type="button" class="btn btn-sm open-setup-btn" data-index="1">Setup Sheet</button>
                             </div>
                         </div>
                     </article>
 
                     <article class="project-card">
-                        <div class="project-thumb"><img src="images/chatapp.png" alt="Chatty Realtime-Chat App" loading="lazy"><span class="pos-badge">P3</span></div>
+                        <div class="project-thumb"><img src="images/chatapp.png" alt="Chatty Real-Time Chat App" loading="lazy"><span class="pos-badge">P3</span></div>
                         <div class="project-body">
-                            <h4>Chatty : Realtime-Chat App</h4>
-                            <p>Real-time chat application engineered for seamless 24/7 instant messaging.</p>
+                            <h4>Chatty : Real-Time Chat App</h4>
+                            <p>Full-stack Socket.io messaging with JWT auth, typing indicators, MongoDB persistence, load distribution, Docker Compose containerization, and AWS EC2 deployment.</p>
                             <div class="project-card-actions">
                                 <a href="https://github.com/UdaySutradhar/Real-time_Chat" target="_blank" rel="noopener noreferrer" class="btn btn-sm"><i class="bx bxl-github"></i> Repo</a>
                                 <button type="button" class="btn btn-sm open-setup-btn" data-index="2">Setup Sheet</button>
@@ -554,37 +617,49 @@
                     </article>
 
                     <article class="project-card">
-                        <div class="project-thumb"><img src="images/uday-garments.png" alt="Uday Garments E-commerce" loading="lazy"><span class="pos-badge">P4</span></div>
+                        <div class="project-thumb"><img src="images/RCS.png" alt="Rubik's Cube Solver" loading="lazy"><span class="pos-badge">P4</span></div>
                         <div class="project-body">
-                            <h4>Uday Garments : E-commerce</h4>
-                            <p>Full-stack e-commerce storefront featuring men's, women's, and kids' collections.</p>
+                            <h4>Rubik's Cube Solver</h4>
+                            <p>Interactive Rubik's Cube solver app where you map your cube's face colors to compute fast step-by-step solutions.</p>
                             <div class="project-card-actions">
-                                <a href="https://github.com/UdaySutradhar/Uday-Garments" target="_blank" rel="noopener noreferrer" class="btn btn-sm"><i class="bx bxl-github"></i> Repo</a>
+                                <a href="https://rubiks-cube-solver-kappa.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-sm"><i class="bx bx-link-external"></i> Live</a>
                                 <button type="button" class="btn btn-sm open-setup-btn" data-index="3">Setup Sheet</button>
                             </div>
                         </div>
                     </article>
 
                     <article class="project-card">
-                        <div class="project-thumb"><img src="images/twitter.png" alt="Twitter Clone" loading="lazy"><span class="pos-badge">P5</span></div>
+                        <div class="project-thumb"><img src="images/mdp.png" alt="Multiple Disease Predictor" loading="lazy"><span class="pos-badge">P5</span></div>
                         <div class="project-body">
-                            <h4>Twitter Clone</h4>
-                            <p>Full-featured Twitter clone supporting accounts, avatars, photo uploads, and tweets.</p>
+                            <h4>Multiple Disease Predictor</h4>
+                            <p>Multi-disease ML prediction system trained on clinical datasets across three diagnostic models on Streamlit Cloud.</p>
                             <div class="project-card-actions">
-                                <a href="https://github.com/UdaySutradhar/Twitter-Clone-Website" target="_blank" rel="noopener noreferrer" class="btn btn-sm"><i class="bx bxl-github"></i> Repo</a>
+                                <a href="https://udaysutradhar-multiple-disease-predictor-app-om1y2h.streamlit.app/" target="_blank" rel="noopener noreferrer" class="btn btn-sm"><i class="bx bx-link-external"></i> Live</a>
                                 <button type="button" class="btn btn-sm open-setup-btn" data-index="4">Setup Sheet</button>
                             </div>
                         </div>
                     </article>
 
                     <article class="project-card">
-                        <div class="project-thumb"><img src="images/portfolio2.png" alt="Personal F1 Portfolio" loading="lazy"><span class="pos-badge">P6</span></div>
+                        <div class="project-thumb"><img src="images/uday-garments.png" alt="Uday Garments E-commerce" loading="lazy"><span class="pos-badge">P6</span></div>
+                        <div class="project-body">
+                            <h4>Uday Garments : E-commerce</h4>
+                            <p>Full-stack e-commerce storefront featuring men's, women's, and kids' apparel collections in one unified platform.</p>
+                            <div class="project-card-actions">
+                                <a href="https://github.com/UdaySutradhar/Uday-Garments" target="_blank" rel="noopener noreferrer" class="btn btn-sm"><i class="bx bxl-github"></i> Repo</a>
+                                <button type="button" class="btn btn-sm open-setup-btn" data-index="5">Setup Sheet</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="project-card">
+                        <div class="project-thumb"><img src="images/portfolio2.png" alt="Personal F1 Portfolio" loading="lazy"><span class="pos-badge">P7</span></div>
                         <div class="project-body">
                             <h4>Personal F1 Portfolio</h4>
-                            <p>Live engineering portfolio at udaysutradhar.in upgraded with 3D Three.js &amp; telemetry.</p>
+                            <p>Live engineering portfolio at udaysutradhar.in featuring Three.js 3D inspection, GitHub Race Control, and multi-team liveries.</p>
                             <div class="project-card-actions">
                                 <a href="https://udaysutradhar.in/" target="_blank" rel="noopener noreferrer" class="btn btn-sm"><i class="bx bx-link-external"></i> Live</a>
-                                <button type="button" class="btn btn-sm open-setup-btn" data-index="5">Setup Sheet</button>
+                                <button type="button" class="btn btn-sm open-setup-btn" data-index="6">Setup Sheet</button>
                             </div>
                         </div>
                     </article>
@@ -609,6 +684,12 @@
                         </div>
                     </div>
 
+                    <div class="contact-direct-bar">
+                        <a href="mailto:sutradharuday4@gmail.com" class="direct-link"><i class="bx bx-envelope"></i> sutradharuday4@gmail.com</a>
+                        <a href="tel:+918348404779" class="direct-link"><i class="bx bx-phone"></i> +91 8348404779</a>
+                        <button type="button" id="copy-email-btn" class="hud-chip copy-chip"><i class="bx bx-copy"></i> <span>Copy Email</span></button>
+                    </div>
+
                     <form action="https://api.web3forms.com/submit" method="POST" id="contact-form" class="f1-form">
                         <input type="hidden" name="access_key" value="5de42fa4-d1d2-4b3f-9e77-8b45603550e8">
                         <input type="hidden" name="redirect" value="https://udaysutradhar.in/thank-you.html">
@@ -617,7 +698,7 @@
                             <div class="field"><label for="fullname">FULL NAME</label><input type="text" id="fullname" name="fullname" placeholder="Enter your name" required></div>
                             <div class="field"><label for="emailid">EMAIL ID</label><input type="email" id="emailid" name="emailid" placeholder="you@domain.com" required></div>
                             <div class="field"><label for="mobile">MOBILE NUMBER</label><input type="tel" id="mobile" name="mobile" placeholder="+91 XXXXX XXXXX" required></div>
-                            <div class="field"><label for="subject">EMAIL SUBJECT</label><input type="text" id="subject" name="subject" placeholder="Role / Project / Collaboration" required></div>
+                            <div class="field"><label for="subject">EMAIL SUBJECT</label><input type="text" id="subject" name="subject" placeholder="SDE Role / Project / Collaboration" required></div>
                         </div>
 
                         <div class="field"><label for="message">RADIO TRANSMISSION (MESSAGE)</label><textarea name="message" id="message" rows="6" placeholder="Box, box... drop your message here" required></textarea></div>
