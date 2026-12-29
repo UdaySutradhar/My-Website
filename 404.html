@@ -19,17 +19,38 @@
 <body>
     <div class="track-bg" aria-hidden="true"></div>
 
-    <header class="header">
+    <header class="header" id="site-header">
         <div class="header-main container">
             <a href="index.html" class="logo" aria-label="Uday Sutradhar Home">
                 <span class="logo-badge">01</span>
                 <span class="logo-text">UDAY<span class="accent">.F1</span></span>
             </a>
+
+            <nav class="navbar" id="navbar" aria-label="Primary Navigation">
+                <a href="index.html#home"><span class="nav-sec">S1</span> Home</a>
+                <a href="index.html#about"><span class="nav-sec">S2</span> About</a>
+                <a href="index.html#season"><span class="nav-sec">GP</span> Experience</a>
+                <a href="index.html#expertise"><span class="nav-sec">S3</span> Skills</a>
+                <a href="index.html#services"><span class="nav-sec">S4</span> Services</a>
+                <a href="index.html#portfolio"><span class="nav-sec">S5</span> Projects</a>
+                <a href="index.html#contact"><span class="nav-sec">S6</span> Contact</a>
+            </nav>
+
             <div class="hud-controls">
-                <button type="button" id="livery-btn" class="hud-chip"><span class="livery-dot"></span><span id="livery-label">RBR</span></button>
-                <button type="button" id="cmd-btn" class="hud-chip">⌘K</button>
+                <button type="button" id="livery-btn" class="hud-chip" title="Switch F1 Team Livery (RBR / FER / MER / MCL)">
+                    <span class="livery-dot"></span><span id="livery-label">RBR</span>
+                </button>
+                <button type="button" id="drs-btn" class="hud-chip" aria-pressed="false" title="Toggle DRS Overdrive">DRS</button>
+                <button type="button" id="cmd-btn" class="hud-chip hide-xs" title="Command Palette (Cmd+K)">⌘K</button>
+                <button type="button" id="audio-btn" class="hud-chip" aria-pressed="false" title="Toggle Telemetry SFX">
+                    <i class="bx bx-volume-mute" id="audio-icon"></i>
+                </button>
+                <button type="button" id="menu-icon" class="menu-toggle" aria-label="Toggle Menu" aria-expanded="false" aria-controls="navbar">
+                    <i class="bx bx-menu"></i>
+                </button>
             </div>
         </div>
+
         <div class="telemetry-strip">
             <div class="container telemetry-inner">
                 <div class="telemetry-stat"><span class="t-label">FLAG</span><span class="t-val gold">DOUBLE YELLOW</span></div>
@@ -37,11 +58,20 @@
                 <div class="telemetry-stat hide-sm"><span class="t-label">ACTION</span><span class="t-val">BOX THIS LAP</span></div>
             </div>
         </div>
+
+        <div class="race-control-bar" aria-label="Live GitHub Race Control Feed">
+            <div class="rc-badge"><span class="live-dot"></span><span>RACE CONTROL</span></div>
+            <div class="rc-marquee">
+                <div class="rc-track" id="rc-track">
+                    <span class="rc-item"><span class="rc-tag">SYNCING</span> Fetching live telemetry from GitHub <strong>@UdaySutradhar</strong>...</span>
+                </div>
+            </div>
+        </div>
     </header>
 
     <main class="subpage-shell">
         <div class="container">
-            <section class="subpage-card thank-you-card">
+            <section class="subpage-card rbr-stripe thank-you-card">
                 <div class="safety-stripe" aria-hidden="true"></div>
                 <div class="safety-beacon"><i class="bx bxs-error"></i></div>
                 <span class="sector-tag">FIA RACE CONTROL // TRACK LIMITS EXCEEDED</span>
@@ -51,13 +81,23 @@
                 </p>
 
                 <div class="receipt-strip">
-                    <div class="metric-chip"><span class="m-label">CODE</span><span class="m-val accent">404 NOT FOUND</span></div>
-                    <div class="metric-chip"><span class="m-label">STATUS</span><span class="m-val gold">SC ON TRACK</span></div>
+                    <div class="metric-chip">
+                        <span class="m-label">CODE</span>
+                        <span class="m-val accent">404 NOT FOUND</span>
+                    </div>
+                    <div class="metric-chip">
+                        <span class="m-label">STATUS</span>
+                        <span class="m-val gold">SC ON TRACK</span>
+                    </div>
                 </div>
 
                 <div class="cta-group cta-center">
-                    <a href="index.html" class="btn btn-primary btn-lg"><i class="bx bx-flag"></i> Return to Pit Lane</a>
-                    <a href="index.html#portfolio" class="btn btn-outline"><i class="bx bx-list-ol"></i> View Projects</a>
+                    <a href="index.html" class="btn btn-primary btn-lg">
+                        <i class="bx bx-flag"></i> Return to Pit Lane
+                    </a>
+                    <a href="index.html#portfolio" class="btn btn-outline">
+                        <i class="bx bx-list-ol"></i> View Projects
+                    </a>
                 </div>
             </section>
         </div>
@@ -65,8 +105,12 @@
 
     <footer class="footer">
         <div class="container footer-inner">
-            <div class="footer-text"><p>COPYRIGHT &copy; 2026 <span class="accent">UDAY SUTRADHAR</span> // ALL RIGHTS RESERVED</p></div>
-            <div class="footer-iconTop"><a href="index.html" aria-label="Back to Home"><i class="bx bx-home-alt"></i></a></div>
+            <div class="footer-text">
+                <p>COPYRIGHT &copy; 2026 <span class="accent">UDAY SUTRADHAR</span> // ALL RIGHTS RESERVED</p>
+            </div>
+            <div class="footer-iconTop">
+                <a href="index.html" aria-label="Back to Home"><i class="bx bx-home-alt"></i></a>
+            </div>
         </div>
     </footer>
 
