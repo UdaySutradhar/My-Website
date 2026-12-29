@@ -114,8 +114,8 @@
         {
             round: 'RD 01 • 2022–2026', title: 'Indian Institute of Technology Kharagpur — B.Tech. (Hons.)',
             tag: 'EDUCATION & AWARDS',
-            desc: 'Graduated in Metallurgical and Materials Engineering (CGPA: 8.16/10). Recipient of the WBJEE 2022 Academic Excellence Award from the Government of West Bengal. Earlier completed Class XII (85.2%, 2021) at Sarada Vidya Mandir, Raiganj.',
-            tags: ['IIT Kharagpur', 'B.Tech. (Hons.)', 'CGPA 8.16/10', 'WBJEE 2022 Award', 'Class XII: 85.2%']
+            desc: 'Graduated in Metallurgical and Materials Engineering. Recipient of the WBJEE 2022 Academic Excellence Award from the Government of West Bengal. Earlier completed Class XII (85.2%, 2021) at Sarada Vidya Mandir, Raiganj.',
+            tags: ['IIT Kharagpur', 'B.Tech. (Hons.)', 'WBJEE 2022 Award', 'Class XII: 85.2%']
         },
         {
             round: 'RD 02 • AUG–OCT 2023', title: 'Head of Web Development — CLUMOSS (Remote)',
@@ -601,8 +601,8 @@
         if (/(stack|skill|tech|react|typescript|python|node|django|docker|aws|postgres|mongo|sql|c\+\+)/.test(t)) {
             return 'Full chassis spec: <strong>C, C++, Python, JS (ES6+), TypeScript</strong>; <strong>React, Node.js, Express, Django, Socket.io, Pandas, NumPy</strong>; <strong>PostgreSQL, MongoDB, SQL</strong>; and <strong>Docker, AWS EC2, GitHub Actions CI/CD, JWT, WebSockets, UDP Telemetry Parsing</strong>.';
         }
-        if (/(iit|kgp|kharagpur|college|study|education|degree|cgpa|award|wbjee|graduat)/.test(t)) {
-            return 'Driver profile: Uday Sutradhar graduated from <strong>IIT Kharagpur</strong> (2022–2026) with a <strong>B.Tech. (Hons.) in Metallurgical &amp; Materials Engineering</strong> (CGPA: <strong>8.16/10</strong>). Awarded the <strong>WBJEE 2022 Academic Excellence Award</strong> by the Government of West Bengal.';
+        if (/(iit|kgp|kharagpur|college|study|education|degree|award|wbjee|graduat)/.test(t)) {
+            return 'Driver profile: Uday Sutradhar graduated from <strong>IIT Kharagpur</strong> (2022–2026) with a <strong>B.Tech. (Hons.) in Metallurgical &amp; Materials Engineering</strong>. Awarded the <strong>WBJEE 2022 Academic Excellence Award</strong> by the Government of West Bengal.';
         }
         if (/(contact|email|phone|call|hire|service|book|analytics)/.test(t)) {
             return `Direct radio line: <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a> • <strong>+91 8348404779</strong>. Uday is open to <strong>Software Development Engineer (SDE)</strong> roles, or you can request Web/Python/Analytics work via <a href="page.html">Service Booking</a>.`;
@@ -610,7 +610,7 @@
         if (/(livery|color|theme|ferrari|mercedes|mclaren|red bull|drs)/.test(t)) {
             return 'Switch live between <strong>Red Bull (RBR)</strong>, <strong>Ferrari (FER)</strong>, <strong>Mercedes (MER)</strong>, and <strong>McLaren (MCL)</strong> in the navbar — or press <strong>Cmd + K</strong>!';
         }
-        return 'Copy that — ask me about Uday\'s <strong>work experience</strong> (Tryp.com, ELiteTech, CLUMOSS), <strong>F1 telemetry projects</strong>, <strong>tech stack</strong>, <strong>IIT Kharagpur graduation &amp; CGPA</strong>, or <strong>CV &amp; contact</strong>!';
+        return 'Copy that — ask me about Uday\'s <strong>work experience</strong> (Tryp.com, ELiteTech, CLUMOSS), <strong>F1 telemetry projects</strong>, <strong>tech stack</strong>, <strong>IIT Kharagpur degree</strong>, or <strong>CV &amp; contact</strong>!';
     }
 
     async function handleEngineerQuery(text) {
